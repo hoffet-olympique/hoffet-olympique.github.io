@@ -511,6 +511,12 @@ footer .wrap{padding-block:18px;display:flex;justify-content:space-between;gap:1
                 <div class="help" data-i18n="telHelp"></div>
                 <div class="err" id="e-tel" hidden></div>
               </div>
+              <div class="field" id="f-code" style="margin-top:16px" hidden>
+                <label class="lbl" for="order-code" data-i18n="codeLabel"></label>
+                <input class="input" id="order-code" name="code" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" data-i18n-ph="codePh">
+                <div class="help" data-i18n="codeHelp"></div>
+                <div class="err" id="e-code" hidden></div>
+              </div>
             </section>
 
             <section class="sec" aria-labelledby="h-items">
@@ -645,12 +651,14 @@ var DEMO = !LIVE && !REMOTE && location.hash === "#demo";
 
 var T = {
   fr: {
+    codeLabel:"Code de commande", codePh:"Code donné par l’équipe", codeHelp:"Demandez le code à l’équipe Hoffet Olympique.",
+    e_code:"Entrez le code de commande.", e_codeWrong:"Ce code n’est pas le bon. Vérifiez-le auprès de l’équipe.", a_codeWrong:"Le code de commande n’est pas le bon.",
     tabKit:"Maillot & short", tabPolo:"Polo BKK", polo:"Polo BKK", linePolo:"Polo BKK",
     poloTitle:"Polo de voyage – tournoi de Bangkok",
     poloIntro:"À porter pendant le voyage vers Bangkok et à la cérémonie d’ouverture. Bleu marine, tailles S à 5XL. Choisissez votre taille et les deux drapeaux de la manche.",
     poloAlt:"Polo bleu marine Hoffet, vu de face et de dos", sleeveFront:"Manche, devant", sleeveBack:"Manche, derrière",
     pSize:"Taille du polo", flag1:"Drapeau 1 (devant de la manche)", flag2:"Drapeau 2 (derrière la manche)",
-    flagPick:"Choisir un pays…", flagHelp:"Le même pays deux fois = un seul drapeau sur la manche.", oneFlag:"un seul drapeau",
+    flagPick:"Tapez un pays, ex. Laos", flagHelp:"Tapez les premières lettres puis choisissez le pays dans la liste. Le même pays deux fois = un seul drapeau sur la manche.", e_flagUnknown:"Pays introuvable : choisissez-le dans la liste.", oneFlag:"un seul drapeau",
     step2HintPolo:"Un polo par personne : la taille et les deux drapeaux.", addPolo:"+ Ajouter un polo", viewPolo:"Voir le polo",
     e_pSize:"Choisissez la taille du polo.", e_flag1:"Choisissez le premier drapeau.", e_flag2:"Choisissez le deuxième drapeau.",
     previewBanner:"Aperçu local : les commandes passées ici ne sont PAS enregistrées. Utilisez le lien publié du site.",
@@ -731,12 +739,14 @@ var T = {
     lineJersey:"Maillot", lineShorts:"Short", altFront:"Maillot {c}, vue de face", altBack:"Maillot {c}, vue de dos"
   },
   lo: {
+    codeLabel:"ລະຫັດສັ່ງຊື້", codePh:"ລະຫັດຈາກທີມງານ", codeHelp:"ຂໍລະຫັດຈາກທີມງານ Hoffet Olympique.",
+    e_code:"ໃສ່ລະຫັດສັ່ງຊື້.", e_codeWrong:"ລະຫັດນີ້ບໍ່ຖືກຕ້ອງ. ກະລຸນາກວດກັບທີມງານ.", a_codeWrong:"ລະຫັດສັ່ງຊື້ບໍ່ຖືກຕ້ອງ.",
     tabKit:"ເສື້ອ ແລະ ໂສ້ງ", tabPolo:"ໂປໂລ BKK", polo:"ໂປໂລ BKK", linePolo:"ໂປໂລ BKK",
     poloTitle:"ເສື້ອໂປໂລເດີນທາງ – ການແຂ່ງຂັນທີ່ບາງກອກ",
     poloIntro:"ສຳລັບໃສ່ລະຫວ່າງເດີນທາງໄປບາງກອກ ແລະ ໃນພິທີເປີດ. ສີຟ້າເຂັ້ມ, ຂະໜາດ S ຫາ 5XL. ເລືອກຂະໜາດ ແລະ ທຸງສອງອັນເທິງແຂນເສື້ອ.",
     poloAlt:"ເສື້ອໂປໂລສີຟ້າເຂັ້ມ Hoffet, ດ້ານໜ້າ ແລະ ດ້ານຫຼັງ", sleeveFront:"ແຂນເສື້ອ, ດ້ານໜ້າ", sleeveBack:"ແຂນເສື້ອ, ດ້ານຫຼັງ",
     pSize:"ຂະໜາດເສື້ອໂປໂລ", flag1:"ທຸງ 1 (ດ້ານໜ້າແຂນເສື້ອ)", flag2:"ທຸງ 2 (ດ້ານຫຼັງແຂນເສື້ອ)",
-    flagPick:"ເລືອກປະເທດ…", flagHelp:"ເລືອກປະເທດດຽວກັນສອງເທື່ອ = ມີທຸງດຽວເທິງແຂນເສື້ອ.", oneFlag:"ທຸງດຽວ",
+    flagPick:"ພິມຊື່ປະເທດ, ເຊັ່ນ ລາວ", flagHelp:"ພິມຕົວອັກສອນທຳອິດ ແລ້ວເລືອກປະເທດໃນລາຍການ. ເລືອກປະເທດດຽວກັນສອງເທື່ອ = ມີທຸງດຽວເທິງແຂນເສື້ອ.", e_flagUnknown:"ບໍ່ພົບປະເທດນີ້: ກະລຸນາເລືອກໃນລາຍການ.", oneFlag:"ທຸງດຽວ",
     step2HintPolo:"ໜຶ່ງເສື້ອໂປໂລຕໍ່ຄົນ: ຂະໜາດ ແລະ ທຸງສອງອັນ.", addPolo:"+ ເພີ່ມເສື້ອໂປໂລ", viewPolo:"ເບິ່ງເສື້ອໂປໂລ",
     e_pSize:"ເລືອກຂະໜາດເສື້ອໂປໂລ.", e_flag1:"ເລືອກທຸງທຳອິດ.", e_flag2:"ເລືອກທຸງທີສອງ.",
     previewBanner:"ຕົວຢ່າງໃນເຄື່ອງ: ຄຳສັ່ງຊື້ທີ່ສົ່ງຢູ່ນີ້ ບໍ່ຖືກບັນທຶກ. ກະລຸນາໃຊ້ລິ້ງເວັບໄຊທີ່ເຜີຍແຜ່.",
@@ -817,12 +827,14 @@ var T = {
     lineJersey:"ເສື້ອ", lineShorts:"ໂສ້ງ", altFront:"ເສື້ອສີ{c}, ດ້ານໜ້າ", altBack:"ເສື້ອສີ{c}, ດ້ານຫຼັງ"
   },
   en: {
+    codeLabel:"Order code", codePh:"Code from the team", codeHelp:"Ask the Hoffet Olympique team for the code.",
+    e_code:"Enter the order code.", e_codeWrong:"This code is not right. Check it with the team.", a_codeWrong:"The order code is not right.",
     tabKit:"Jersey & shorts", tabPolo:"BKK polo", polo:"BKK polo", linePolo:"BKK polo",
     poloTitle:"Travel polo – Bangkok tournament",
     poloIntro:"To wear on the way to Bangkok and at the opening ceremony. Navy blue, sizes S to 5XL. Pick your size and the two flags on the sleeve.",
     poloAlt:"Navy Hoffet polo, front and back", sleeveFront:"Sleeve, front", sleeveBack:"Sleeve, back",
     pSize:"Polo size", flag1:"Flag 1 (front of the sleeve)", flag2:"Flag 2 (back of the sleeve)",
-    flagPick:"Choose a country…", flagHelp:"The same country twice = a single flag on the sleeve.", oneFlag:"one flag",
+    flagPick:"Type a country, e.g. Laos", flagHelp:"Type the first letters, then pick the country in the list. The same country twice = a single flag on the sleeve.", e_flagUnknown:"Country not found: pick it in the list.", oneFlag:"one flag",
     step2HintPolo:"One polo per person: the size and the two flags.", addPolo:"+ Add a polo", viewPolo:"See the polo",
     e_pSize:"Choose the polo size.", e_flag1:"Choose the first flag.", e_flag2:"Choose the second flag.",
     previewBanner:"Local preview: orders placed here are NOT saved. Use the published link to the site.",
@@ -1772,7 +1784,10 @@ function validate(){
   else if (mailTypo(state.tel)) errs.push({key:"tel", msg:"telTypo", v:mailTypo(state.tel)});
   state.items.forEach(function(it){
     if (it.kind === "polo"){
-      ["pSize", "flag1", "flag2"].forEach(function(k){ if (!it[k]) errs.push({it:it, key:k}); });
+      ["pSize", "flag1", "flag2"].forEach(function(k){
+        var box = document.getElementById(k + "-" + it.id);
+        if (!it[k]) errs.push(box && box.value.trim() && k !== "pSize" ? {it:it, key:k, msg:"flagUnknown"} : {it:it, key:k});
+      });
       return;
     }
     if (!it.jersey && !it.shorts) errs.push({it:it, key:"pick"});
@@ -1793,6 +1808,7 @@ function validate(){
       if (!it.sSize) errs.push({it:it, key:"sSize"});
     }
   });
+  if (config.codeRequired && !$("#order-code").value.trim()) errs.push({key:"code"});
   if (payOptions().length && !state.payMethod) errs.push({key:"pay"});
   return errs;
 }
@@ -1802,12 +1818,13 @@ var alertKey = null;
 function showAlert(key){ alertKey = key; var b = $("#form-alert"); b.textContent = key ? t(key) : alertText(lastErrors || []); b.hidden = false; }
 function alertText(errs){
   var parts = [];
-  if (errs.some(function(e){ return !e.msg; })) parts.push(t("e_fix"));
+  if (errs.some(function(e){ return !e.msg || e.msg === "flagUnknown"; })) parts.push(t("e_fix"));
   if (errs.some(function(e){ return e.msg === "nameLong"; })) parts.push(t("a_nameLong"));
   if (errs.some(function(e){ return e.msg === "numberLong"; })) parts.push(t("a_numberLong"));
   if (errs.some(function(e){ return e.msg === "nameChars"; })) parts.push(t("a_nameChars"));
   if (errs.some(function(e){ return e.msg === "nameCut" || e.msg === "numberCut"; })) parts.push(t("a_cut"));
   if (errs.some(function(e){ return e.msg === "telTypo"; })) parts.push(t("a_telTypo"));
+  if (errs.some(function(e){ return e.msg === "codeWrong"; })) parts.push(t("a_codeWrong"));
   return parts.join(" ");
 }
 function errIds(e){ return !e.it ? {f:"f-" + e.key, m:"e-" + e.key} : {f:"f-" + e.key + "-" + e.it.id, m:"e-" + e.key + "-" + e.it.id}; }
@@ -1899,6 +1916,7 @@ $("#order-form").addEventListener("submit", function(ev){
     contact: state.tel.trim(),
     lang: lang,
     payMethod: payOptions().length ? state.payMethod : "",
+    code: $("#order-code").value.trim(),
     items: state.items.map(function(it){
       if (it.kind === "polo") return { polo:true, jersey:false, shorts:false, pSize: it.pSize, flags:[it.flag1, it.flag2], flagNames:[countryName(it.flag1, "fr"), countryName(it.flag2, "fr")] };
       return { jersey:it.jersey, shorts:it.shorts,
@@ -1925,11 +1943,13 @@ $("#order-form").addEventListener("submit", function(ev){
     if (res && res.ok){
       lastDone = { ref: res.ref, buyer: payload.buyer, contact: payload.contact, payMethod: payload.payMethod, items: JSON.parse(JSON.stringify(state.items)) };
       state.submitted = true; state.orderKey = null;
-      try { localStorage.setItem("ho-last", JSON.stringify(lastDone)); } catch(e) {}
+      try { localStorage.setItem("ho-last", JSON.stringify(lastDone)); if (payload.code) localStorage.setItem("ho-code", payload.code); } catch(e) {}
       clearDraft();
       renderDone(lastDone); updateMini();
     } else if (res && (res.code === "busy" || res.code === "error")){
       showAlert("e_busy");
+    } else if (res && res.code === "code"){
+      lastErrors = [{key:"code", msg: payload.code ? "codeWrong" : ""}]; showErrors(lastErrors, true); showAlert(null);
     } else if (res && (res.code === "contact" || res.code === "buyer")){
       // the server refused the buyer's name / contact: point at that field, not a vague message
       lastErrors = [{key: res.code === "contact" ? "tel" : "buyer"}]; showErrors(lastErrors, true); showAlert(null);
@@ -2047,6 +2067,7 @@ callServer("getConfig", null, function(c){
     // a colour taken off sale: drop it from the draft (the buyer picks again) and from the viewer
     state.items.forEach(function(it){ if (jOpts().indexOf(it.jColor) < 0) it.jColor = ""; if (sOpts().indexOf(it.sColor) < 0) it.sColor = ""; });
     if (jOpts().indexOf(view.color) < 0) view.color = jOpts()[0];
+    $("#f-code").hidden = !config.codeRequired;
     renderViewer(); applyOpen(); renderRecap(); renderPay(); renderContact(); renderNews(); renderPrices(); renderItems(); }
 }, function(){});
 
@@ -2134,17 +2155,46 @@ function flagsText(it){
   if (it.flag1 && it.flag1 === it.flag2) return countryName(it.flag1) + " (" + t("oneFlag") + ")";
   return [countryName(it.flag1), countryName(it.flag2)].filter(Boolean).join(" + ");
 }
+/* one shared list of country names per language, used by every flag search box */
+function countryList(){
+  var id = "countries-" + lang;
+  if (!document.getElementById(id)){
+    var d = el("datalist", {id:id});
+    countryOptions().forEach(function(o){ if (o) d.appendChild(el("option", {value:o[1]})); });
+    document.body.appendChild(d);
+  }
+  return id;
+}
+function plain(v){ return String(v || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim(); }
+// typed text -> country code ("" when empty, null when no country has that name); French/English names and codes work in every language
+function findCountry(v){
+  var p = plain(v); if (!p) return "";
+  for (var i = 0; i < COUNTRIES.length; i++){
+    var c = COUNTRIES[i];
+    if (p === c || plain(countryName(c)) === p || plain(countryName(c, "fr")) === p || plain(countryName(c, "en")) === p) return c;
+  }
+  return null;
+}
 function flagField(it, key){
-  var id = key + "-" + it.id, sel = el("select", {"class":"input", id:id});
-  sel.appendChild(el("option", {value:"", text:t("flagPick")}));
-  countryOptions().forEach(function(o){ sel.appendChild(o ? el("option", {value:o[0], text:o[1]}) : el("option", {disabled:true, text:"──────────"})); });
-  sel.value = it[key];
+  var id = key + "-" + it.id;
+  var inp = el("input", {"class":"input", id:id, type:"text", list:countryList(), autocomplete:"off", spellcheck:"false", placeholder:t("flagPick")});
+  inp.value = it[key] ? countryName(it[key]) : "";
   var prev = el("span", {"class":"flag-prev", "aria-hidden":"true"});
   function show(){ prev.innerHTML = ""; if (it[key]) prev.appendChild(el("img", {src:flagUrl(it[key]), alt:""})); }
-  sel.addEventListener("change", function(){ it[key] = sel.value; clearErr(it, key); show(); renderRecap(); renderPolo(); });
-  sel.addEventListener("focus", function(){ renderPolo(); });
+  inp.addEventListener("input", function(){
+    var c = findCountry(inp.value);
+    if ((c || "") === it[key]) return;
+    it[key] = c || ""; if (c) clearErr(it, key); show(); renderRecap(); renderPolo();
+  });
+  // leaving the box with a name that is not in the list: say so straight away
+  inp.addEventListener("change", function(){
+    if (findCountry(inp.value) !== null) return;
+    var f = document.getElementById("f-" + key + "-" + it.id), m = document.getElementById("e-" + key + "-" + it.id);
+    if (f) f.classList.add("invalid"); if (m){ m.textContent = t("e_flagUnknown"); m.hidden = false; }
+  });
+  inp.addEventListener("focus", function(){ renderPolo(); });
   show();
-  return fieldBox(it, key, t(key), el("div", {"class":"flag-row"}, [prev, sel]), null, id);
+  return fieldBox(it, key, t(key), el("div", {"class":"flag-row"}, [prev, inp]), null, id);
 }
 // which polo the picture shows: the one being edited, else the first polo of the order
 function poloShown(){
@@ -2217,6 +2267,14 @@ state.items.forEach(function(it){
   if (COUNTRIES.indexOf(it.flag1) < 0) it.flag1 = "";
   if (COUNTRIES.indexOf(it.flag2) < 0) it.flag2 = "";
 });
+
+/* order code (Réglages "Code de commande"): prefilled from ?code= in the link or from the last order */
+(function(){
+  var inp = $("#order-code"), q = /[?&]code=([^&#]*)/.exec(location.search), v = "";
+  try { v = q ? decodeURIComponent(q[1].replace(/\+/g, " ")) : (localStorage.getItem("ho-code") || ""); } catch(e) {}
+  inp.value = v.slice(0, 40);
+  inp.addEventListener("input", function(){ clearErr(null, "code"); if (!lastErrors){ $("#f-code").classList.remove("invalid"); $("#e-code").hidden = true; } });
+})();
 
 /* ================= Boot ================= */
 $("#preview-banner").hidden = LIVE || REMOTE || DEMO;
