@@ -21,7 +21,7 @@
 <link rel="preload" as="image" href="img/kit_blue_front.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&family=Noto+Sans+Lao:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&family=Roboto+Slab:wght@800&family=Noto+Sans+Lao:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: slim navy club header, then a fitting room — jersey photos left (sticky on desktop), order sheet right, all on white. */
 :root{
@@ -462,6 +462,8 @@ footer .wrap{padding-block:18px;display:flex;justify-content:space-between;gap:1
             <button type="button" id="v-pink" aria-pressed="false"><i class="dot" style="background:#ee93b4"></i><span data-i18n="pink"></span></button>
             <button type="button" id="v-blue" aria-pressed="true"><i class="dot" style="background:#2b4f8f"></i><span data-i18n="blue"></span></button>
             <button type="button" id="v-white" aria-pressed="false"><i class="dot" style="background:#f6f8fc"></i><span data-i18n="white"></span><em class="ltd" data-i18n="limitedShort"></em></button>
+            <button type="button" id="v-gwhite" aria-pressed="false" hidden><i class="dot" style="background:#f4f5f8"></i><span data-i18n="gwhite"></span></button>
+            <button type="button" id="v-gnavy" aria-pressed="false" hidden><i class="dot" style="background:#1c2550"></i><span data-i18n="gnavy"></span></button>
           </div>
           <div class="seg" role="group" aria-label="Côté">
             <button type="button" id="v-front" aria-pressed="true" data-i18n="front"></button>
@@ -638,11 +640,13 @@ footer .wrap{padding-block:18px;display:flex;justify-content:space-between;gap:1
 var SRC = {
   pink:  { front: "img/kit_pink_front.webp", back: "img/kit_pink_back.webp" },
   blue:  { front: "img/kit_blue_front.webp", back: "img/kit_blue_back.webp" },
-  white: { front: "img/kit_white_front.webp", back: "img/kit_white_back.webp" }
+  white: { front: "img/kit_white_front.webp", back: "img/kit_white_back.webp" },
+  gwhite: { front: "img/kit_gwhite_front.webp", back: "img/kit_gwhite_back.webp" },   // girls' team (?filles)
+  gnavy:  { front: "img/kit_gnavy_front.webp", back: "img/kit_gnavy_back.webp" }
 };
 var QR_SRC = "img/qr.png";
 // where the name and number sit on each photo (pixels in the 960x1080 photos)
-var BOXES = {"shorts":{"black":{"w":1032,"h":1013,"number":{"x":707,"y":683,"w":117,"h":135}},"white":{"w":1035,"h":1020,"number":{"x":698,"y":686,"w":113,"h":130}}},"pink":{"front":[{"x":441,"y":406,"w":112,"h":132,"p":0}],"back":[{"x":418,"y":180,"w":198,"h":72,"p":0},{"x":380,"y":295,"w":269,"h":304,"p":0}]},"blue":{"front":[{"x":431,"y":409,"w":113,"h":130,"p":0}],"back":[{"x":410,"y":175,"w":191,"h":72,"p":0},{"x":372,"y":295,"w":260,"h":301,"p":0}]},"white":{"front":[{"x":437,"y":400,"w":127,"h":150,"p":0}],"back":[{"x":421,"y":185,"w":202,"h":71,"p":0},{"x":381,"y":299,"w":278,"h":304,"p":0}]}};
+var BOXES = {"shorts":{"black":{"w":1032,"h":1013,"number":{"x":707,"y":683,"w":117,"h":135}},"white":{"w":1035,"h":1020,"number":{"x":698,"y":686,"w":113,"h":130}}},"pink":{"front":[{"x":441,"y":406,"w":112,"h":132,"p":0}],"back":[{"x":418,"y":180,"w":198,"h":72,"p":0},{"x":380,"y":295,"w":269,"h":304,"p":0}]},"blue":{"front":[{"x":431,"y":409,"w":113,"h":130,"p":0}],"back":[{"x":410,"y":175,"w":191,"h":72,"p":0},{"x":372,"y":295,"w":260,"h":301,"p":0}]},"white":{"front":[{"x":437,"y":400,"w":127,"h":150,"p":0}],"back":[{"x":421,"y":185,"w":202,"h":71,"p":0},{"x":381,"y":299,"w":278,"h":304,"p":0}]},"gwhite":{"front":[],"back":[{"x":346,"y":215,"w":261,"h":78,"p":0},{"x":304,"y":343,"w":347,"h":271,"p":0}]},"gnavy":{"front":[],"back":[{"x":347,"y":213,"w":259,"h":78,"p":0},{"x":312,"y":349,"w":329,"h":253,"p":0}]}};
 // the team's own patterned digits 0-9: [x, y, width, height] in the sprite sheet
 var DIGITS_SRC = "img/digits.webp";
 var DIGIT_RECTS = [[3,3,196,297],[206,3,113,297],[325,3,186,297],[517,3,185,297],[708,3,207,296],[922,3,190,290],[1118,3,182,289],[1307,3,187,289],[1501,3,186,289],[1694,3,185,289]];
@@ -651,7 +655,10 @@ var SIZES = ["XS","S","M","L","XL","XXL","XXXL"];
 var JC = {
   pink:  { base:"#ee93b4", pat:"#f4a9c5", swatch:"#ee93b4" },
   blue:  { base:"#1d3461", pat:"#4f8fd6", swatch:"#2b4f8f" },
-  white: { base:"#f6f8fc", pat:"#a9c4ec", swatch:"#f6f8fc", ink:"#1b2a5c", limited:true }   // ink: navy lettering instead of white
+  white: { base:"#f6f8fc", pat:"#a9c4ec", swatch:"#f6f8fc", ink:"#1b2a5c", limited:true },   // ink: navy lettering instead of white
+  // girls: slab-serif name, block number in ink with an inner line of the "line" colour
+  gwhite: { base:"#f4f5f8", pat:"#d5dcea", swatch:"#f4f5f8", ink:"#1c2550", line:"#ffffff", girls:true },
+  gnavy:  { base:"#1c2550", pat:"#2a3770", swatch:"#1c2550", ink:"#ffffff", line:"#1c2550", girls:true }
 };
 var SC = { whitepink:{ swatch:"linear-gradient(135deg,#f4f4f1 50%,#f29cc2 50%)" }, black:{ swatch:"#1d1d20" }, blue:{ swatch:"#2b4f8f" }, orange:{ swatch:"#f07f1d" } };
 /* ===== Image + sponsor slots: change pictures HERE, never in the layout =====
@@ -672,6 +679,12 @@ var DEMO = !LIVE && !REMOTE && location.hash === "#demo";
 // teachers' link: https://hoffet-olympique.github.io/?profs (jerseys only, teacher price and code)
 var PROF = /[?&]profs?(=|&|$)/.test(location.search);
 if (PROF) document.documentElement.classList.add("prof");
+// girls' team link: https://hoffet-olympique.github.io/?filles (their own jerseys, jerseys only, own code)
+var GIRLS = !PROF && /[?&](filles?|girls?)(=|&|$)/.test(location.search);
+if (GIRLS) document.documentElement.classList.add("prof", "girls");   // same layout as the teachers' page
+var JONLY = PROF || GIRLS;   // jerseys only: no shorts, no polo tab
+var KITS = GIRLS ? ["gwhite","gnavy"] : ["pink","blue","white"];   // jerseys this page shows
+var CODE_KEY = PROF ? "ho-code-prof" : GIRLS ? "ho-code-filles" : "ho-code";
 
 var T = {
   fr: {
@@ -686,9 +699,9 @@ var T = {
     step2HintPolo:"Un polo par personne : la taille et les deux drapeaux.", addPolo:"+ Ajouter un polo", viewPolo:"Voir le polo",
     e_pSize:"Choisissez la taille du polo.", e_flag1:"Choisissez le premier drapeau.", e_flag2:"Choisissez le deuxième drapeau.",
     previewBanner:"Aperçu local : les commandes passées ici ne sont PAS enregistrées. Utilisez le lien publié du site.",
-    eyebrow:"Football · Saison 2026–2027", profBadge:"Espace professeurs", profLead:"Commandes réservées aux professeurs : choisissez la couleur et la taille du maillot, le nom et le numéro au dos, puis envoyez votre commande.",
+    eyebrow:"Football · Saison 2026–2027", profBadge:"Espace professeurs", girlsBadge:"Équipe filles", girlsLead:"Commandez le maillot de l'équipe filles du Lycée Français International de Vientiane. Choisissez la couleur, la taille, le nom et le numéro, puis envoyez votre commande.", profLead:"Commandes réservées aux professeurs : choisissez la couleur et la taille du maillot, le nom et le numéro au dos, puis envoyez votre commande.",
     lead:"Commandez la tenue officielle de l’équipe du Lycée Français International de Vientiane. Choisissez la couleur, la taille, le nom et le numéro, puis envoyez votre commande.",
-    pink:"Rose", blue:"Bleu", white:"Blanc", limited:"Édition limitée", limitedShort:"Limité", black:"Noir", front:"Face", back:"Dos", zoom:"Zoom détails", close:"Fermer",
+    pink:"Rose", blue:"Bleu", white:"Blanc", gwhite:"Blanc", gnavy:"Bleu marine", limited:"Édition limitée", limitedShort:"Limité", black:"Noir", front:"Face", back:"Dos", zoom:"Zoom détails", close:"Fermer",
     hint:"Survolez pour la loupe · cliquez pour zoomer", turn:"Retourner",
     contactTitle:"Nous contacter",
     newsTitle:"Infos", newsImportant:"Important",
@@ -708,7 +721,7 @@ var T = {
     jColor:"Couleur du maillot", jSize:"Taille du maillot", backName:"Nom au dos", backNamePh:"ex. DUPONT",
     number:"Numéro", numberPh:"ex. 10", numberHelp:"2 chiffres maximum", noNumber:"Pas de numéro (badminton)", noNumberShort:"sans numéro", city:"Ville (sous le nom)", cityPh:"Tapez une ville, ex. Vientiane", cityHelp:"Facultatif. Choisissez la ville dans la liste", e_cityUnknown:"Ville introuvable : choisissez-la dans la liste", nameHelp:"12 caractères maximum, espaces compris",
     sColor:"Couleur du short", sSize:"Taille du short",
-    colors:{pink:"Rose", blue:"Bleu", black:"Noir", white:"Blanc", orange:"Orange", whitepink:"Blanc/Rose"},
+    colors:{pink:"Rose", blue:"Bleu", black:"Noir", white:"Blanc", orange:"Orange", whitepink:"Blanc/Rose", gwhite:"Blanc", gnavy:"Bleu marine"},
     add:"+ Ajouter un autre article",
     step3:"Récapitulatif", submit:"Envoyer la commande", sending:"Envoi en cours…",
     nothing:"Aucun article pour l’instant.",
@@ -774,9 +787,9 @@ var T = {
     step2HintPolo:"ໜຶ່ງເສື້ອໂປໂລຕໍ່ຄົນ: ຂະໜາດ ແລະ ທຸງສອງອັນ.", addPolo:"+ ເພີ່ມເສື້ອໂປໂລ", viewPolo:"ເບິ່ງເສື້ອໂປໂລ",
     e_pSize:"ເລືອກຂະໜາດເສື້ອໂປໂລ.", e_flag1:"ເລືອກທຸງທຳອິດ.", e_flag2:"ເລືອກທຸງທີສອງ.",
     previewBanner:"ຕົວຢ່າງໃນເຄື່ອງ: ຄຳສັ່ງຊື້ທີ່ສົ່ງຢູ່ນີ້ ບໍ່ຖືກບັນທຶກ. ກະລຸນາໃຊ້ລິ້ງເວັບໄຊທີ່ເຜີຍແຜ່.",
-    eyebrow:"ບານເຕະ · ລະດູການ 2026–2027", profBadge:"ສຳລັບຄູ", profLead:"ສັ່ງສະເພາະຄູ: ເລືອກສີ ແລະ ຂະໜາດເສື້ອ, ຊື່ ແລະ ເບີດ້ານຫຼັງ, ແລ້ວສົ່ງຄຳສັ່ງຊື້.",
+    eyebrow:"ບານເຕະ · ລະດູການ 2026–2027", profBadge:"ສຳລັບຄູ", girlsBadge:"ທີມຍິງ", girlsLead:"ສັ່ງເສື້ອທີມຍິງຂອງໂຮງຮຽນ. ເລືອກສີ, ຂະໜາດ, ຊື່ ແລະ ເບີ, ແລ້ວສົ່ງຄຳສັ່ງຊື້.", profLead:"ສັ່ງສະເພາະຄູ: ເລືອກສີ ແລະ ຂະໜາດເສື້ອ, ຊື່ ແລະ ເບີດ້ານຫຼັງ, ແລ້ວສົ່ງຄຳສັ່ງຊື້.",
     lead:"ສັ່ງຊື້ຊຸດກິລາທາງການຂອງທີມ ໂຮງຮຽນຝຣັ່ງສາກົນວຽງຈັນ. ເລືອກສີ, ຂະໜາດ, ຊື່ ແລະ ເບີ, ແລ້ວສົ່ງຄຳສັ່ງຊື້ຂອງທ່ານ.",
-    pink:"ບົວ", blue:"ຟ້າ", white:"ຂາວ", limited:"ລຸ້ນຈຳກັດ", limitedShort:"ຈຳກັດ", black:"ດຳ", front:"ດ້ານໜ້າ", back:"ດ້ານຫຼັງ", zoom:"ຂະຫຍາຍລາຍລະອຽດ", close:"ປິດ",
+    pink:"ບົວ", blue:"ຟ້າ", white:"ຂາວ", gwhite:"ຂາວ", gnavy:"ຟ້າເຂັ້ມ", limited:"ລຸ້ນຈຳກັດ", limitedShort:"ຈຳກັດ", black:"ດຳ", front:"ດ້ານໜ້າ", back:"ດ້ານຫຼັງ", zoom:"ຂະຫຍາຍລາຍລະອຽດ", close:"ປິດ",
     hint:"ວາງເມົ້າເພື່ອເບິ່ງໃກ້ · ຄລິກເພື່ອຂະຫຍາຍ", turn:"ປີ້ນ",
     contactTitle:"ຕິດຕໍ່ພວກເຮົາ",
     newsTitle:"ຂ່າວສານ", newsImportant:"ສຳຄັນ",
@@ -796,7 +809,7 @@ var T = {
     jColor:"ສີເສື້ອ", jSize:"ຂະໜາດເສື້ອ", backName:"ຊື່ຫຼັງເສື້ອ (ອັກສອນລາແຕັງ)", backNamePh:"ຕົວຢ່າງ: SOMPHONE",
     number:"ເບີ", numberPh:"ຕົວຢ່າງ: 10", numberHelp:"ສູງສຸດ 2 ຕົວເລກ", noNumber:"ບໍ່ມີເບີ (ແບດມິນຕັນ)", noNumberShort:"ບໍ່ມີເບີ", city:"ເມືອງ (ກ້ອງຊື່)", cityPh:"ພິມຊື່ເມືອງ, ເຊັ່ນ Vientiane", cityHelp:"ບໍ່ບັງຄັບ. ເລືອກເມືອງຈາກລາຍການ", e_cityUnknown:"ບໍ່ພົບເມືອງນີ້: ກະລຸນາເລືອກຈາກລາຍການ", nameHelp:"ສູງສຸດ 12 ຕົວອັກສອນ (ລວມຍະຫວ່າງ)",
     sColor:"ສີໂສ້ງ", sSize:"ຂະໜາດໂສ້ງ",
-    colors:{pink:"ບົວ", blue:"ຟ້າ", black:"ດຳ", white:"ຂາວ", orange:"ສົ້ມ", whitepink:"ຂາວ/ບົວ"},
+    colors:{pink:"ບົວ", blue:"ຟ້າ", black:"ດຳ", white:"ຂາວ", orange:"ສົ້ມ", whitepink:"ຂາວ/ບົວ", gwhite:"ຂາວ", gnavy:"ຟ້າເຂັ້ມ"},
     add:"+ ເພີ່ມລາຍການອື່ນ",
     step3:"ສະຫຼຸບ", submit:"ສົ່ງຄຳສັ່ງຊື້", sending:"ກຳລັງສົ່ງ…",
     nothing:"ຍັງບໍ່ມີລາຍການ.",
@@ -862,9 +875,9 @@ var T = {
     step2HintPolo:"One polo per person: the size and the two flags.", addPolo:"+ Add a polo", viewPolo:"See the polo",
     e_pSize:"Choose the polo size.", e_flag1:"Choose the first flag.", e_flag2:"Choose the second flag.",
     previewBanner:"Local preview: orders placed here are NOT saved. Use the published link to the site.",
-    eyebrow:"Football · 2026–2027 season", profBadge:"Teachers", profLead:"Orders for teachers only: choose the jersey colour and size, the name and number on the back, then send your order.",
+    eyebrow:"Football · 2026–2027 season", profBadge:"Teachers", girlsBadge:"Girls' team", girlsLead:"Order the girls' team jersey of the Lycée Français International de Vientiane. Pick the colour, size, name and number, then send your order.", profLead:"Orders for teachers only: choose the jersey colour and size, the name and number on the back, then send your order.",
     lead:"Order the official team kit of the Lycée Français International de Vientiane. Pick the color, size, name and number, then send your order.",
-    pink:"Pink", blue:"Blue", white:"White", limited:"Limited edition", limitedShort:"Limited", black:"Black", front:"Front", back:"Back", zoom:"Zoom on details", close:"Close",
+    pink:"Pink", blue:"Blue", white:"White", gwhite:"White", gnavy:"Navy", limited:"Limited edition", limitedShort:"Limited", black:"Black", front:"Front", back:"Back", zoom:"Zoom on details", close:"Close",
     hint:"Hover for the magnifier · click to zoom", turn:"Turn",
     contactTitle:"Contact us",
     newsTitle:"News", newsImportant:"Important",
@@ -884,7 +897,7 @@ var T = {
     jColor:"Jersey color", jSize:"Jersey size", backName:"Name on the back", backNamePh:"e.g. DUPONT",
     number:"Number", numberPh:"e.g. 10", numberHelp:"2 digits maximum", noNumber:"No number (badminton)", noNumberShort:"no number", city:"City (under the name)", cityPh:"Type a city, e.g. Vientiane", cityHelp:"Optional. Pick the city in the list", e_cityUnknown:"City not found: pick it in the list", nameHelp:"12 characters maximum (spaces included)",
     sColor:"Shorts color", sSize:"Shorts size",
-    colors:{pink:"Pink", blue:"Blue", black:"Black", white:"White", orange:"Orange", whitepink:"White/Pink"},
+    colors:{pink:"Pink", blue:"Blue", black:"Black", white:"White", orange:"Orange", whitepink:"White/Pink", gwhite:"White", gnavy:"Navy"},
     add:"+ Add another item",
     step3:"Summary", submit:"Send order", sending:"Sending…",
     nothing:"No items yet.",
@@ -944,6 +957,7 @@ var T = {
 var lang = "fr";
 try { var saved = localStorage.getItem("ho-lang"); if (saved === "en" || saved === "fr" || saved === "lo") lang = saved; else if ((navigator.language||"").slice(0,2) === "en") lang = "en"; else if ((navigator.language||"").slice(0,2) === "lo") lang = "lo"; } catch(e) {}
 if (PROF) Object.keys(T).forEach(function(l){ if (T[l].profLead) T[l].lead = T[l].profLead; });
+if (GIRLS) Object.keys(T).forEach(function(l){ T[l].lead = T[l].girlsLead; T[l].profBadge = T[l].girlsBadge; });
 var config = { open:true, jersey:null, shorts:null, currency:"", pay:{ bank:"", accountName:"", accountNumber:"", cash:"" }, contact:{} };
 var ICONS = {
   phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
@@ -1075,7 +1089,7 @@ function renderContact(){
   $("#contact").hidden = !links.length;
 }
 var uidN = 0;
-function newItem(kind){ var p = kind === "polo"; return { id:"i"+(++uidN), kind: p ? "polo" : "kit", jersey:!p, shorts:!p && !PROF, jColor:"", jSize:"", name:"", number:"", noNumber:false, city:"", sColor:"", sSize:"", pSize:"", flag1:"", flag2:"" }; }
+function newItem(kind){ var p = kind === "polo"; return { id:"i"+(++uidN), kind: p ? "polo" : "kit", jersey:!p, shorts:!p && !JONLY, jColor:"", jSize:"", name:"", number:"", noNumber:false, city:"", sColor:"", sSize:"", pSize:"", flag1:"", flag2:"" }; }
 var state = { buyer:"", tel:"", items:[newItem()], active:0, submitted:false, sending:false, payMethod:"" };
 /* buyer contact: a phone number (8+ digits) or an email address */
 function telOk(v){
@@ -1101,7 +1115,7 @@ function addTypoFix(m, v){
     $("#buyer-tel").value = v; state.tel = v; clearErr(null, "tel"); $("#f-tel").classList.remove("invalid"); $("#e-tel").hidden = true; saveDraft();
   }}));
 }
-var view = { color:"blue", side:"front", shorts:null };   // shorts: colour of the shorts shown in the big display, or null = the shirt
+var view = { color: GIRLS ? "gnavy" : "blue", side:"front", shorts:null };   // shorts: colour of the shorts shown in the big display, or null = the shirt
 var lastErrors = null, lastDone = null;
 /* the form being filled is kept on this device (14 days) so a reload or a closed tab does not lose it */
 var restoredDraft = false;
@@ -1144,7 +1158,7 @@ function fmtMoney(v){
 /* prices at the top of the page (hidden until they are set in the sheet) */
 function renderPrices(){
   var host = $("#prices"); host.textContent = "";
-  (PROF ? [["jersey", jerseyPrice()]] : [["jersey", config.jersey], ["shorts", config.shorts], ["polo", config.polo]]).forEach(function(x){
+  (JONLY ? [["jersey", jerseyPrice()]] : [["jersey", config.jersey], ["shorts", config.shorts], ["polo", config.polo]]).forEach(function(x){
     if (x[1] === null || x[1] === undefined) return;
     host.appendChild(el("span", {"class":"price-chip"}, [document.createTextNode(t(x[0])), el("b", {text: fmtMoney(x[1])})]));
   });
@@ -1159,9 +1173,9 @@ function renderPrices(){
 var LOCALES = {fr:"fr-FR", en:"en-GB"};
 var LAO_MONTHS = ["ມັງກອນ","ກຸມພາ","ມີນາ","ເມສາ","ພຶດສະພາ","ມິຖຸນາ","ກໍລະກົດ","ສິງຫາ","ກັນຍາ","ຕຸລາ","ພະຈິກ","ທັນວາ"];
 // colours on sale (Réglages "Maillots proposés" / "Shorts proposés"); an older server sends none -> all
-function jOpts(){ var o = (config.jColors || []).filter(function(c){ return SRC[c]; }); return o.length ? o : ["pink","blue","white"]; }  // ignores colours this page has no photos for
+function jOpts(){ var o = ((GIRLS ? config.gColors : config.jColors) || []).filter(function(c){ return KITS.indexOf(c) >= 0; }); return o.length ? o : KITS.slice(); }  // ignores colours this page has no photos for
 function sOpts(){ return config.sColors && config.sColors.length ? config.sColors : ["whitepink","black","blue","orange"]; }
-function codeRequired(){ return PROF ? config.profCodeRequired !== false : !!config.codeRequired; }   // older server: no profCodeRequired -> ask
+function codeRequired(){ return PROF ? config.profCodeRequired !== false : GIRLS ? config.girlsCodeRequired !== false : !!config.codeRequired; }   // older server: no profCodeRequired -> ask
 function hasPrices(){ return config.jersey !== null || config.shorts !== null || (config.polo !== null && config.polo !== undefined); }
 function jerseyPrice(){ return PROF && config.jerseyProf !== null && config.jerseyProf !== undefined ? config.jerseyProf : config.jersey; }
 function itemPrice(it){ if (it.kind === "polo") return config.polo || 0; return (it.jersey ? (jerseyPrice()||0) : 0) + (it.shorts ? (config.shorts||0) : 0); }
@@ -1192,8 +1206,8 @@ function applyLang(){
 });
 
 /* ================= Photos: remove the grey studio background ================= */
-var PH = { pink:{}, blue:{}, white:{} };
-var URLS = { pink:{}, blue:{}, white:{} };
+var PH = {}, URLS = {};
+Object.keys(SRC).forEach(function(c){ PH[c] = {}; URLS[c] = {}; });
 function imgUrl(c, s){ return URLS[c][s] || SRC[c][s]; }
 function loadImg(src){ return new Promise(function(res){ var i = new Image(); i.onload = function(){ res(i); }; i.onerror = function(){ res(null); }; i.src = src; }); }
 
@@ -1231,7 +1245,7 @@ function keyPhoto(img){
 
 function preparePhotos(){
   var jobs = [];
-  ["blue","pink","white"].forEach(function(c){ ["front","back"].forEach(function(s){
+  KITS.forEach(function(c){ ["front","back"].forEach(function(s){
     jobs.push(loadImg(SRC[c][s]).then(function(img){
       if (!img) return;
       // the files are already transparent: draw them as they are (keyPhoto stays for other photos)
@@ -1255,11 +1269,9 @@ function markSide(){
   });
 }
 function renderViewer(){
-  $("#v-pink").setAttribute("aria-pressed", String(view.color === "pink"));
-  $("#v-blue").setAttribute("aria-pressed", String(view.color === "blue"));
-  $("#v-white").setAttribute("aria-pressed", String(view.color === "white"));
+  Object.keys(SRC).forEach(function(c){ $("#v-" + c).setAttribute("aria-pressed", String(view.color === c)); });
   $("#ltd-tag").hidden = !JC[view.color].limited || !!view.shorts;
-  ["pink","blue","white"].forEach(function(c){ $("#v-" + c).hidden = jOpts().indexOf(c) < 0; });
+  Object.keys(SRC).forEach(function(c){ $("#v-" + c).hidden = jOpts().indexOf(c) < 0; });
   if (view.shorts && (sOpts().indexOf(view.shorts) < 0 || !shortsUrl(view.shorts))) view.shorts = null;
   var fi = $("#img-front"), bi = $("#img-back"), cn = T[lang].colors[view.color];
   var fu = view.shorts ? shortsUrl(view.shorts) : imgUrl(view.color, "front");
@@ -1269,7 +1281,7 @@ function renderViewer(){
   $("#card").classList.toggle("flipped", !view.shorts && view.side === "back");
   var th = $("#thumbs");
   if (!thumbsBuilt){
-    ["pink","blue","white"].forEach(function(c){ ["front","back"].forEach(function(s){
+    KITS.forEach(function(c){ ["front","back"].forEach(function(s){
       var btn = el("button", {type:"button", "class":"thumb", "data-c":c, "data-s":s}, [el("img", {alt:""}), el("span")]);
       btn.addEventListener("click", function(){ view.color = c; renderViewer(); spinTo(s); });
       th.appendChild(btn);
@@ -1289,9 +1301,7 @@ function renderViewer(){
   if (!$("#lightbox").hidden) lbShow();
 }
 function setColor(c){ view.shorts = null; view.color = c; renderViewer(); scheduleCompose(); }
-$("#v-pink").addEventListener("click", function(){ setColor("pink"); });
-$("#v-blue").addEventListener("click", function(){ setColor("blue"); });
-$("#v-white").addEventListener("click", function(){ setColor("white"); });
+Object.keys(SRC).forEach(function(c){ $("#v-" + c).addEventListener("click", function(){ setColor(c); }); });
 $("#v-front").addEventListener("click", function(){ spinTo("front"); });
 $("#v-back").addEventListener("click", function(){ spinTo("back"); });
 $("#btn-zoom").addEventListener("click", function(){ openLightbox(view.shorts); });
@@ -1437,7 +1447,7 @@ function composeAll(){
   clearTimeout(composeLater);
   composeLater = setTimeout(function(){
     var more = false;
-    ["pink","blue","white"].forEach(function(c){ ["front","back"].forEach(function(s){ if (compose(c, s)) more = true; }); });
+    KITS.forEach(function(c){ ["front","back"].forEach(function(s){ if (compose(c, s)) more = true; }); });
     if (more) renderViewer();
   }, 900);
   return done;
@@ -1494,19 +1504,44 @@ function kitNumberFont(x, b, text, colorKey){
   var sx = (m.width * k) > maxW ? maxW / (m.width * k) : 1;
   x.drawImage(o, b.x + b.w / 2 - dw * sx / 2, b.y + b.h / 2 - (by - asc / 2) * k, dw * sx, dh);
 }
+/* girls' jerseys: name in a slab serif, block number with an inner line (the "00" fills the box width) */
+var SLAB = "'Roboto Slab', Georgia, serif";
+function girlsName(x, b, text, C){
+  x.save(); x.font = "800 200px " + SLAB;
+  var m = x.measureText(text), asc = m.actualBoundingBoxAscent || 140;
+  var k = b.h / asc, w = m.width * k, maxW = b.w * 1.6, sx = w > maxW ? maxW / w : 1;
+  x.translate(b.x + b.w / 2, b.y + b.h / 2); x.scale(k * sx, k);
+  x.fillStyle = C.ink; x.textAlign = "center"; x.textBaseline = "alphabetic"; x.fillText(text, 0, asc / 2);
+  x.restore();
+}
+function girlsNumber(x, b, text, C){
+  var fs = 400, f = "700 " + fs + "px Oswald, 'Arial Narrow', sans-serif";
+  var o = document.createElement("canvas"), ox = o.getContext("2d"); ox.font = f;
+  var two = ox.measureText("00").width, m = ox.measureText(text), asc = m.actualBoundingBoxAscent || fs * 0.72;
+  o.width = Math.ceil(Math.max(two, m.width) + fs * 0.2); o.height = Math.ceil(asc + fs * 0.2);
+  ox.font = f; ox.textAlign = "center"; ox.textBaseline = "alphabetic"; ox.lineJoin = "round";
+  var bx = o.width / 2, by = fs * 0.1 + asc;
+  // fattened digits (the mockup's are heavy), then a thin line of the other colour just inside the outer edge
+  ox.fillStyle = C.ink; ox.fillText(text, bx, by);
+  ox.lineWidth = fs * 0.12; ox.strokeStyle = C.ink; ox.strokeText(text, bx, by);
+  ox.lineWidth = fs * 0.032; ox.strokeStyle = C.line; ox.strokeText(text, bx, by);
+  var ky = b.h / asc, kx = b.w / two;
+  x.drawImage(o, b.x + b.w / 2 - o.width * kx / 2, b.y + b.h / 2 - (by - asc / 2) * ky, o.width * kx, o.height * ky);
+}
 function compose(c, s){
   var P = PH[c][s], B = BOXES[c] && BOXES[c][s];
   if (!P || !B || !fontsReady) return false;
   var it = state.items[state.active] || {};
   var name = (it.name || "").trim().toUpperCase() || (lang === "fr" ? "NOM" : "NAME");
   var num = it.noNumber ? "" : (it.number || "10"), city = it.noNumber ? cityPrint(it) : "";
-  var key = name + "|" + num + "|" + city + "|" + (DIGIT_IMG ? 1 : 0);
+  var key = name + "|" + num + "|" + city + "|" + (DIGIT_IMG ? 1 : 0) + (JC[c].girls && document.fonts && document.fonts.check("800 40px " + SLAB) ? 1 : 0);
   if (P.composedKey === key && URLS[c][s]) return false;
   var cv = document.createElement("canvas"); cv.width = P.w; cv.height = P.h;
   var x = cv.getContext("2d");
   x.fillStyle = "#fff"; x.fillRect(0, 0, P.w, P.h);
   x.drawImage(P.canvas, 0, 0);
-  if (s === "back"){ var ink = JC[c] && JC[c].ink; if (B[0]) kitName(x, B[0], name, false, ink); if (B[1] && num) kitNumber(x, B[1], num, c); if (B[0] && city) kitName(x, {x:B[0].x, y:B[0].y + B[0].h * 1.5, w:B[0].w, h:B[0].h}, city, true, ink); }
+  if (s === "back" && JC[c].girls){ if (B[0]) girlsName(x, B[0], name, JC[c]); if (B[1] && num) girlsNumber(x, B[1], num, JC[c]); if (B[0] && city) girlsName(x, {x:B[0].x, y:B[0].y + B[0].h * 1.5, w:B[0].w, h:B[0].h}, city, JC[c]); }
+  else if (s === "back"){ var ink = JC[c] && JC[c].ink; if (B[0]) kitName(x, B[0], name, false, ink); if (B[1] && num) kitNumber(x, B[1], num, c); if (B[0] && city) kitName(x, {x:B[0].x, y:B[0].y + B[0].h * 1.5, w:B[0].w, h:B[0].h}, city, true, ink); }
   else if (B[0] && num) kitNumber(x, B[0], num, c);
   try { URLS[c][s] = cv.toDataURL("image/jpeg", 0.92); P.composedKey = key; } catch (e) { return false; }
   return true;
@@ -1605,10 +1640,15 @@ function drawPrint(){
   var key = it.jColor || view.color, C = JC[key];
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.fillStyle = C.base; x.fillRect(0, 0, W, H);
-  x.fillStyle = x.createPattern(latticeTile(30, C.pat, 1.6), "repeat"); x.fillRect(0, 0, W, H);
+  if (!C.girls){ x.fillStyle = x.createPattern(latticeTile(30, C.pat, 1.6), "repeat"); x.fillRect(0, 0, W, H); }
   var name = (it.name || "").trim().toUpperCase(), num = it.number || "";
   var cityP = it.noNumber ? cityPrint(it) : "", nm = name || (lang === "fr" ? "NOM" : "NAME"), nu = it.noNumber ? "" : (num || "10");
   var INK = C.ink || "#fff";
+  if (C.girls){
+    x.save(); x.globalAlpha = name ? 1 : 0.45; girlsName(x, {x:W * 0.15, y:84, w:W * 0.7, h:62}, nm, C); x.restore();
+    if (cityP) girlsName(x, {x:W * 0.15, y:180, w:W * 0.7, h:62}, cityP, C);
+    if (nu){ x.save(); x.globalAlpha = num ? 1 : 0.45; girlsNumber(x, {x:W * 0.1, y:290, w:W * 0.8, h:250}, nu, C); x.restore(); }
+  } else {
   x.save(); x.globalAlpha = name ? 1 : 0.45;
   x.fillStyle = INK; x.textAlign = "center"; x.textBaseline = "alphabetic";
   x.font = "600 92px Oswald, 'Arial Narrow', sans-serif";
@@ -1630,6 +1670,7 @@ function drawPrint(){
   ox.globalCompositeOperation = "source-over"; ox.translate(W / 2, 545); ox.scale(sc, 1);
   ox.lineWidth = 9; ox.strokeStyle = INK; ox.lineJoin = "round"; ox.strokeText(nu, 0, 0);
   x.save(); x.globalAlpha = num ? 1 : 0.45; x.drawImage(o, 0, 0); x.restore();
+  }
   scheduleCompose();
   var txt = $("#print-text");
   if (!name && !num && !cityP) txt.textContent = t("printEmpty");
@@ -2001,6 +2042,7 @@ $("#order-form").addEventListener("submit", function(ev){
     payMethod: payOptions().length ? state.payMethod : "",
     code: $("#order-code").value.trim(),
     prof: PROF,
+    girls: GIRLS,
     items: state.items.map(function(it){
       if (it.kind === "polo") return { polo:true, jersey:false, shorts:false, pSize: it.pSize, flags:[it.flag1, it.flag2], flagNames:[countryName(it.flag1, "fr"), countryName(it.flag2, "fr")] };
       return { jersey:it.jersey, shorts:it.shorts,
@@ -2027,7 +2069,7 @@ $("#order-form").addEventListener("submit", function(ev){
     if (res && res.ok){
       lastDone = { ref: res.ref, buyer: payload.buyer, contact: payload.contact, payMethod: payload.payMethod, items: JSON.parse(JSON.stringify(state.items)) };
       state.submitted = true; state.orderKey = null;
-      try { localStorage.setItem("ho-last", JSON.stringify(lastDone)); if (payload.code) localStorage.setItem(PROF ? "ho-code-prof" : "ho-code", payload.code); } catch(e) {}
+      try { localStorage.setItem("ho-last", JSON.stringify(lastDone)); if (payload.code) localStorage.setItem(CODE_KEY, payload.code); } catch(e) {}
       clearDraft();
       renderDone(lastDone); updateMini();
     } else if (res && (res.code === "busy" || res.code === "error")){
@@ -2383,7 +2425,7 @@ function untouched(it){
 }
 // keep = coming from a click on an item card: never swap the items
 function switchTab(name, keep){
-  if (PROF) name = "kit";   // teachers: jerseys only
+  if (JONLY) name = "kit";   // teachers / girls: jerseys only
   tab = name === "polo" ? "polo" : "kit";
   $("#tab-kit").setAttribute("aria-selected", String(tab === "kit"));
   $("#tab-polo").setAttribute("aria-selected", String(tab === "polo"));
@@ -2416,7 +2458,7 @@ $("#tab-polo").addEventListener("click", function(){ switchTab("polo"); });
 // a restored draft: keep only valid polo choices
 state.items.forEach(function(it){
   it.kind = it.kind === "polo" ? "polo" : "kit";
-  if (PROF){ it.kind = "kit"; it.jersey = true; it.shorts = false; }   // a student draft opened on the teachers' link
+  if (JONLY){ it.kind = "kit"; it.jersey = true; it.shorts = false; }   // a student draft opened on the teachers' link
   if (it.kind === "polo"){ it.jersey = false; it.shorts = false; }
   if (POLO_SIZES.indexOf(it.pSize) < 0) it.pSize = "";
   if (COUNTRIES.indexOf(it.flag1) < 0) it.flag1 = "";
@@ -2426,7 +2468,7 @@ state.items.forEach(function(it){
 /* order code (Réglages "Code de commande"): prefilled from ?code= in the link or from the last order */
 (function(){
   var inp = $("#order-code"), q = /[?&]code=([^&#]*)/.exec(location.search), v = "";
-  try { v = q ? decodeURIComponent(q[1].replace(/\+/g, " ")) : (localStorage.getItem(PROF ? "ho-code-prof" : "ho-code") || ""); } catch(e) {}
+  try { v = q ? decodeURIComponent(q[1].replace(/\+/g, " ")) : (localStorage.getItem(CODE_KEY) || ""); } catch(e) {}
   inp.value = v.slice(0, 40);
   inp.addEventListener("input", function(){ clearErr(null, "code"); if (!lastErrors){ $("#f-code").classList.remove("invalid"); $("#e-code").hidden = true; } });
 })();
@@ -2438,13 +2480,14 @@ applyLang();
 switchTab(location.hash === "#polo" || state.items.every(function(x){ return x.kind === "polo"; }) ? "polo" : "kit", location.hash !== "#polo");
 // settings remembered from the last visit (7 days): prices, code field and payment show at once
 // copy of the settings taken when the page was uploaded: used on a first visit until the sheet answers (news left out)
-var BAKED_CONFIG = {"open":true,"closes":"","whatsapp":"+856 20 58 95 38 50","codeRequired":true,"profCodeRequired":true,"jerseyProf":null,"jColors":["pink","blue"],"sColors":["whitepink","blue","orange"],"jersey":360000,"shorts":200000,"polo":350000,"currency":"LAK","news":[],"pay":{"bank":"LDB Bank (LAO QR / LAPNet)","accountName":"SIMON MAUDCE DOUSSANTOUSE","accountNumber":"","phone":"58953850","cash":"Foyer, auprès de Simon"},"contact":{"phone":"+856 20 92 25 11 09","phoneName":"","phone2":"+856 20 58 95 38 50","phone2Name":"","email":"hoffetolympique@gmail.com","emailName":"Écrivez-nous","instagramName":"Suivez-nous","instagram":"@hoffetolympique"}};
+var BAKED_CONFIG = {"open":true,"closes":"","whatsapp":"+856 20 58 95 38 50","codeRequired":true,"profCodeRequired":true,"girlsCodeRequired":true,"gColors":["gwhite","gnavy"],"jerseyProf":null,"jColors":["pink","blue"],"sColors":["whitepink","blue","orange"],"jersey":360000,"shorts":200000,"polo":350000,"currency":"LAK","news":[],"pay":{"bank":"LDB Bank (LAO QR / LAPNet)","accountName":"SIMON MAUDCE DOUSSANTOUSE","accountNumber":"","phone":"58953850","cash":"Foyer, auprès de Simon"},"contact":{"phone":"+856 20 92 25 11 09","phoneName":"","phone2":"+856 20 58 95 38 50","phone2Name":"","email":"hoffetolympique@gmail.com","emailName":"Écrivez-nous","instagramName":"Suivez-nous","instagram":"@hoffetolympique"}};
 if (!configFresh){ var cc = null; try { cc = JSON.parse(localStorage.getItem("ho-config") || "null"); } catch(e) {} applyConfig(cc && cc.c && Date.now() - cc.t < 7 * 864e5 ? cc.c : BAKED_CONFIG); }
 checkSavedOrder();
 setTimeout(hideHint, 5000);
 renderSlots();
 Promise.all([preparePhotos(), loadShorts(), loadImg(DIGITS_SRC).then(function(i){ DIGIT_IMG = i; })]).then(function(){ composeAll(); renderViewer(); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fontsReady = true; drawPrint(); });
+if (GIRLS && document.fonts && document.fonts.load) document.fonts.load("800 40px " + SLAB).then(function(){ drawPrint(); scheduleCompose(); });
 })();
 </script>
 </body>
