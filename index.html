@@ -82,6 +82,8 @@ main .wrap{padding-block:32px 72px}
 .seg button + button{border-left:1px solid var(--line-strong)}
 .seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
 .seg .dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
+.ltd{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--red);border-radius:999px;padding:2px 6px;margin-left:2px;line-height:1.2}
+.ltd-tag{position:absolute;right:12px;top:12px;z-index:4;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--red);padding:5px 11px;border-radius:999px;pointer-events:none}
 .stage{position:relative;aspect-ratio:8/9;max-width:100%;background:var(--paper);overflow:hidden;touch-action:pan-y;cursor:grab}
 .stage:active{cursor:grabbing}
 .stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
@@ -98,7 +100,8 @@ main .wrap{padding-block:32px 72px}
 .stage-tools{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:8px;z-index:4;flex-wrap:wrap}
 .tool{border:1px solid var(--line-strong);border-radius:6px;background:#fff;color:var(--ink);font-size:12.5px;font-weight:500;padding:8px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
 .tool:hover{border-color:var(--navy);color:var(--navy)}
-.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .thumb{border:1px solid var(--line);border-radius:6px;padding:4px 4px 0;background:#fff;cursor:pointer;display:grid;gap:2px;justify-items:center}
 .thumb img{width:100%;aspect-ratio:8/9;object-fit:contain;display:block}
 .thumb span{font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-bottom:5px;text-align:center}
@@ -330,6 +333,7 @@ footer .wrap{padding-block:18px;display:flex;justify-content:space-between;gap:1
   .wrap{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
   .eyebrow{font-size:11px;letter-spacing:.12em;gap:9px}
   .seg button{padding:8px 11px}
+  .seg .ltd{display:none}   /* the stage shows the big Édition limitée tag */
   .sec{padding:18px 12px}
   .item{padding:12px}
   .sizes .sz span{font-size:11px;letter-spacing:-.03em}
@@ -451,6 +455,7 @@ footer .wrap{padding-block:18px;display:flex;justify-content:space-between;gap:1
           <div class="seg" role="group" aria-label="Couleur">
             <button type="button" id="v-pink" aria-pressed="false"><i class="dot" style="background:#ee93b4"></i><span data-i18n="pink"></span></button>
             <button type="button" id="v-blue" aria-pressed="true"><i class="dot" style="background:#2b4f8f"></i><span data-i18n="blue"></span></button>
+            <button type="button" id="v-white" aria-pressed="false"><i class="dot" style="background:#f6f8fc"></i><span data-i18n="white"></span><em class="ltd" data-i18n="limitedShort"></em></button>
           </div>
           <div class="seg" role="group" aria-label="Côté">
             <button type="button" id="v-front" aria-pressed="true" data-i18n="front"></button>
@@ -462,6 +467,7 @@ footer .wrap{padding-block:18px;display:flex;justify-content:space-between;gap:1
           <div class="card" id="card"><div class="face front"><img id="img-front" alt="" draggable="false"></div><div class="face back"><img id="img-back" alt="" draggable="false"></div></div>
           <div class="lens" id="lens"></div>
           <span class="stage-hint" id="stage-hint" data-i18n="hint"></span>
+          <span class="ltd-tag" id="ltd-tag" data-i18n="limited" hidden></span>
           <div class="stage-tools">
             <button type="button" class="tool" id="btn-turn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg><span data-i18n="turn"></span></button>
             <button type="button" class="tool" id="btn-zoom"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M11 8v6M8 11h6"/></svg><span data-i18n="zoom"></span></button>
@@ -625,11 +631,12 @@ footer .wrap{padding-block:18px;display:flex;justify-content:space-between;gap:1
 
 var SRC = {
   pink:  { front: "img/kit_pink_front.webp", back: "img/kit_pink_back.webp" },
-  blue:  { front: "img/kit_blue_front.webp", back: "img/kit_blue_back.webp" }
+  blue:  { front: "img/kit_blue_front.webp", back: "img/kit_blue_back.webp" },
+  white: { front: "img/kit_white_front.webp", back: "img/kit_white_back.webp" }
 };
 var QR_SRC = "img/qr.png";
 // where the name and number sit on each photo (pixels in the 960x1080 photos)
-var BOXES = {"shorts":{"black":{"w":1032,"h":1013,"number":{"x":707,"y":683,"w":117,"h":135}},"white":{"w":1035,"h":1020,"number":{"x":698,"y":686,"w":113,"h":130}}},"pink":{"front":[{"x":417,"y":432,"w":106,"h":123,"p":0}],"back":[{"x":392,"y":210,"w":181,"h":70,"p":0},{"x":357,"y":326,"w":247,"h":289,"p":0}]},"blue":{"front":[{"x":417,"y":432,"w":106,"h":123,"p":0}],"back":[{"x":392,"y":210,"w":181,"h":69,"p":0},{"x":358,"y":325,"w":246,"h":288,"p":0}]}};
+var BOXES = {"shorts":{"black":{"w":1032,"h":1013,"number":{"x":707,"y":683,"w":117,"h":135}},"white":{"w":1035,"h":1020,"number":{"x":698,"y":686,"w":113,"h":130}}},"pink":{"front":[{"x":441,"y":406,"w":112,"h":132,"p":0}],"back":[{"x":418,"y":180,"w":198,"h":72,"p":0},{"x":380,"y":295,"w":269,"h":304,"p":0}]},"blue":{"front":[{"x":431,"y":409,"w":113,"h":130,"p":0}],"back":[{"x":410,"y":175,"w":191,"h":72,"p":0},{"x":372,"y":295,"w":260,"h":301,"p":0}]},"white":{"front":[{"x":437,"y":400,"w":127,"h":150,"p":0}],"back":[{"x":421,"y":185,"w":202,"h":71,"p":0},{"x":381,"y":299,"w":278,"h":304,"p":0}]}};
 // the team's own patterned digits 0-9: [x, y, width, height] in the sprite sheet
 var DIGITS_SRC = "img/digits.webp";
 var DIGIT_RECTS = [[3,3,196,297],[206,3,113,297],[325,3,186,297],[517,3,185,297],[708,3,207,296],[922,3,190,290],[1118,3,182,289],[1307,3,187,289],[1501,3,186,289],[1694,3,185,289]];
@@ -637,7 +644,8 @@ var DIGIT_IMG = null;
 var SIZES = ["XS","S","M","L","XL","XXL","XXXL"];
 var JC = {
   pink:  { base:"#ee93b4", pat:"#f4a9c5", swatch:"#ee93b4" },
-  blue:  { base:"#1d3461", pat:"#4f8fd6", swatch:"#2b4f8f" }
+  blue:  { base:"#1d3461", pat:"#4f8fd6", swatch:"#2b4f8f" },
+  white: { base:"#f6f8fc", pat:"#a9c4ec", swatch:"#f6f8fc", ink:"#1b2a5c", limited:true }   // ink: navy lettering instead of white
 };
 var SC = { white:{ swatch:"#f4f4f1" }, black:{ swatch:"#1d1d20" } };
 /* ===== Image + sponsor slots: change pictures HERE, never in the layout =====
@@ -670,7 +678,7 @@ var T = {
     previewBanner:"Aperçu local : les commandes passées ici ne sont PAS enregistrées. Utilisez le lien publié du site.",
     eyebrow:"Football · Saison 2026–2027",
     lead:"Commandez la tenue officielle de l’équipe du Lycée Français International de Vientiane. Choisissez la couleur, la taille, le nom et le numéro, puis envoyez votre commande.",
-    pink:"Rose", blue:"Bleu", black:"Noir", front:"Face", back:"Dos", zoom:"Zoom détails", close:"Fermer",
+    pink:"Rose", blue:"Bleu", white:"Blanc", limited:"Édition limitée", limitedShort:"Limité", black:"Noir", front:"Face", back:"Dos", zoom:"Zoom détails", close:"Fermer",
     hint:"Survolez pour la loupe · cliquez pour zoomer", turn:"Retourner",
     contactTitle:"Nous contacter",
     newsTitle:"Infos", newsImportant:"Important",
@@ -688,7 +696,7 @@ var T = {
     step2:"Vos articles", step2Hint:"Un article par tenue. Cochez le maillot, le short ou les deux.",
     item:"Article", remove:"Retirer", view:"Voir le maillot",
     jColor:"Couleur du maillot", jSize:"Taille du maillot", backName:"Nom au dos", backNamePh:"ex. DUPONT",
-    number:"Numéro", numberPh:"ex. 10", numberHelp:"2 chiffres maximum", noNumber:"Pas de numéro (badminton)", noNumberShort:"sans numéro", nameHelp:"12 caractères maximum, espaces compris",
+    number:"Numéro", numberPh:"ex. 10", numberHelp:"2 chiffres maximum", noNumber:"Pas de numéro (badminton)", noNumberShort:"sans numéro", city:"Ville (sous le nom)", cityPh:"Tapez une ville, ex. Vientiane", cityHelp:"Facultatif. Choisissez la ville dans la liste", e_cityUnknown:"Ville introuvable : choisissez-la dans la liste", nameHelp:"12 caractères maximum, espaces compris",
     sColor:"Couleur du short", sSize:"Taille du short",
     colors:{pink:"Rose", blue:"Bleu", black:"Noir", white:"Blanc"},
     add:"+ Ajouter un autre article",
@@ -758,7 +766,7 @@ var T = {
     previewBanner:"ຕົວຢ່າງໃນເຄື່ອງ: ຄຳສັ່ງຊື້ທີ່ສົ່ງຢູ່ນີ້ ບໍ່ຖືກບັນທຶກ. ກະລຸນາໃຊ້ລິ້ງເວັບໄຊທີ່ເຜີຍແຜ່.",
     eyebrow:"ບານເຕະ · ລະດູການ 2026–2027",
     lead:"ສັ່ງຊື້ຊຸດກິລາທາງການຂອງທີມ ໂຮງຮຽນຝຣັ່ງສາກົນວຽງຈັນ. ເລືອກສີ, ຂະໜາດ, ຊື່ ແລະ ເບີ, ແລ້ວສົ່ງຄຳສັ່ງຊື້ຂອງທ່ານ.",
-    pink:"ບົວ", blue:"ຟ້າ", black:"ດຳ", front:"ດ້ານໜ້າ", back:"ດ້ານຫຼັງ", zoom:"ຂະຫຍາຍລາຍລະອຽດ", close:"ປິດ",
+    pink:"ບົວ", blue:"ຟ້າ", white:"ຂາວ", limited:"ລຸ້ນຈຳກັດ", limitedShort:"ຈຳກັດ", black:"ດຳ", front:"ດ້ານໜ້າ", back:"ດ້ານຫຼັງ", zoom:"ຂະຫຍາຍລາຍລະອຽດ", close:"ປິດ",
     hint:"ວາງເມົ້າເພື່ອເບິ່ງໃກ້ · ຄລິກເພື່ອຂະຫຍາຍ", turn:"ປີ້ນ",
     contactTitle:"ຕິດຕໍ່ພວກເຮົາ",
     newsTitle:"ຂ່າວສານ", newsImportant:"ສຳຄັນ",
@@ -776,7 +784,7 @@ var T = {
     step2:"ລາຍການຂອງທ່ານ", step2Hint:"ໜຶ່ງລາຍການຕໍ່ໜຶ່ງຊຸດ. ໝາຍເອົາເສື້ອ, ໂສ້ງ ຫຼື ທັງສອງ.",
     item:"ລາຍການ", remove:"ລຶບອອກ", view:"ເບິ່ງເສື້ອ",
     jColor:"ສີເສື້ອ", jSize:"ຂະໜາດເສື້ອ", backName:"ຊື່ຫຼັງເສື້ອ (ອັກສອນລາແຕັງ)", backNamePh:"ຕົວຢ່າງ: SOMPHONE",
-    number:"ເບີ", numberPh:"ຕົວຢ່າງ: 10", numberHelp:"ສູງສຸດ 2 ຕົວເລກ", noNumber:"ບໍ່ມີເບີ (ແບດມິນຕັນ)", noNumberShort:"ບໍ່ມີເບີ", nameHelp:"ສູງສຸດ 12 ຕົວອັກສອນ (ລວມຍະຫວ່າງ)",
+    number:"ເບີ", numberPh:"ຕົວຢ່າງ: 10", numberHelp:"ສູງສຸດ 2 ຕົວເລກ", noNumber:"ບໍ່ມີເບີ (ແບດມິນຕັນ)", noNumberShort:"ບໍ່ມີເບີ", city:"ເມືອງ (ກ້ອງຊື່)", cityPh:"ພິມຊື່ເມືອງ, ເຊັ່ນ Vientiane", cityHelp:"ບໍ່ບັງຄັບ. ເລືອກເມືອງຈາກລາຍການ", e_cityUnknown:"ບໍ່ພົບເມືອງນີ້: ກະລຸນາເລືອກຈາກລາຍການ", nameHelp:"ສູງສຸດ 12 ຕົວອັກສອນ (ລວມຍະຫວ່າງ)",
     sColor:"ສີໂສ້ງ", sSize:"ຂະໜາດໂສ້ງ",
     colors:{pink:"ບົວ", blue:"ຟ້າ", black:"ດຳ", white:"ຂາວ"},
     add:"+ ເພີ່ມລາຍການອື່ນ",
@@ -846,7 +854,7 @@ var T = {
     previewBanner:"Local preview: orders placed here are NOT saved. Use the published link to the site.",
     eyebrow:"Football · 2026–2027 season",
     lead:"Order the official team kit of the Lycée Français International de Vientiane. Pick the color, size, name and number, then send your order.",
-    pink:"Pink", blue:"Blue", black:"Black", front:"Front", back:"Back", zoom:"Zoom on details", close:"Close",
+    pink:"Pink", blue:"Blue", white:"White", limited:"Limited edition", limitedShort:"Limited", black:"Black", front:"Front", back:"Back", zoom:"Zoom on details", close:"Close",
     hint:"Hover for the magnifier · click to zoom", turn:"Turn",
     contactTitle:"Contact us",
     newsTitle:"News", newsImportant:"Important",
@@ -864,7 +872,7 @@ var T = {
     step2:"Your items", step2Hint:"One item per kit. Tick the jersey, the shorts or both.",
     item:"Item", remove:"Remove", view:"See the jersey",
     jColor:"Jersey color", jSize:"Jersey size", backName:"Name on the back", backNamePh:"e.g. DUPONT",
-    number:"Number", numberPh:"e.g. 10", numberHelp:"2 digits maximum", noNumber:"No number (badminton)", noNumberShort:"no number", nameHelp:"12 characters maximum (spaces included)",
+    number:"Number", numberPh:"e.g. 10", numberHelp:"2 digits maximum", noNumber:"No number (badminton)", noNumberShort:"no number", city:"City (under the name)", cityPh:"Type a city, e.g. Vientiane", cityHelp:"Optional. Pick the city in the list", e_cityUnknown:"City not found: pick it in the list", nameHelp:"12 characters maximum (spaces included)",
     sColor:"Shorts color", sSize:"Shorts size",
     colors:{pink:"Pink", blue:"Blue", black:"Black", white:"White"},
     add:"+ Add another item",
@@ -1056,7 +1064,7 @@ function renderContact(){
   $("#contact").hidden = !links.length;
 }
 var uidN = 0;
-function newItem(kind){ var p = kind === "polo"; return { id:"i"+(++uidN), kind: p ? "polo" : "kit", jersey:!p, shorts:!p, jColor:"", jSize:"", name:"", number:"", noNumber:false, sColor:"", sSize:"", pSize:"", flag1:"", flag2:"" }; }
+function newItem(kind){ var p = kind === "polo"; return { id:"i"+(++uidN), kind: p ? "polo" : "kit", jersey:!p, shorts:!p, jColor:"", jSize:"", name:"", number:"", noNumber:false, city:"", sColor:"", sSize:"", pSize:"", flag1:"", flag2:"" }; }
 var state = { buyer:"", tel:"", items:[newItem()], active:0, submitted:false, sending:false, payMethod:"" };
 /* buyer contact: a phone number (8+ digits) or an email address */
 function telOk(v){
@@ -1095,7 +1103,7 @@ function clearDraft(){ try { localStorage.removeItem("ho-draft"); } catch(e) {} 
   try {
     var d = JSON.parse(localStorage.getItem("ho-draft") || "null");
     if (!d || !Array.isArray(d.items) || !d.items.length || !(Date.now() - d.t < 14 * 864e5)) return;
-    var keys = ["jersey","shorts","noNumber","jColor","jSize","name","number","sColor","sSize","nameCut","numberCut","kind","pSize","flag1","flag2"];
+    var keys = ["jersey","shorts","noNumber","jColor","jSize","name","number","sColor","sSize","nameCut","numberCut","kind","pSize","flag1","flag2","city"];
     state.items = d.items.slice(0, 60).map(function(x){
       var it = newItem();
       keys.forEach(function(k){ if (x && typeof x[k] === (k === "jersey" || k === "shorts" || k === "noNumber" ? "boolean" : "string")) it[k] = x[k]; });
@@ -1140,7 +1148,7 @@ function renderPrices(){
 var LOCALES = {fr:"fr-FR", en:"en-GB"};
 var LAO_MONTHS = ["ມັງກອນ","ກຸມພາ","ມີນາ","ເມສາ","ພຶດສະພາ","ມິຖຸນາ","ກໍລະກົດ","ສິງຫາ","ກັນຍາ","ຕຸລາ","ພະຈິກ","ທັນວາ"];
 // colours on sale (Réglages "Maillots proposés" / "Shorts proposés"); an older server sends none -> all
-function jOpts(){ var o = (config.jColors || []).filter(function(c){ return SRC[c]; }); return o.length ? o : ["pink","blue"]; }  // ignores colours this page has no photos for
+function jOpts(){ var o = (config.jColors || []).filter(function(c){ return SRC[c]; }); return o.length ? o : ["pink","blue","white"]; }  // ignores colours this page has no photos for
 function sOpts(){ return config.sColors && config.sColors.length ? config.sColors : ["white","black"]; }
 function hasPrices(){ return config.jersey !== null || config.shorts !== null || (config.polo !== null && config.polo !== undefined); }
 function itemPrice(it){ if (it.kind === "polo") return config.polo || 0; return (it.jersey ? (config.jersey||0) : 0) + (it.shorts ? (config.shorts||0) : 0); }
@@ -1171,8 +1179,8 @@ function applyLang(){
 });
 
 /* ================= Photos: remove the grey studio background ================= */
-var PH = { pink:{}, blue:{} };
-var URLS = { pink:{}, blue:{} };
+var PH = { pink:{}, blue:{}, white:{} };
+var URLS = { pink:{}, blue:{}, white:{} };
 function imgUrl(c, s){ return URLS[c][s] || SRC[c][s]; }
 function loadImg(src){ return new Promise(function(res){ var i = new Image(); i.onload = function(){ res(i); }; i.onerror = function(){ res(null); }; i.src = src; }); }
 
@@ -1210,7 +1218,7 @@ function keyPhoto(img){
 
 function preparePhotos(){
   var jobs = [];
-  ["blue","pink"].forEach(function(c){ ["front","back"].forEach(function(s){
+  ["blue","pink","white"].forEach(function(c){ ["front","back"].forEach(function(s){
     jobs.push(loadImg(SRC[c][s]).then(function(img){
       if (!img) return;
       // the files are already transparent: draw them as they are (keyPhoto stays for other photos)
@@ -1236,7 +1244,9 @@ function markSide(){
 function renderViewer(){
   $("#v-pink").setAttribute("aria-pressed", String(view.color === "pink"));
   $("#v-blue").setAttribute("aria-pressed", String(view.color === "blue"));
-  ["pink","blue"].forEach(function(c){ $("#v-" + c).hidden = jOpts().indexOf(c) < 0; });
+  $("#v-white").setAttribute("aria-pressed", String(view.color === "white"));
+  $("#ltd-tag").hidden = !JC[view.color].limited || !!view.shorts;
+  ["pink","blue","white"].forEach(function(c){ $("#v-" + c).hidden = jOpts().indexOf(c) < 0; });
   if (view.shorts && (sOpts().indexOf(view.shorts) < 0 || !shortsUrl(view.shorts))) view.shorts = null;
   var fi = $("#img-front"), bi = $("#img-back"), cn = T[lang].colors[view.color];
   var fu = view.shorts ? shortsUrl(view.shorts) : imgUrl(view.color, "front");
@@ -1246,7 +1256,7 @@ function renderViewer(){
   $("#card").classList.toggle("flipped", !view.shorts && view.side === "back");
   var th = $("#thumbs");
   if (!thumbsBuilt){
-    ["pink","blue"].forEach(function(c){ ["front","back"].forEach(function(s){
+    ["pink","blue","white"].forEach(function(c){ ["front","back"].forEach(function(s){
       var btn = el("button", {type:"button", "class":"thumb", "data-c":c, "data-s":s}, [el("img", {alt:""}), el("span")]);
       btn.addEventListener("click", function(){ view.color = c; renderViewer(); spinTo(s); });
       th.appendChild(btn);
@@ -1268,6 +1278,7 @@ function renderViewer(){
 function setColor(c){ view.shorts = null; view.color = c; renderViewer(); scheduleCompose(); }
 $("#v-pink").addEventListener("click", function(){ setColor("pink"); });
 $("#v-blue").addEventListener("click", function(){ setColor("blue"); });
+$("#v-white").addEventListener("click", function(){ setColor("white"); });
 $("#v-front").addEventListener("click", function(){ spinTo("front"); });
 $("#v-back").addEventListener("click", function(){ spinTo("back"); });
 $("#btn-zoom").addEventListener("click", function(){ openLightbox(view.shorts); });
@@ -1413,23 +1424,31 @@ function composeAll(){
   clearTimeout(composeLater);
   composeLater = setTimeout(function(){
     var more = false;
-    ["pink","blue"].forEach(function(c){ ["front","back"].forEach(function(s){ if (compose(c, s)) more = true; }); });
+    ["pink","blue","white"].forEach(function(c){ ["front","back"].forEach(function(s){ if (compose(c, s)) more = true; }); });
     if (more) renderViewer();
   }, 900);
   return done;
 }
-function kitName(x, b, text){
+function kitName(x, b, text, even, ink){
   x.save();
   x.font = "600 200px Oswald, 'Arial Narrow', sans-serif";
   var m = x.measureText(text), asc = m.actualBoundingBoxAscent || 145;
   var k = b.h / asc, w = m.width * k, maxW = b.w * 2.3, sx = w > maxW ? maxW / w : 1;
   x.translate(b.x + b.w / 2, b.y + b.h / 2);
-  x.scale(k * sx, k);
-  x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "alphabetic";
+  x.scale(k * sx, k * (even ? sx : 1));   // even: a long city shrinks in both directions instead of getting narrow
+  x.fillStyle = ink || "#fff"; x.textAlign = "center"; x.textBaseline = "alphabetic";
   x.fillText(text, 0, asc / 2);
   x.restore();
 }
 function kitNumber(x, b, text, colorKey){
+  var ink = JC[colorKey] && JC[colorKey].ink;
+  if (DIGIT_IMG && /^\d+$/.test(text) && ink){
+    // the sprite is white: draw it on a layer and recolour it
+    var o = document.createElement("canvas"); o.width = x.canvas.width; o.height = x.canvas.height;
+    var ox = o.getContext("2d"); kitDigits(ox, b, text);
+    ox.globalCompositeOperation = "source-in"; ox.fillStyle = ink; ox.fillRect(0, 0, o.width, o.height);
+    x.drawImage(o, 0, 0); return;
+  }
   if (DIGIT_IMG && /^\d+$/.test(text)) return kitDigits(x, b, text);
   return kitNumberFont(x, b, text, colorKey);
 }
@@ -1456,8 +1475,8 @@ function kitNumberFont(x, b, text, colorKey){
   var bx = o.width / 2, by = fs * 0.1 + asc;
   ox.fillStyle = "#fff"; ox.fillText(text, bx, by);
   ox.globalCompositeOperation = "source-in"; ox.fillStyle = C.base; ox.fillRect(0, 0, o.width, o.height);
-  ox.globalCompositeOperation = "source-atop"; ox.fillStyle = ox.createPattern(latticeTile(30, "#ffffff", 2.6), "repeat"); ox.fillRect(0, 0, o.width, o.height);
-  ox.globalCompositeOperation = "source-over"; ox.lineWidth = fs * 0.03; ox.strokeStyle = "#fff"; ox.lineJoin = "round"; ox.strokeText(text, bx, by);
+  ox.globalCompositeOperation = "source-atop"; ox.fillStyle = ox.createPattern(latticeTile(30, C.ink || "#ffffff", 2.6), "repeat"); ox.fillRect(0, 0, o.width, o.height);
+  ox.globalCompositeOperation = "source-over"; ox.lineWidth = fs * 0.03; ox.strokeStyle = C.ink || "#fff"; ox.lineJoin = "round"; ox.strokeText(text, bx, by);
   var k = b.h / asc, dw = o.width * k, dh = o.height * k, maxW = b.w * 1.7;
   var sx = (m.width * k) > maxW ? maxW / (m.width * k) : 1;
   x.drawImage(o, b.x + b.w / 2 - dw * sx / 2, b.y + b.h / 2 - (by - asc / 2) * k, dw * sx, dh);
@@ -1467,14 +1486,14 @@ function compose(c, s){
   if (!P || !B || !fontsReady) return false;
   var it = state.items[state.active] || {};
   var name = (it.name || "").trim().toUpperCase() || (lang === "fr" ? "NOM" : "NAME");
-  var num = it.noNumber ? "" : (it.number || "10");
-  var key = name + "|" + num + "|" + (DIGIT_IMG ? 1 : 0);
+  var num = it.noNumber ? "" : (it.number || "10"), city = it.noNumber ? cityPrint(it) : "";
+  var key = name + "|" + num + "|" + city + "|" + (DIGIT_IMG ? 1 : 0);
   if (P.composedKey === key && URLS[c][s]) return false;
   var cv = document.createElement("canvas"); cv.width = P.w; cv.height = P.h;
   var x = cv.getContext("2d");
   x.fillStyle = "#fff"; x.fillRect(0, 0, P.w, P.h);
   x.drawImage(P.canvas, 0, 0);
-  if (s === "back"){ if (B[0]) kitName(x, B[0], name); if (B[1] && num) kitNumber(x, B[1], num, c); }
+  if (s === "back"){ var ink = JC[c] && JC[c].ink; if (B[0]) kitName(x, B[0], name, false, ink); if (B[1] && num) kitNumber(x, B[1], num, c); if (B[0] && city) kitName(x, {x:B[0].x, y:B[0].y + B[0].h * 1.5, w:B[0].w, h:B[0].h}, city, true, ink); }
   else if (B[0] && num) kitNumber(x, B[0], num, c);
   try { URLS[c][s] = cv.toDataURL("image/jpeg", 0.92); P.composedKey = key; } catch (e) { return false; }
   return true;
@@ -1575,26 +1594,33 @@ function drawPrint(){
   x.fillStyle = C.base; x.fillRect(0, 0, W, H);
   x.fillStyle = x.createPattern(latticeTile(30, C.pat, 1.6), "repeat"); x.fillRect(0, 0, W, H);
   var name = (it.name || "").trim().toUpperCase(), num = it.number || "";
-  var nm = name || (lang === "fr" ? "NOM" : "NAME"), nu = it.noNumber ? "" : (num || "10");
+  var cityP = it.noNumber ? cityPrint(it) : "", nm = name || (lang === "fr" ? "NOM" : "NAME"), nu = it.noNumber ? "" : (num || "10");
+  var INK = C.ink || "#fff";
   x.save(); x.globalAlpha = name ? 1 : 0.45;
-  x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "alphabetic";
+  x.fillStyle = INK; x.textAlign = "center"; x.textBaseline = "alphabetic";
   x.font = "600 92px Oswald, 'Arial Narrow', sans-serif";
   var w = x.measureText(nm).width, max = W * 0.86;
   x.translate(W / 2, 150); if (w > max) x.scale(max / w, 1); x.fillText(nm, 0, 0); x.restore();
+  // badminton city: same lettering as the name, on the line under it (a long name shrinks evenly)
+  if (cityP){
+    x.save(); x.fillStyle = INK; x.textAlign = "center"; x.textBaseline = "alphabetic"; x.font = "600 92px Oswald, 'Arial Narrow', sans-serif";
+    var cw = x.measureText(cityP).width, cs = cw > max ? max / cw : 1;
+    x.translate(W / 2, 265 - 33 * (1 - cs)); x.scale(cs, cs); x.fillText(cityP, 0, 0); x.restore();
+  }
   var o = document.createElement("canvas"); o.width = W; o.height = H; var ox = o.getContext("2d");
   ox.font = "700 360px Oswald, 'Arial Narrow', sans-serif"; ox.textAlign = "center"; ox.textBaseline = "alphabetic";
   var nw = ox.measureText(nu).width, nmax = W * 0.84, sc = nw > nmax ? nmax / nw : 1;
   ox.translate(W / 2, 545); ox.scale(sc, 1); ox.fillStyle = "#fff"; ox.fillText(nu, 0, 0);
   ox.setTransform(1, 0, 0, 1, 0, 0);
   ox.globalCompositeOperation = "source-in"; ox.fillStyle = C.base; ox.fillRect(0, 0, W, H);
-  ox.globalCompositeOperation = "source-atop"; ox.fillStyle = ox.createPattern(latticeTile(26, "#ffffff", 2.2), "repeat"); ox.fillRect(0, 0, W, H);
+  ox.globalCompositeOperation = "source-atop"; ox.fillStyle = ox.createPattern(latticeTile(26, INK, 2.2), "repeat"); ox.fillRect(0, 0, W, H);
   ox.globalCompositeOperation = "source-over"; ox.translate(W / 2, 545); ox.scale(sc, 1);
-  ox.lineWidth = 9; ox.strokeStyle = "#fff"; ox.lineJoin = "round"; ox.strokeText(nu, 0, 0);
+  ox.lineWidth = 9; ox.strokeStyle = INK; ox.lineJoin = "round"; ox.strokeText(nu, 0, 0);
   x.save(); x.globalAlpha = num ? 1 : 0.45; x.drawImage(o, 0, 0); x.restore();
   scheduleCompose();
   var txt = $("#print-text");
-  if (!name && !num) txt.textContent = t("printEmpty");
-  else txt.textContent = t("printOf").replace("{n}", state.active + 1).replace("{c}", T[lang].colors[key].toLowerCase()) + " — " + [name, num].filter(Boolean).join(" ");
+  if (!name && !num && !cityP) txt.textContent = t("printEmpty");
+  else txt.textContent = t("printOf").replace("{n}", state.active + 1).replace("{c}", T[lang].colors[key].toLowerCase()) + " — " + [name, num, cityP].filter(Boolean).join(" ");
 }
 
 /* ================= Items form ================= */
@@ -1610,7 +1636,7 @@ function radioGroup(kind, it, field, options, colorMap){
       renderRecap(); drawPrint();
     });
     var face = kind === "sw"
-      ? el("span", null, [el("i", {style:"background:" + colorMap[opt].swatch}), document.createTextNode(T[lang].colors[opt])])
+      ? el("span", null, [el("i", {style:"background:" + colorMap[opt].swatch}), document.createTextNode(T[lang].colors[opt])].concat(colorMap[opt].limited ? [el("em", {"class":"ltd", text:t("limitedShort")})] : []))
       : el("span", {text: opt});
     wrap.appendChild(el("label", {"class": kind, "for": id}, [input, face]));
   });
@@ -1732,6 +1758,8 @@ function renderItems(){
       noNum.addEventListener("change", function(){
         it.noNumber = noNum.checked; numIn.disabled = it.noNumber;
         if (it.noNumber){ it.number = ""; it.numberCut = ""; numIn.value = ""; setCount(it, "number", 0, 2); showCut(it); }
+        else { it.city = ""; cityBox.querySelector("input").value = ""; clearErr(it, "city"); }
+        cityBox.hidden = !it.noNumber;
         clearErr(it, "number"); renderRecap(); drawPrint(); composeAll(); renderViewer(); saveDraft();
       });
       var numBox = fieldBox(it, "number", t("number"), numIn, t("numberHelp"), numId);
@@ -1742,6 +1770,8 @@ function renderItems(){
       ]);
       g.querySelectorAll(".field").forEach(function(f){ f.style.marginTop = "0"; });
       part.appendChild(g);
+      var cityBox = cityField(it); cityBox.hidden = !it.noNumber;
+      part.appendChild(cityBox);
       card.appendChild(part);
     }
     if (it.shorts){
@@ -1832,7 +1862,7 @@ function validate(){
       else if (!it.name.trim()) errs.push({it:it, key:"name"});
       else if (it.name.trim().length > 12) errs.push({it:it, key:"name", msg:"nameLong", n:it.name.trim().length});
       else if (!NAME_OK.test(it.name.trim())) errs.push({it:it, key:"name", msg:"nameChars"});
-      if (it.noNumber){}
+      if (it.noNumber){ if (it.city.trim() && !findCity(it.city)) errs.push({it:it, key:"city", msg:"cityUnknown"}); }
       else if (it.numberCut) errs.push({it:it, key:"number", msg:"numberCut", v:it.numberCut});
       else if (!/^\d+$/.test(it.number)) errs.push({it:it, key:"number"});
       else if (it.number.length > 2) errs.push({it:it, key:"number", msg:"numberLong", n:it.number.length});
@@ -1897,7 +1927,7 @@ function itemLines(it){
     var parts = [t("lineJersey")];
     if (it.jColor) parts.push(T[lang].colors[it.jColor].toLowerCase());
     if (it.jSize) parts.push(it.jSize);
-    var who = [it.name.trim().toUpperCase(), it.noNumber ? "(" + t("noNumberShort") + ")" : it.number].filter(Boolean).join(" ");
+    var who = [it.name.trim().toUpperCase(), it.noNumber ? "(" + (findCity(it.city) || t("noNumberShort")) + ")" : it.number].filter(Boolean).join(" ");
     out.push({what: parts.join(" · ") + (who ? " — " + who : ""), price: config.jersey});
   }
   if (it.shorts){
@@ -1961,7 +1991,7 @@ $("#order-form").addEventListener("submit", function(ev){
       if (it.kind === "polo") return { polo:true, jersey:false, shorts:false, pSize: it.pSize, flags:[it.flag1, it.flag2], flagNames:[countryName(it.flag1, "fr"), countryName(it.flag2, "fr")] };
       return { jersey:it.jersey, shorts:it.shorts,
         jColor: it.jersey ? it.jColor : "", jSize: it.jersey ? it.jSize : "",
-        name: it.jersey ? it.name.trim() : "", number: it.jersey && !it.noNumber ? it.number : "", noNumber: !!(it.jersey && it.noNumber),
+        name: it.jersey ? it.name.trim() : "", number: it.jersey && !it.noNumber ? it.number : "", noNumber: !!(it.jersey && it.noNumber), city: it.jersey && it.noNumber ? (findCity(it.city) || "") : "",
         sColor: it.shorts ? it.sColor : "", sSize: it.shorts ? it.sSize : "" };
     })
   };
@@ -2176,6 +2206,64 @@ var COUNTRIES = ("ad ae af ag ai al am ao ar as at au aw ax az ba bb bd be bf bg
   "om pa pe pf pg ph pk pl pm pn pr ps pt pw py qa re ro rs ru rw sa sb sc sd se sg sh si sk sl sm sn so sr ss st sv sx sy sz tc td tf tg th tj tk tl tm tn to tr tt tv tw tz " +
   "ua ug us uy uz va vc ve vg vi vn vu wf ws xk ye yt za zm zw").split(" ");
 var TOP_COUNTRIES = ["la", "fr", "th"];
+/* badminton shirt cities, local spelling (printed in capitals); "|" = other names that also find it. First block stays on top. */
+var CITIES = ("Vientiane;Paris;Bangkok;" +
+  "Luang Prabang;Pakse;Savannakhet;Thakhek;Vang Vieng;Phonsavan;Xam Neua;Oudomxay;Luang Namtha;Houayxay;Sainyabuli;Paksan;Salavan;Attapeu;Champasak;" +
+  "Lyon;Marseille;Toulouse;Nice;Nantes;Strasbourg;Montpellier;Bordeaux;Lille;Rennes;Grenoble;Saint-Denis|Reunion;Nouméa;Papeete;" +
+  "Chiang Mai;Chiang Rai;Phuket;Pattaya;Khon Kaen;Udon Thani;Nong Khai;Hat Yai;" +
+  "Kabul;Tirana;Alger|Algiers;Andorra la Vella;Luanda;Buenos Aires;Córdoba;Yerevan;Canberra;Sydney;Melbourne;Brisbane;Perth;Wien|Vienna|Vienne;Baku;Nassau;Manama;Dhaka;Bridgetown;Minsk;" +
+  "Bruxelles|Brussels|Brussel;Antwerpen|Antwerp|Anvers;Belmopan;Porto-Novo;Cotonou;Thimphu;La Paz;Sucre;Sarajevo;Gaborone;Brasília;São Paulo|Sao Paulo;Rio de Janeiro;Bandar Seri Begawan;Sofia;Ouagadougou;Gitega;" +
+  "Phnom Penh;Siem Reap;Yaoundé;Douala;Ottawa;Toronto;Montréal|Montreal;Québec|Quebec;Vancouver;Praia;Bangui;N'Djamena;Santiago;Beijing|Pékin|Peking;Shanghai;Guangzhou|Canton;Shenzhen;Chengdu;Chongqing;" +
+  "Kunming;Wuhan;Xi'an;Hangzhou;Nanjing;Tianjin;Hong Kong;Macau|Macao;Taipei;Bogotá|Bogota;Medellín|Medellin;Moroni;Kinshasa;Brazzaville;San José|San Jose;Yamoussoukro;Abidjan;Zagreb;La Habana|Havana|La Havane;" +
+  "Lefkosia|Nicosia|Nicosie;Praha|Prague;København|Copenhagen|Copenhague;Djibouti;Roseau;Santo Domingo|Saint-Domingue;Dili;Quito;Guayaquil;Cairo|Le Caire|Al-Qahira;Alexandria|Alexandrie;San Salvador;Malabo;Asmara;" +
+  "Tallinn;Mbabane;Addis Ababa|Addis-Abeba;Suva;Helsinki;Libreville;Banjul;Tbilisi;Berlin;Hamburg|Hambourg;München|Munich;Frankfurt|Francfort;Köln|Cologne;Accra;Athína|Athens|Athènes;St. George's;Guatemala;" +
+  "Conakry;Bissau;Georgetown;Port-au-Prince;Tegucigalpa;Budapest;Reykjavík|Reykjavik;New Delhi|Delhi;Mumbai|Bombay;Kolkata|Calcutta;Chennai|Madras;Bengaluru|Bangalore;Hyderabad;Jakarta;Surabaya;Denpasar|Bali;" +
+  "Tehran|Téhéran;Baghdad|Bagdad;Dublin;Jerusalem|Jérusalem;Tel Aviv;Roma|Rome;Milano|Milan;Napoli|Naples;Torino|Turin;Firenze|Florence;Venezia|Venice|Venise;Kingston;Tokyo;Osaka;Kyoto;Yokohama;Amman;" +
+  "Astana;Almaty;Nairobi;Tarawa;Prishtinë|Pristina;Kuwait City|Koweït;Bishkek;Riga;Beirut|Beyrouth;Maseru;Monrovia;Tripoli;Vaduz;Vilnius;Luxembourg;Antananarivo;Lilongwe;Kuala Lumpur;Malé|Male;Bamako;" +
+  "Valletta|La Valette;Majuro;Nouakchott;Port Louis;Ciudad de México|Mexico City|Mexico;Guadalajara;Monterrey;Palikir;Chișinău|Chisinau;Monaco;Ulaanbaatar|Oulan-Bator;Podgorica;Rabat;Casablanca;Marrakech;" +
+  "Maputo;Naypyidaw;Yangon|Rangoon;Mandalay;Windhoek;Kathmandu|Katmandou;Amsterdam;Den Haag|The Hague|La Haye;Rotterdam;Wellington;Auckland;Managua;Niamey;Abuja;Lagos;Pyongyang;Skopje;Oslo;Muscat|Mascate;" +
+  "Islamabad;Karachi;Lahore;Ngerulmud;Panamá|Panama;Port Moresby;Asunción|Asuncion;Lima;Manila|Manille;Cebu;Warszawa|Warsaw|Varsovie;Kraków|Krakow|Cracovie;Lisboa|Lisbon|Lisbonne;Porto;Doha;" +
+  "București|Bucharest|Bucarest;Moskva|Moscow|Moscou;Sankt-Peterburg|Saint Petersburg|Saint-Pétersbourg;Kigali;Basseterre;Castries;Kingstown;Apia;San Marino|Saint-Marin;São Tomé|Sao Tome;Riyadh|Riyad;Jeddah|Djeddah;" +
+  "Dakar;Beograd|Belgrade;Victoria;Freetown;Singapore|Singapour;Bratislava;Ljubljana;Honiara;Mogadishu|Mogadiscio;Pretoria;Johannesburg;Cape Town|Le Cap;Durban;Seoul|Séoul;Busan;Juba;Madrid;Barcelona|Barcelone;" +
+  "Valencia|Valence;Sevilla|Seville|Séville;Colombo;Khartoum;Paramaribo;Stockholm;Göteborg|Gothenburg;Bern|Berne;Zürich|Zurich;Genève|Geneva|Genf;Damascus|Damas;Dushanbe|Douchanbé;Dodoma;Dar es Salaam;Lomé|Lome;" +
+  "Nuku'alofa;Port of Spain;Tunis;Ankara;İstanbul|Istanbul;Ashgabat|Achgabat;Funafuti;Kampala;Kyiv|Kiev;Abu Dhabi;Dubai|Dubaï;London|Londres;Manchester;Liverpool;Birmingham;Edinburgh|Édimbourg;Glasgow;" +
+  "Washington;New York;Los Angeles;San Francisco;Chicago;Houston;Miami;Seattle;Boston;Las Vegas;Atlanta;Dallas;Philadelphia|Philadelphie;Honolulu;Montevideo;Tashkent|Tachkent;Port Vila;Caracas;" +
+  "Hà Nội|Hanoi;Hồ Chí Minh|Ho Chi Minh City|Saigon;Đà Nẵng|Da Nang;Huế|Hue;Sanaa;Lusaka;Harare").split(";").map(function(c){ return c.split("|"); });
+function findCity(v){
+  var p = plain(v); if (!p) return "";
+  for (var i = 0; i < CITIES.length; i++) if (CITIES[i].some(function(n){ return plain(n) === p; })) return CITIES[i][0];
+  return null;
+}
+function cityPrint(it){ var c = findCity(it.city); return c ? c.toUpperCase() : ""; }
+function cityList(){
+  if (!document.getElementById("cities")){
+    var d = el("datalist", {id:"cities"}), top = CITIES.slice(0, 3), rest = CITIES.slice(3).sort(function(a, b){ return a[0].localeCompare(b[0]); });
+    top.concat(rest).forEach(function(c){ d.appendChild(el("option", c[1] ? {value:c[0], label:c.slice(1).join(" / ")} : {value:c[0]})); });
+    document.body.appendChild(d);
+  }
+  return "cities";
+}
+function cityField(it){
+  var id = "city-" + it.id;
+  var inp = el("input", {"class":"input", id:id, type:"text", list:cityList(), autocomplete:"off", spellcheck:"false", placeholder:t("cityPh")});
+  inp.value = it.city || "";
+  inp.addEventListener("input", function(){
+    it.city = inp.value; if (!inp.value.trim() || findCity(inp.value)) clearErr(it, "city");
+    var c = cityPrint(it);
+    // letters like Ü or ồ may need an extra piece of the font before drawing
+    if (c && document.fonts && document.fonts.load) document.fonts.load("700 40px Oswald", c).then(function(){ composeAll(); renderViewer(); drawPrint(); });
+    renderRecap(); drawPrint(); spinTo("back");
+  });
+  // leaving the box with a name that is not in the list: say so straight away
+  inp.addEventListener("change", function(){
+    saveDraft();
+    if (!inp.value.trim() || findCity(inp.value)) { var c = findCity(inp.value); if (c && c !== inp.value){ inp.value = c; it.city = c; } return; }
+    var f = document.getElementById("f-city-" + it.id), m = document.getElementById("e-city-" + it.id);
+    if (f) f.classList.add("invalid"); if (m){ m.textContent = t("e_cityUnknown"); m.hidden = false; }
+  });
+  inp.addEventListener("focus", function(){ spinTo("back"); });
+  return fieldBox(it, "city", t("city"), inp, t("cityHelp"), id);
+}
 var LO_NAMES = {la:"ລາວ", fr:"ຝຣັ່ງ", th:"ໄທ", vn:"ຫວຽດນາມ", kh:"ກຳປູເຈຍ", cn:"ຈີນ", jp:"ຍີ່ປຸ່ນ", kr:"ເກົາຫຼີໃຕ້", us:"ອາເມລິກາ", gb:"ອັງກິດ", au:"ອົດສະຕຣາລີ", de:"ເຢຍລະມັນ", in:"ອິນເດຍ", mm:"ມຽນມາ", sg:"ສິງກະໂປ", my:"ມາເລເຊຍ", ph:"ຟິລິບປິນ", id:"ອິນໂດເນເຊຍ", be:"ແບນຊິກ", ch:"ສະວິດເຊີແລນ", ca:"ການາດາ", it:"ອີຕາລີ", es:"ແອັດສະປາຍ"};
 var tab = "kit";
 function flagUrl(c){ return "https://flagcdn.com/" + c + ".svg"; }
@@ -2334,7 +2422,7 @@ applyLang();
 switchTab(location.hash === "#polo" || state.items.every(function(x){ return x.kind === "polo"; }) ? "polo" : "kit", location.hash !== "#polo");
 // settings remembered from the last visit (7 days): prices, code field and payment show at once
 // copy of the settings taken when the page was uploaded: used on a first visit until the sheet answers (news left out)
-var BAKED_CONFIG = {"open":true,"closes":"","whatsapp":"+856 20 58 95 38 50","codeRequired":true,"jColors":["pink","blue"],"sColors":["white","black"],"jersey":360000,"shorts":200000,"polo":350000,"currency":"LAK","news":[],"pay":{"bank":"LDB Bank (LAO QR / LAPNet)","accountName":"SIMON MAUDCE DOUSSANTOUSE","accountNumber":"","phone":"58953850","cash":"Foyer, auprès de Simon"},"contact":{"phone":"+856 20 92 25 11 09","phoneName":"","phone2":"+856 20 58 95 38 50","phone2Name":"","email":"hoffetolympique@gmail.com","emailName":"Écrivez-nous","instagramName":"Suivez-nous","instagram":"@hoffetolympique"}};
+var BAKED_CONFIG = {"open":true,"closes":"","whatsapp":"+856 20 58 95 38 50","codeRequired":true,"jColors":["pink","blue","white"],"sColors":["white","black"],"jersey":360000,"shorts":200000,"polo":350000,"currency":"LAK","news":[],"pay":{"bank":"LDB Bank (LAO QR / LAPNet)","accountName":"SIMON MAUDCE DOUSSANTOUSE","accountNumber":"","phone":"58953850","cash":"Foyer, auprès de Simon"},"contact":{"phone":"+856 20 92 25 11 09","phoneName":"","phone2":"+856 20 58 95 38 50","phone2Name":"","email":"hoffetolympique@gmail.com","emailName":"Écrivez-nous","instagramName":"Suivez-nous","instagram":"@hoffetolympique"}};
 if (!configFresh){ var cc = null; try { cc = JSON.parse(localStorage.getItem("ho-config") || "null"); } catch(e) {} applyConfig(cc && cc.c && Date.now() - cc.t < 7 * 864e5 ? cc.c : BAKED_CONFIG); }
 checkSavedOrder();
 setTimeout(hideHint, 5000);
