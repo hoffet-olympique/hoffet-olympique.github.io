@@ -21,7 +21,7 @@
 <link rel="preload" as="image" href="img/kit_blue_front.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&family=Roboto+Slab:wght@800&family=Noto+Sans+Lao:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&family=Graduate&family=Tektur:wght@900&family=Noto+Sans+Lao:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: slim navy club header, then a fitting room — jersey photos left (sticky on desktop), order sheet right, all on white. */
 :root{
@@ -1504,27 +1504,29 @@ function kitNumberFont(x, b, text, colorKey){
   var sx = (m.width * k) > maxW ? maxW / (m.width * k) : 1;
   x.drawImage(o, b.x + b.w / 2 - dw * sx / 2, b.y + b.h / 2 - (by - asc / 2) * k, dw * sx, dh);
 }
-/* girls' jerseys: name in a slab serif, block number with an inner line (the "00" fills the box width) */
-var SLAB = "'Roboto Slab', Georgia, serif";
+/* girls' jerseys: Graduate (college block, as on the mockup), thickened; block number with an inner line (the "00" fills the box width) */
+var SLAB = "Graduate, 'Roboto Slab', Georgia, serif";
 function girlsName(x, b, text, C){
-  x.save(); x.font = "800 200px " + SLAB;
-  var m = x.measureText(text), asc = m.actualBoundingBoxAscent || 140;
+  x.save(); x.font = "200px " + SLAB;
+  var lw = 200 * 0.05, m = x.measureText(text), asc = (m.actualBoundingBoxAscent || 140) + lw;
   var k = b.h / asc, w = m.width * k, maxW = b.w * 1.6, sx = w > maxW ? maxW / w : 1;
   x.translate(b.x + b.w / 2, b.y + b.h / 2); x.scale(k * sx, k);
-  x.fillStyle = C.ink; x.textAlign = "center"; x.textBaseline = "alphabetic"; x.fillText(text, 0, asc / 2);
+  x.fillStyle = x.strokeStyle = C.ink; x.lineWidth = lw; x.lineJoin = "miter"; x.textAlign = "center"; x.textBaseline = "alphabetic";
+  x.fillText(text, 0, asc / 2 - lw / 2); x.strokeText(text, 0, asc / 2 - lw / 2);
   x.restore();
 }
 function girlsNumber(x, b, text, C){
-  var fs = 400, f = "700 " + fs + "px Oswald, 'Arial Narrow', sans-serif";
+  var fs = 400, f = "900 " + fs + "px Tektur, Oswald, sans-serif";
   var o = document.createElement("canvas"), ox = o.getContext("2d"); ox.font = f;
   var two = ox.measureText("00").width, m = ox.measureText(text), asc = m.actualBoundingBoxAscent || fs * 0.72;
   o.width = Math.ceil(Math.max(two, m.width) + fs * 0.2); o.height = Math.ceil(asc + fs * 0.2);
-  ox.font = f; ox.textAlign = "center"; ox.textBaseline = "alphabetic"; ox.lineJoin = "round";
-  var bx = o.width / 2, by = fs * 0.1 + asc;
-  // fattened digits (the mockup's are heavy), then a thin line of the other colour just inside the outer edge
+  ox.font = f; ox.textAlign = "center"; ox.textBaseline = "alphabetic"; ox.lineJoin = "miter";
+  var bx = o.width / 2, by = fs * 0.1 + asc, rim = asc * 0.045, line = asc * 0.022;
   ox.fillStyle = C.ink; ox.fillText(text, bx, by);
-  ox.lineWidth = fs * 0.12; ox.strokeStyle = C.ink; ox.strokeText(text, bx, by);
-  ox.lineWidth = fs * 0.032; ox.strokeStyle = C.line; ox.strokeText(text, bx, by);
+  // only over the digit itself: a band of the other colour from the edge inwards, then the outer rim painted back
+  ox.globalCompositeOperation = "source-atop";
+  ox.lineWidth = 2 * (rim + line); ox.strokeStyle = C.line; ox.strokeText(text, bx, by);
+  ox.lineWidth = 2 * rim; ox.strokeStyle = C.ink; ox.strokeText(text, bx, by);
   var ky = b.h / asc, kx = b.w / two;
   x.drawImage(o, b.x + b.w / 2 - o.width * kx / 2, b.y + b.h / 2 - (by - asc / 2) * ky, o.width * kx, o.height * ky);
 }
@@ -1534,7 +1536,7 @@ function compose(c, s){
   var it = state.items[state.active] || {};
   var name = (it.name || "").trim().toUpperCase() || (lang === "fr" ? "NOM" : "NAME");
   var num = it.noNumber ? "" : (it.number || "10"), city = it.noNumber ? cityPrint(it) : "";
-  var key = name + "|" + num + "|" + city + "|" + (DIGIT_IMG ? 1 : 0) + (JC[c].girls && document.fonts && document.fonts.check("800 40px " + SLAB) ? 1 : 0);
+  var key = name + "|" + num + "|" + city + "|" + (DIGIT_IMG ? 1 : 0) + (JC[c].girls && document.fonts && document.fonts.check("40px " + SLAB) && document.fonts.check("900 40px Tektur") ? 1 : 0);
   if (P.composedKey === key && URLS[c][s]) return false;
   var cv = document.createElement("canvas"); cv.width = P.w; cv.height = P.h;
   var x = cv.getContext("2d");
@@ -2487,7 +2489,7 @@ setTimeout(hideHint, 5000);
 renderSlots();
 Promise.all([preparePhotos(), loadShorts(), loadImg(DIGITS_SRC).then(function(i){ DIGIT_IMG = i; })]).then(function(){ composeAll(); renderViewer(); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fontsReady = true; drawPrint(); });
-if (GIRLS && document.fonts && document.fonts.load) document.fonts.load("800 40px " + SLAB).then(function(){ drawPrint(); scheduleCompose(); });
+if (GIRLS && document.fonts && document.fonts.load) Promise.all([document.fonts.load("40px " + SLAB), document.fonts.load("900 40px Tektur")]).then(function(){ drawPrint(); scheduleCompose(); });
 })();
 </script>
 </body>
