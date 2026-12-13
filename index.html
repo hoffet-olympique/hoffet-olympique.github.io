@@ -81,6 +81,9 @@ main .wrap{padding-block:32px 72px}
 .seg button{border:0;background:transparent;padding:8px 14px;font-size:13px;font-weight:500;cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
 .seg button + button{border-left:1px solid var(--line-strong)}
 .seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.prof-badge{display:none}
+.prof .prof-badge{display:inline-block;margin:0 0 10px;background:#fff;color:var(--navy);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.prof .tabs,.prof #gallery,.prof [id^="f-pick-"]{display:none !important}
 .seg .dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
 .ltd{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--red);border-radius:999px;padding:2px 6px;margin-left:2px;line-height:1.2}
 .ltd-tag{position:absolute;right:12px;top:12px;z-index:4;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--red);padding:5px 11px;border-radius:999px;pointer-events:none}
@@ -429,6 +432,7 @@ footer .wrap{padding-block:18px;display:flex;justify-content:space-between;gap:1
     <div class="hero">
       <div class="eyebrow"><span class="tricolor" aria-hidden="true"><i class="c-blue"></i><i class="c-white"></i><i class="c-red"></i></span><span data-i18n="eyebrow"></span></div>
       <h1>Hoffet <span>Olympique</span></h1>
+      <p class="prof-badge" data-i18n="profBadge"></p>
       <p data-i18n="lead"></p>
       <div class="prices" id="prices" hidden></div>
       <p class="deadline" id="deadline" hidden></p>
@@ -662,6 +666,9 @@ var LIVE = !!(window.google && google.script && google.script.run);
 var API_URL = "https://script.google.com/macros/s/AKfycbwhtKPz7gA9mPARFaGDEbEWnBU0ClLLSjqBg5uSs0LeIYnL4Y8UE_-iCrLn6MsfR4c/exec";
 var REMOTE = !LIVE && /^https?:$/.test(location.protocol);
 var DEMO = !LIVE && !REMOTE && location.hash === "#demo";
+// teachers' link: https://hoffet-olympique.github.io/?profs (jerseys only, teacher price and code)
+var PROF = /[?&]profs?(=|&|$)/.test(location.search);
+if (PROF) document.documentElement.classList.add("prof");
 
 var T = {
   fr: {
@@ -676,7 +683,7 @@ var T = {
     step2HintPolo:"Un polo par personne : la taille et les deux drapeaux.", addPolo:"+ Ajouter un polo", viewPolo:"Voir le polo",
     e_pSize:"Choisissez la taille du polo.", e_flag1:"Choisissez le premier drapeau.", e_flag2:"Choisissez le deuxième drapeau.",
     previewBanner:"Aperçu local : les commandes passées ici ne sont PAS enregistrées. Utilisez le lien publié du site.",
-    eyebrow:"Football · Saison 2026–2027",
+    eyebrow:"Football · Saison 2026–2027", profBadge:"Espace professeurs", profLead:"Commandes réservées aux professeurs : choisissez la couleur et la taille du maillot, le nom et le numéro au dos, puis envoyez votre commande.",
     lead:"Commandez la tenue officielle de l’équipe du Lycée Français International de Vientiane. Choisissez la couleur, la taille, le nom et le numéro, puis envoyez votre commande.",
     pink:"Rose", blue:"Bleu", white:"Blanc", limited:"Édition limitée", limitedShort:"Limité", black:"Noir", front:"Face", back:"Dos", zoom:"Zoom détails", close:"Fermer",
     hint:"Survolez pour la loupe · cliquez pour zoomer", turn:"Retourner",
@@ -764,7 +771,7 @@ var T = {
     step2HintPolo:"ໜຶ່ງເສື້ອໂປໂລຕໍ່ຄົນ: ຂະໜາດ ແລະ ທຸງສອງອັນ.", addPolo:"+ ເພີ່ມເສື້ອໂປໂລ", viewPolo:"ເບິ່ງເສື້ອໂປໂລ",
     e_pSize:"ເລືອກຂະໜາດເສື້ອໂປໂລ.", e_flag1:"ເລືອກທຸງທຳອິດ.", e_flag2:"ເລືອກທຸງທີສອງ.",
     previewBanner:"ຕົວຢ່າງໃນເຄື່ອງ: ຄຳສັ່ງຊື້ທີ່ສົ່ງຢູ່ນີ້ ບໍ່ຖືກບັນທຶກ. ກະລຸນາໃຊ້ລິ້ງເວັບໄຊທີ່ເຜີຍແຜ່.",
-    eyebrow:"ບານເຕະ · ລະດູການ 2026–2027",
+    eyebrow:"ບານເຕະ · ລະດູການ 2026–2027", profBadge:"ສຳລັບຄູ", profLead:"ສັ່ງສະເພາະຄູ: ເລືອກສີ ແລະ ຂະໜາດເສື້ອ, ຊື່ ແລະ ເບີດ້ານຫຼັງ, ແລ້ວສົ່ງຄຳສັ່ງຊື້.",
     lead:"ສັ່ງຊື້ຊຸດກິລາທາງການຂອງທີມ ໂຮງຮຽນຝຣັ່ງສາກົນວຽງຈັນ. ເລືອກສີ, ຂະໜາດ, ຊື່ ແລະ ເບີ, ແລ້ວສົ່ງຄຳສັ່ງຊື້ຂອງທ່ານ.",
     pink:"ບົວ", blue:"ຟ້າ", white:"ຂາວ", limited:"ລຸ້ນຈຳກັດ", limitedShort:"ຈຳກັດ", black:"ດຳ", front:"ດ້ານໜ້າ", back:"ດ້ານຫຼັງ", zoom:"ຂະຫຍາຍລາຍລະອຽດ", close:"ປິດ",
     hint:"ວາງເມົ້າເພື່ອເບິ່ງໃກ້ · ຄລິກເພື່ອຂະຫຍາຍ", turn:"ປີ້ນ",
@@ -852,7 +859,7 @@ var T = {
     step2HintPolo:"One polo per person: the size and the two flags.", addPolo:"+ Add a polo", viewPolo:"See the polo",
     e_pSize:"Choose the polo size.", e_flag1:"Choose the first flag.", e_flag2:"Choose the second flag.",
     previewBanner:"Local preview: orders placed here are NOT saved. Use the published link to the site.",
-    eyebrow:"Football · 2026–2027 season",
+    eyebrow:"Football · 2026–2027 season", profBadge:"Teachers", profLead:"Orders for teachers only: choose the jersey colour and size, the name and number on the back, then send your order.",
     lead:"Order the official team kit of the Lycée Français International de Vientiane. Pick the color, size, name and number, then send your order.",
     pink:"Pink", blue:"Blue", white:"White", limited:"Limited edition", limitedShort:"Limited", black:"Black", front:"Front", back:"Back", zoom:"Zoom on details", close:"Close",
     hint:"Hover for the magnifier · click to zoom", turn:"Turn",
@@ -933,6 +940,7 @@ var T = {
 /* ================= State ================= */
 var lang = "fr";
 try { var saved = localStorage.getItem("ho-lang"); if (saved === "en" || saved === "fr" || saved === "lo") lang = saved; else if ((navigator.language||"").slice(0,2) === "en") lang = "en"; else if ((navigator.language||"").slice(0,2) === "lo") lang = "lo"; } catch(e) {}
+if (PROF) Object.keys(T).forEach(function(l){ if (T[l].profLead) T[l].lead = T[l].profLead; });
 var config = { open:true, jersey:null, shorts:null, currency:"", pay:{ bank:"", accountName:"", accountNumber:"", cash:"" }, contact:{} };
 var ICONS = {
   phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
@@ -1064,7 +1072,7 @@ function renderContact(){
   $("#contact").hidden = !links.length;
 }
 var uidN = 0;
-function newItem(kind){ var p = kind === "polo"; return { id:"i"+(++uidN), kind: p ? "polo" : "kit", jersey:!p, shorts:!p, jColor:"", jSize:"", name:"", number:"", noNumber:false, city:"", sColor:"", sSize:"", pSize:"", flag1:"", flag2:"" }; }
+function newItem(kind){ var p = kind === "polo"; return { id:"i"+(++uidN), kind: p ? "polo" : "kit", jersey:!p, shorts:!p && !PROF, jColor:"", jSize:"", name:"", number:"", noNumber:false, city:"", sColor:"", sSize:"", pSize:"", flag1:"", flag2:"" }; }
 var state = { buyer:"", tel:"", items:[newItem()], active:0, submitted:false, sending:false, payMethod:"" };
 /* buyer contact: a phone number (8+ digits) or an email address */
 function telOk(v){
@@ -1133,7 +1141,7 @@ function fmtMoney(v){
 /* prices at the top of the page (hidden until they are set in the sheet) */
 function renderPrices(){
   var host = $("#prices"); host.textContent = "";
-  [["jersey", config.jersey], ["shorts", config.shorts], ["polo", config.polo]].forEach(function(x){
+  (PROF ? [["jersey", jerseyPrice()]] : [["jersey", config.jersey], ["shorts", config.shorts], ["polo", config.polo]]).forEach(function(x){
     if (x[1] === null || x[1] === undefined) return;
     host.appendChild(el("span", {"class":"price-chip"}, [document.createTextNode(t(x[0])), el("b", {text: fmtMoney(x[1])})]));
   });
@@ -1150,8 +1158,10 @@ var LAO_MONTHS = ["ມັງກອນ","ກຸມພາ","ມີນາ","ເມ�
 // colours on sale (Réglages "Maillots proposés" / "Shorts proposés"); an older server sends none -> all
 function jOpts(){ var o = (config.jColors || []).filter(function(c){ return SRC[c]; }); return o.length ? o : ["pink","blue","white"]; }  // ignores colours this page has no photos for
 function sOpts(){ return config.sColors && config.sColors.length ? config.sColors : ["white","black"]; }
+function codeRequired(){ return PROF ? config.profCodeRequired !== false : !!config.codeRequired; }   // older server: no profCodeRequired -> ask
 function hasPrices(){ return config.jersey !== null || config.shorts !== null || (config.polo !== null && config.polo !== undefined); }
-function itemPrice(it){ if (it.kind === "polo") return config.polo || 0; return (it.jersey ? (config.jersey||0) : 0) + (it.shorts ? (config.shorts||0) : 0); }
+function jerseyPrice(){ return PROF && config.jerseyProf !== null && config.jerseyProf !== undefined ? config.jerseyProf : config.jersey; }
+function itemPrice(it){ if (it.kind === "polo") return config.polo || 0; return (it.jersey ? (jerseyPrice()||0) : 0) + (it.shorts ? (config.shorts||0) : 0); }
 function payOptions(){
   if (!hasPrices()) return [];
   var o = [], p = config.pay || {};
@@ -1717,7 +1727,7 @@ function renderItems(){
         renderItems(); renderRecap(); drawPrint();
         var again = document.getElementById("pick-" + key + "-" + it.id); if (again) again.focus();
       });
-      var pr = key === "jersey" ? config.jersey : config.shorts;
+      var pr = key === "jersey" ? jerseyPrice() : config.shorts;
       return el("label", {"class":"pick", "for":"pick-" + key + "-" + it.id}, [cb, el("span", {"class":"box"}), document.createTextNode(label),
         pr !== null && pr !== undefined ? el("span", {"class":"pick-price", text: fmtMoney(pr)}) : null]);
     }
@@ -1872,7 +1882,7 @@ function validate(){
       if (!it.sSize) errs.push({it:it, key:"sSize"});
     }
   });
-  if (config.codeRequired && !$("#order-code").value.trim()) errs.push({key:"code"});
+  if (codeRequired() && !$("#order-code").value.trim()) errs.push({key:"code"});
   if (payOptions().length && !state.payMethod) errs.push({key:"pay"});
   return errs;
 }
@@ -1987,6 +1997,7 @@ $("#order-form").addEventListener("submit", function(ev){
     lang: lang,
     payMethod: payOptions().length ? state.payMethod : "",
     code: $("#order-code").value.trim(),
+    prof: PROF,
     items: state.items.map(function(it){
       if (it.kind === "polo") return { polo:true, jersey:false, shorts:false, pSize: it.pSize, flags:[it.flag1, it.flag2], flagNames:[countryName(it.flag1, "fr"), countryName(it.flag2, "fr")] };
       return { jersey:it.jersey, shorts:it.shorts,
@@ -2013,7 +2024,7 @@ $("#order-form").addEventListener("submit", function(ev){
     if (res && res.ok){
       lastDone = { ref: res.ref, buyer: payload.buyer, contact: payload.contact, payMethod: payload.payMethod, items: JSON.parse(JSON.stringify(state.items)) };
       state.submitted = true; state.orderKey = null;
-      try { localStorage.setItem("ho-last", JSON.stringify(lastDone)); if (payload.code) localStorage.setItem("ho-code", payload.code); } catch(e) {}
+      try { localStorage.setItem("ho-last", JSON.stringify(lastDone)); if (payload.code) localStorage.setItem(PROF ? "ho-code-prof" : "ho-code", payload.code); } catch(e) {}
       clearDraft();
       renderDone(lastDone); updateMini();
     } else if (res && (res.code === "busy" || res.code === "error")){
@@ -2137,7 +2148,7 @@ function applyConfig(c){
     // a colour taken off sale: drop it from the draft (the buyer picks again) and from the viewer
     state.items.forEach(function(it){ if (jOpts().indexOf(it.jColor) < 0) it.jColor = ""; if (sOpts().indexOf(it.sColor) < 0) it.sColor = ""; });
     if (jOpts().indexOf(view.color) < 0) view.color = jOpts()[0];
-    $("#f-code").hidden = !config.codeRequired;
+    $("#f-code").hidden = !codeRequired();
     renderViewer(); applyOpen(); renderRecap(); renderPay(); renderContact(); renderNews(); renderPrices(); renderItems(); }
 }
 var configFresh = false;
@@ -2369,6 +2380,7 @@ function untouched(it){
 }
 // keep = coming from a click on an item card: never swap the items
 function switchTab(name, keep){
+  if (PROF) name = "kit";   // teachers: jerseys only
   tab = name === "polo" ? "polo" : "kit";
   $("#tab-kit").setAttribute("aria-selected", String(tab === "kit"));
   $("#tab-polo").setAttribute("aria-selected", String(tab === "polo"));
@@ -2401,6 +2413,7 @@ $("#tab-polo").addEventListener("click", function(){ switchTab("polo"); });
 // a restored draft: keep only valid polo choices
 state.items.forEach(function(it){
   it.kind = it.kind === "polo" ? "polo" : "kit";
+  if (PROF){ it.kind = "kit"; it.jersey = true; it.shorts = false; }   // a student draft opened on the teachers' link
   if (it.kind === "polo"){ it.jersey = false; it.shorts = false; }
   if (POLO_SIZES.indexOf(it.pSize) < 0) it.pSize = "";
   if (COUNTRIES.indexOf(it.flag1) < 0) it.flag1 = "";
@@ -2410,7 +2423,7 @@ state.items.forEach(function(it){
 /* order code (Réglages "Code de commande"): prefilled from ?code= in the link or from the last order */
 (function(){
   var inp = $("#order-code"), q = /[?&]code=([^&#]*)/.exec(location.search), v = "";
-  try { v = q ? decodeURIComponent(q[1].replace(/\+/g, " ")) : (localStorage.getItem("ho-code") || ""); } catch(e) {}
+  try { v = q ? decodeURIComponent(q[1].replace(/\+/g, " ")) : (localStorage.getItem(PROF ? "ho-code-prof" : "ho-code") || ""); } catch(e) {}
   inp.value = v.slice(0, 40);
   inp.addEventListener("input", function(){ clearErr(null, "code"); if (!lastErrors){ $("#f-code").classList.remove("invalid"); $("#e-code").hidden = true; } });
 })();
@@ -2422,7 +2435,7 @@ applyLang();
 switchTab(location.hash === "#polo" || state.items.every(function(x){ return x.kind === "polo"; }) ? "polo" : "kit", location.hash !== "#polo");
 // settings remembered from the last visit (7 days): prices, code field and payment show at once
 // copy of the settings taken when the page was uploaded: used on a first visit until the sheet answers (news left out)
-var BAKED_CONFIG = {"open":true,"closes":"","whatsapp":"+856 20 58 95 38 50","codeRequired":true,"jColors":["pink","blue","white"],"sColors":["white","black"],"jersey":360000,"shorts":200000,"polo":350000,"currency":"LAK","news":[],"pay":{"bank":"LDB Bank (LAO QR / LAPNet)","accountName":"SIMON MAUDCE DOUSSANTOUSE","accountNumber":"","phone":"58953850","cash":"Foyer, auprès de Simon"},"contact":{"phone":"+856 20 92 25 11 09","phoneName":"","phone2":"+856 20 58 95 38 50","phone2Name":"","email":"hoffetolympique@gmail.com","emailName":"Écrivez-nous","instagramName":"Suivez-nous","instagram":"@hoffetolympique"}};
+var BAKED_CONFIG = {"open":true,"closes":"","whatsapp":"+856 20 58 95 38 50","codeRequired":true,"profCodeRequired":true,"jerseyProf":null,"jColors":["pink","blue","white"],"sColors":["white","black"],"jersey":360000,"shorts":200000,"polo":350000,"currency":"LAK","news":[],"pay":{"bank":"LDB Bank (LAO QR / LAPNet)","accountName":"SIMON MAUDCE DOUSSANTOUSE","accountNumber":"","phone":"58953850","cash":"Foyer, auprès de Simon"},"contact":{"phone":"+856 20 92 25 11 09","phoneName":"","phone2":"+856 20 58 95 38 50","phone2Name":"","email":"hoffetolympique@gmail.com","emailName":"Écrivez-nous","instagramName":"Suivez-nous","instagram":"@hoffetolympique"}};
 if (!configFresh){ var cc = null; try { cc = JSON.parse(localStorage.getItem("ho-config") || "null"); } catch(e) {} applyConfig(cc && cc.c && Date.now() - cc.t < 7 * 864e5 ? cc.c : BAKED_CONFIG); }
 checkSavedOrder();
 setTimeout(hideHint, 5000);
