@@ -653,7 +653,7 @@ var JC = {
   blue:  { base:"#1d3461", pat:"#4f8fd6", swatch:"#2b4f8f" },
   white: { base:"#f6f8fc", pat:"#a9c4ec", swatch:"#f6f8fc", ink:"#1b2a5c", limited:true }   // ink: navy lettering instead of white
 };
-var SC = { white:{ swatch:"#f4f4f1" }, black:{ swatch:"#1d1d20" }, blue:{ swatch:"#2b4f8f" }, orange:{ swatch:"#f07f1d" } };
+var SC = { whitepink:{ swatch:"linear-gradient(135deg,#f4f4f1 50%,#f29cc2 50%)" }, black:{ swatch:"#1d1d20" }, blue:{ swatch:"#2b4f8f" }, orange:{ swatch:"#f07f1d" } };
 /* ===== Image + sponsor slots: change pictures HERE, never in the layout =====
    Images are files next to index.html (folder img/ in the GitHub repo).
    An empty src hides the slot on the live site; the #demo preview shows a labelled placeholder instead. */
@@ -708,7 +708,7 @@ var T = {
     jColor:"Couleur du maillot", jSize:"Taille du maillot", backName:"Nom au dos", backNamePh:"ex. DUPONT",
     number:"Numéro", numberPh:"ex. 10", numberHelp:"2 chiffres maximum", noNumber:"Pas de numéro (badminton)", noNumberShort:"sans numéro", city:"Ville (sous le nom)", cityPh:"Tapez une ville, ex. Vientiane", cityHelp:"Facultatif. Choisissez la ville dans la liste", e_cityUnknown:"Ville introuvable : choisissez-la dans la liste", nameHelp:"12 caractères maximum, espaces compris",
     sColor:"Couleur du short", sSize:"Taille du short",
-    colors:{pink:"Rose", blue:"Bleu", black:"Noir", white:"Blanc", orange:"Orange"},
+    colors:{pink:"Rose", blue:"Bleu", black:"Noir", white:"Blanc", orange:"Orange", whitepink:"Blanc/Rose"},
     add:"+ Ajouter un autre article",
     step3:"Récapitulatif", submit:"Envoyer la commande", sending:"Envoi en cours…",
     nothing:"Aucun article pour l’instant.",
@@ -796,7 +796,7 @@ var T = {
     jColor:"ສີເສື້ອ", jSize:"ຂະໜາດເສື້ອ", backName:"ຊື່ຫຼັງເສື້ອ (ອັກສອນລາແຕັງ)", backNamePh:"ຕົວຢ່າງ: SOMPHONE",
     number:"ເບີ", numberPh:"ຕົວຢ່າງ: 10", numberHelp:"ສູງສຸດ 2 ຕົວເລກ", noNumber:"ບໍ່ມີເບີ (ແບດມິນຕັນ)", noNumberShort:"ບໍ່ມີເບີ", city:"ເມືອງ (ກ້ອງຊື່)", cityPh:"ພິມຊື່ເມືອງ, ເຊັ່ນ Vientiane", cityHelp:"ບໍ່ບັງຄັບ. ເລືອກເມືອງຈາກລາຍການ", e_cityUnknown:"ບໍ່ພົບເມືອງນີ້: ກະລຸນາເລືອກຈາກລາຍການ", nameHelp:"ສູງສຸດ 12 ຕົວອັກສອນ (ລວມຍະຫວ່າງ)",
     sColor:"ສີໂສ້ງ", sSize:"ຂະໜາດໂສ້ງ",
-    colors:{pink:"ບົວ", blue:"ຟ້າ", black:"ດຳ", white:"ຂາວ", orange:"ສົ້ມ"},
+    colors:{pink:"ບົວ", blue:"ຟ້າ", black:"ດຳ", white:"ຂາວ", orange:"ສົ້ມ", whitepink:"ຂາວ/ບົວ"},
     add:"+ ເພີ່ມລາຍການອື່ນ",
     step3:"ສະຫຼຸບ", submit:"ສົ່ງຄຳສັ່ງຊື້", sending:"ກຳລັງສົ່ງ…",
     nothing:"ຍັງບໍ່ມີລາຍການ.",
@@ -884,7 +884,7 @@ var T = {
     jColor:"Jersey color", jSize:"Jersey size", backName:"Name on the back", backNamePh:"e.g. DUPONT",
     number:"Number", numberPh:"e.g. 10", numberHelp:"2 digits maximum", noNumber:"No number (badminton)", noNumberShort:"no number", city:"City (under the name)", cityPh:"Type a city, e.g. Vientiane", cityHelp:"Optional. Pick the city in the list", e_cityUnknown:"City not found: pick it in the list", nameHelp:"12 characters maximum (spaces included)",
     sColor:"Shorts color", sSize:"Shorts size",
-    colors:{pink:"Pink", blue:"Blue", black:"Black", white:"White", orange:"Orange"},
+    colors:{pink:"Pink", blue:"Blue", black:"Black", white:"White", orange:"Orange", whitepink:"White/Pink"},
     add:"+ Add another item",
     step3:"Summary", submit:"Send order", sending:"Sending…",
     nothing:"No items yet.",
@@ -1160,7 +1160,7 @@ var LOCALES = {fr:"fr-FR", en:"en-GB"};
 var LAO_MONTHS = ["ມັງກອນ","ກຸມພາ","ມີນາ","ເມສາ","ພຶດສະພາ","ມິຖຸນາ","ກໍລະກົດ","ສິງຫາ","ກັນຍາ","ຕຸລາ","ພະຈິກ","ທັນວາ"];
 // colours on sale (Réglages "Maillots proposés" / "Shorts proposés"); an older server sends none -> all
 function jOpts(){ var o = (config.jColors || []).filter(function(c){ return SRC[c]; }); return o.length ? o : ["pink","blue","white"]; }  // ignores colours this page has no photos for
-function sOpts(){ return config.sColors && config.sColors.length ? config.sColors : ["white","black","blue","orange"]; }
+function sOpts(){ return config.sColors && config.sColors.length ? config.sColors : ["whitepink","black","blue","orange"]; }
 function codeRequired(){ return PROF ? config.profCodeRequired !== false : !!config.codeRequired; }   // older server: no profCodeRequired -> ask
 function hasPrices(){ return config.jersey !== null || config.shorts !== null || (config.polo !== null && config.polo !== undefined); }
 function jerseyPrice(){ return PROF && config.jerseyProf !== null && config.jerseyProf !== undefined ? config.jerseyProf : config.jersey; }
@@ -2438,7 +2438,7 @@ applyLang();
 switchTab(location.hash === "#polo" || state.items.every(function(x){ return x.kind === "polo"; }) ? "polo" : "kit", location.hash !== "#polo");
 // settings remembered from the last visit (7 days): prices, code field and payment show at once
 // copy of the settings taken when the page was uploaded: used on a first visit until the sheet answers (news left out)
-var BAKED_CONFIG = {"open":true,"closes":"","whatsapp":"+856 20 58 95 38 50","codeRequired":true,"profCodeRequired":true,"jerseyProf":null,"jColors":["pink","blue"],"sColors":["white","blue","orange"],"jersey":360000,"shorts":200000,"polo":350000,"currency":"LAK","news":[],"pay":{"bank":"LDB Bank (LAO QR / LAPNet)","accountName":"SIMON MAUDCE DOUSSANTOUSE","accountNumber":"","phone":"58953850","cash":"Foyer, auprès de Simon"},"contact":{"phone":"+856 20 92 25 11 09","phoneName":"","phone2":"+856 20 58 95 38 50","phone2Name":"","email":"hoffetolympique@gmail.com","emailName":"Écrivez-nous","instagramName":"Suivez-nous","instagram":"@hoffetolympique"}};
+var BAKED_CONFIG = {"open":true,"closes":"","whatsapp":"+856 20 58 95 38 50","codeRequired":true,"profCodeRequired":true,"jerseyProf":null,"jColors":["pink","blue"],"sColors":["whitepink","blue","orange"],"jersey":360000,"shorts":200000,"polo":350000,"currency":"LAK","news":[],"pay":{"bank":"LDB Bank (LAO QR / LAPNet)","accountName":"SIMON MAUDCE DOUSSANTOUSE","accountNumber":"","phone":"58953850","cash":"Foyer, auprès de Simon"},"contact":{"phone":"+856 20 92 25 11 09","phoneName":"","phone2":"+856 20 58 95 38 50","phone2Name":"","email":"hoffetolympique@gmail.com","emailName":"Écrivez-nous","instagramName":"Suivez-nous","instagram":"@hoffetolympique"}};
 if (!configFresh){ var cc = null; try { cc = JSON.parse(localStorage.getItem("ho-config") || "null"); } catch(e) {} applyConfig(cc && cc.c && Date.now() - cc.t < 7 * 864e5 ? cc.c : BAKED_CONFIG); }
 checkSavedOrder();
 setTimeout(hideHint, 5000);
