@@ -657,8 +657,9 @@ var SC = { white:{ swatch:"#f4f4f1" }, black:{ swatch:"#1d1d20" } };
    An empty src hides the slot on the live site; the #demo preview shows a labelled placeholder instead. */
 var SLOTS = {
   hero:    { src: "", alt: "", size: "1920 × 800" },                     // full-width photo at the very top (cropped to fit)
-  shorts:  [ { color: "black", src: "img/short_noir.webp" },              // shorts gallery: the number is drawn live on each photo
-             { color: "white", src: "img/short_blanc.webp" } ],            // (number position: "shorts" in assets/boxes.json)
+  // 2026-12-13: shorts photos removed on request (empty list = no gallery). To bring them back:
+  // [ { color: "black", src: "img/short_noir.webp" }, { color: "white", src: "img/short_blanc.webp" } ]
+  shorts:  [ ],                                                            // shorts gallery: the number is drawn live on each photo (position: "shorts" in assets/boxes.json)
   sponsor: { src: "", alt: "", href: "", size: "300 × 250" },            // box beside the shirt (desktop) / under the form (phone)
   logos:   [ ]                                                             // up to 6, shown at most 160 × 64: { src: "img/x.webp", alt: "Name", href: "https://…" }
 };
