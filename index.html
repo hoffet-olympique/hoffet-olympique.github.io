@@ -1515,7 +1515,23 @@ function girlsName(x, b, text, C){
   x.fillText(text, 0, asc / 2 - lw / 2); x.strokeText(text, 0, asc / 2 - lw / 2);
   x.restore();
 }
+// the designer's digits 0-9: [x, y, width, height] in img/digits_<kit>.webp (import_girl_digits.py)
+var GDIG_RECTS = [[4,0,278,404],[286,0,197,404],[487,0,281,405],[772,0,275,404],[1051,0,278,404],[1333,0,283,396],[1620,0,274,395],[1898,0,274,395],[2176,0,280,396],[2460,0,278,396]];
+var GDIG = {};
 function girlsNumber(x, b, text, C){
+  var im = GDIG[C === JC.gnavy ? "gnavy" : "gwhite"];
+  if (!im || !im.complete || !im.naturalWidth || !/^\d+$/.test(text)) return girlsNumberFont(x, b, text, C);
+  var H = 404, gap = 12, w0 = GDIG_RECTS[0][2];
+  var k = b.h / H, sx = b.w / ((2 * w0 + gap) * k);          // "00" fills the box width, like the mockup
+  var w = 0; text.split("").forEach(function(ch, i){ w += GDIG_RECTS[+ch][2] + (i ? gap : 0); });
+  var cx = b.x + b.w / 2 - w * k * sx / 2;
+  text.split("").forEach(function(ch){
+    var r = GDIG_RECTS[+ch];
+    x.drawImage(im, r[0], r[1], r[2], r[3], cx, b.y + b.h - r[3] * k, r[2] * k * sx, r[3] * k);
+    cx += (r[2] + gap) * k * sx;
+  });
+}
+function girlsNumberFont(x, b, text, C){
   var fs = 400, f = "900 " + fs + "px Tektur, Oswald, sans-serif";
   var o = document.createElement("canvas"), ox = o.getContext("2d"); ox.font = f;
   var two = ox.measureText("00").width, m = ox.measureText(text), asc = m.actualBoundingBoxAscent || fs * 0.72;
@@ -1536,7 +1552,7 @@ function compose(c, s){
   var it = state.items[state.active] || {};
   var name = (it.name || "").trim().toUpperCase() || (lang === "fr" ? "NOM" : "NAME");
   var num = it.noNumber ? "" : (it.number || "10"), city = it.noNumber ? cityPrint(it) : "";
-  var key = name + "|" + num + "|" + city + "|" + (DIGIT_IMG ? 1 : 0) + (JC[c].girls && document.fonts && document.fonts.check("40px " + SLAB) && document.fonts.check("900 40px Tektur") ? 1 : 0);
+  var key = name + "|" + num + "|" + city + "|" + (DIGIT_IMG ? 1 : 0) + (JC[c].girls && document.fonts && document.fonts.check("40px " + SLAB) && document.fonts.check("900 40px Tektur") ? 1 : 0) + (GDIG[c] && GDIG[c].complete ? 1 : 0);
   if (P.composedKey === key && URLS[c][s]) return false;
   var cv = document.createElement("canvas"); cv.width = P.w; cv.height = P.h;
   var x = cv.getContext("2d");
@@ -2489,6 +2505,7 @@ setTimeout(hideHint, 5000);
 renderSlots();
 Promise.all([preparePhotos(), loadShorts(), loadImg(DIGITS_SRC).then(function(i){ DIGIT_IMG = i; })]).then(function(){ composeAll(); renderViewer(); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fontsReady = true; drawPrint(); });
+if (GIRLS) ["gwhite", "gnavy"].forEach(function(k){ var im = new Image(); im.onload = function(){ drawPrint(); scheduleCompose(); }; im.src = "img/digits_" + k + ".webp"; GDIG[k] = im; });
 if (GIRLS && document.fonts && document.fonts.load) Promise.all([document.fonts.load("40px " + SLAB), document.fonts.load("900 40px Tektur")]).then(function(){ drawPrint(); scheduleCompose(); });
 })();
 </script>
