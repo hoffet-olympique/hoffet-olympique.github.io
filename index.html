@@ -646,7 +646,7 @@ var SRC = {
 };
 var QR_SRC = "img/qr.png";
 // where the name and number sit on each photo (pixels in the 960x1080 photos)
-var BOXES = {"shorts":{"black":{"w":1032,"h":1013,"number":{"x":707,"y":683,"w":117,"h":135}},"white":{"w":1035,"h":1020,"number":{"x":698,"y":686,"w":113,"h":130}}},"pink":{"front":[{"x":441,"y":406,"w":112,"h":132,"p":0}],"back":[{"x":418,"y":180,"w":198,"h":72,"p":0},{"x":380,"y":295,"w":269,"h":304,"p":0}]},"blue":{"front":[{"x":431,"y":409,"w":113,"h":130,"p":0}],"back":[{"x":410,"y":175,"w":191,"h":72,"p":0},{"x":372,"y":295,"w":260,"h":301,"p":0}]},"white":{"front":[{"x":437,"y":400,"w":127,"h":150,"p":0}],"back":[{"x":421,"y":185,"w":202,"h":71,"p":0},{"x":381,"y":299,"w":278,"h":304,"p":0}]},"gwhite":{"front":[],"back":[{"x":346,"y":215,"w":261,"h":78,"p":0},{"x":304,"y":343,"w":347,"h":271,"p":0}]},"gnavy":{"front":[],"back":[{"x":347,"y":213,"w":259,"h":78,"p":0},{"x":312,"y":349,"w":329,"h":253,"p":0}]}};
+var BOXES = {"shorts":{"black":{"w":1032,"h":1013,"number":{"x":707,"y":683,"w":117,"h":135}},"white":{"w":1035,"h":1020,"number":{"x":698,"y":686,"w":113,"h":130}}},"pink":{"front":[{"x":441,"y":406,"w":112,"h":132,"p":0}],"back":[{"x":418,"y":180,"w":198,"h":72,"p":0},{"x":380,"y":295,"w":269,"h":304,"p":0}]},"blue":{"front":[{"x":431,"y":409,"w":113,"h":130,"p":0}],"back":[{"x":410,"y":175,"w":191,"h":72,"p":0},{"x":372,"y":295,"w":260,"h":301,"p":0}]},"white":{"front":[{"x":437,"y":400,"w":127,"h":150,"p":0}],"back":[{"x":421,"y":185,"w":202,"h":71,"p":0},{"x":381,"y":299,"w":278,"h":304,"p":0}]},"gwhite":{"front":[],"back":[{"x":346,"y":215,"w":261,"h":78,"p":0},{"x":304,"y":343,"w":347,"h":271,"p":0}]},"gnavy":{"front":[],"back":[{"x":347,"y":213,"w":259,"h":78,"p":0},{"x":319,"y":349,"w":322,"h":253,"p":0}]}};
 // the team's own patterned digits 0-9: [x, y, width, height] in the sprite sheet
 var DIGITS_SRC = "img/digits.webp";
 var DIGIT_RECTS = [[3,3,196,297],[206,3,113,297],[325,3,186,297],[517,3,185,297],[708,3,207,296],[922,3,190,290],[1118,3,182,289],[1307,3,187,289],[1501,3,186,289],[1694,3,185,289]];
@@ -1824,6 +1824,7 @@ function renderItems(){
       });
       numIn.addEventListener("focus", function(){ spinTo("back"); });
       // badminton players: no number at all (the server only accepts an empty number when this is ticked)
+      if (GIRLS) it.noNumber = false;          // no badminton in the girls' team
       var noNum = el("input", {type:"checkbox", id:"nonum-" + it.id});
       noNum.checked = !!it.noNumber; numIn.disabled = !!it.noNumber;
       if (it.noNumber) numIn.value = "";
@@ -1835,7 +1836,7 @@ function renderItems(){
         clearErr(it, "number"); renderRecap(); drawPrint(); composeAll(); renderViewer(); saveDraft();
       });
       var numBox = fieldBox(it, "number", t("number"), numIn, t("numberHelp"), numId);
-      numBox.insertBefore(el("label", {"class":"nonum", "for":"nonum-" + it.id}, [noNum, el("span", {text:t("noNumber")})]), numBox.querySelector(".err"));
+      if (!GIRLS) numBox.insertBefore(el("label", {"class":"nonum", "for":"nonum-" + it.id}, [noNum, el("span", {text:t("noNumber")})]), numBox.querySelector(".err"));
       var g = el("div", {"class":"grid2", style:"margin-top:18px"}, [
         fieldBox(it, "name", t("backName"), nameIn, t("nameHelp"), nameId),
         numBox
