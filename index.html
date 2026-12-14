@@ -537,6 +537,7 @@ footer .wrap{padding-block:18px;display:flex;justify-content:space-between;gap:1
                 <div class="help" data-i18n="codeHelp"></div>
                 <div class="err" id="e-code" hidden></div>
                 <div class="help" id="capf-note" style="color:#1f7a4d;font-weight:600" hidden></div>
+                <div class="help" id="capf-name" data-i18n="capfName" hidden></div>
               </div>
             </section>
 
@@ -689,7 +690,7 @@ var CODE_KEY = PROF ? "ho-code-prof" : GIRLS ? "ho-code-filles" : "ho-code";
 
 var T = {
   fr: {
-    editItem:"Modifier", emptyItem:"Rien de choisi pour l’instant", toFix:"à compléter", codeLabel:"Code de commande", codePh:"Code donné par l’équipe", codeHelp:"Demandez le code à l’équipe Hoffet Olympique.", capfBoys:"Code CAPF : 1 maillot rose + 1 maillot bleu et 2 shorts offerts. Les articles en plus sont payants.", capfGirls:"Code CAPF : 1 maillot blanc + 1 maillot bleu marine offerts. Les articles en plus sont payants.",
+    editItem:"Modifier", emptyItem:"Rien de choisi pour l’instant", toFix:"à compléter", codeLabel:"Code de commande", codePh:"Code donné par l’équipe", codeHelp:"Demandez le code à l’équipe Hoffet Olympique.", capfBoys:"Code CAPF : 1 maillot rose + 1 maillot bleu et 2 shorts offerts. Les articles en plus sont payants.", capfGirls:"Code CAPF : 1 maillot blanc + 1 maillot bleu marine offerts. Les articles en plus sont payants.", capfProf:"Code CAPF : 1 maillot rose + 1 maillot bleu offerts. Les articles en plus sont payants.", capfName:"Écrivez votre nom et prénom tels qu’ils sont sur la liste CAPF dans « Nom et prénom » ci-dessus.", e_capfName:"Ce nom n’est pas sur la liste CAPF. Écrivez le nom et le prénom du joueur (ou de l’adulte), comme sur la liste.",
     e_code:"Entrez le code de commande.", e_codeWrong:"Ce code n’est pas le bon. Vérifiez-le auprès de l’équipe.", a_codeWrong:"Le code de commande n’est pas le bon.",
     tabKit:"Maillot & short", tabPolo:"Polo BKK", polo:"Polo BKK", linePolo:"Polo BKK",
     poloTitle:"Polo de voyage – tournoi de Bangkok",
@@ -777,7 +778,7 @@ var T = {
     lineJersey:"Maillot", lineShorts:"Short", altFront:"Maillot {c}, vue de face", altBack:"Maillot {c}, vue de dos"
   },
   lo: {
-    editItem:"ແກ້ໄຂ", emptyItem:"ຍັງບໍ່ໄດ້ເລືອກ", toFix:"ຕ້ອງຕື່ມໃຫ້ຄົບ", codeLabel:"ລະຫັດສັ່ງຊື້", codePh:"ລະຫັດຈາກທີມງານ", codeHelp:"ຂໍລະຫັດຈາກທີມງານ Hoffet Olympique.", capfBoys:"ລະຫັດ CAPF: ເສື້ອສີບົວ 1 + ເສື້ອສີຟ້າ 1 ແລະ ໂສ້ງ 2 ຟຣີ. ສິນຄ້າເພີ່ມຕ້ອງຈ່າຍ.", capfGirls:"ລະຫັດ CAPF: ເສື້ອສີຂາວ 1 + ເສື້ອສີຟ້າເຂັ້ມ 1 ຟຣີ. ສິນຄ້າເພີ່ມຕ້ອງຈ່າຍ.",
+    editItem:"ແກ້ໄຂ", emptyItem:"ຍັງບໍ່ໄດ້ເລືອກ", toFix:"ຕ້ອງຕື່ມໃຫ້ຄົບ", codeLabel:"ລະຫັດສັ່ງຊື້", codePh:"ລະຫັດຈາກທີມງານ", codeHelp:"ຂໍລະຫັດຈາກທີມງານ Hoffet Olympique.", capfBoys:"ລະຫັດ CAPF: ເສື້ອສີບົວ 1 + ເສື້ອສີຟ້າ 1 ແລະ ໂສ້ງ 2 ຟຣີ. ສິນຄ້າເພີ່ມຕ້ອງຈ່າຍ.", capfGirls:"ລະຫັດ CAPF: ເສື້ອສີຂາວ 1 + ເສື້ອສີຟ້າເຂັ້ມ 1 ຟຣີ. ສິນຄ້າເພີ່ມຕ້ອງຈ່າຍ.", capfProf:"ລະຫັດ CAPF: ເສື້ອສີບົວ 1 + ເສື້ອສີຟ້າ 1 ຟຣີ. ສິນຄ້າເພີ່ມຕ້ອງຈ່າຍ.", capfName:"ຂຽນຊື່ ແລະ ນາມສະກຸນ ຕາມລາຍຊື່ CAPF ໃນຊ່ອງຊື່ຂ້າງເທິງ.", e_capfName:"ຊື່ນີ້ບໍ່ຢູ່ໃນລາຍຊື່ CAPF. ຂຽນຊື່ ແລະ ນາມສະກຸນ ຂອງນັກກິລາ (ຫຼື ຜູ້ໃຫຍ່) ຕາມລາຍຊື່.",
     e_code:"ໃສ່ລະຫັດສັ່ງຊື້.", e_codeWrong:"ລະຫັດນີ້ບໍ່ຖືກຕ້ອງ. ກະລຸນາກວດກັບທີມງານ.", a_codeWrong:"ລະຫັດສັ່ງຊື້ບໍ່ຖືກຕ້ອງ.",
     tabKit:"ເສື້ອ ແລະ ໂສ້ງ", tabPolo:"ໂປໂລ BKK", polo:"ໂປໂລ BKK", linePolo:"ໂປໂລ BKK",
     poloTitle:"ເສື້ອໂປໂລເດີນທາງ – ການແຂ່ງຂັນທີ່ບາງກອກ",
@@ -865,7 +866,7 @@ var T = {
     lineJersey:"ເສື້ອ", lineShorts:"ໂສ້ງ", altFront:"ເສື້ອສີ{c}, ດ້ານໜ້າ", altBack:"ເສື້ອສີ{c}, ດ້ານຫຼັງ"
   },
   en: {
-    editItem:"Edit", emptyItem:"Nothing chosen yet", toFix:"needs finishing", codeLabel:"Order code", codePh:"Code from the team", codeHelp:"Ask the Hoffet Olympique team for the code.", capfBoys:"CAPF code: 1 pink jersey + 1 blue jersey and 2 shorts free. Extra items are paid.", capfGirls:"CAPF code: 1 white jersey + 1 navy jersey free. Extra items are paid.",
+    editItem:"Edit", emptyItem:"Nothing chosen yet", toFix:"needs finishing", codeLabel:"Order code", codePh:"Code from the team", codeHelp:"Ask the Hoffet Olympique team for the code.", capfBoys:"CAPF code: 1 pink jersey + 1 blue jersey and 2 shorts free. Extra items are paid.", capfGirls:"CAPF code: 1 white jersey + 1 navy jersey free. Extra items are paid.", capfProf:"CAPF code: 1 pink jersey + 1 blue jersey free. Extra items are paid.", capfName:"Write your first and last name as on the CAPF list in the name field above.", e_capfName:"This name is not on the CAPF list. Write the player’s (or adult’s) first and last name as on the list.",
     e_code:"Enter the order code.", e_codeWrong:"This code is not right. Check it with the team.", a_codeWrong:"The order code is not right.",
     tabKit:"Jersey & shorts", tabPolo:"BKK polo", polo:"BKK polo", linePolo:"BKK polo",
     poloTitle:"Travel polo – Bangkok tournament",
@@ -1183,6 +1184,7 @@ function itemPrice(it){ if (it.kind === "polo") return config.polo || 0; return 
 var capfOn = false;
 var CAPF_FREE = GIRLS ? ["gwhite","gnavy"] : ["pink","blue"];
 function applyCapf(items, on){
+  if (Array.isArray(on)){ items.forEach(function(it, i){ var f = on[i] || []; it._jf = !!f[0]; it._sf = !!f[1]; }); return; }
   var left = {}, shorts = on ? 2 : 0;
   CAPF_FREE.forEach(function(c){ left[c] = on ? 1 : 0; });
   items.forEach(function(it){
@@ -1973,6 +1975,7 @@ function alertText(errs){
   if (errs.some(function(e){ return e.msg === "nameCut" || e.msg === "numberCut"; })) parts.push(t("a_cut"));
   if (errs.some(function(e){ return e.msg === "telTypo"; })) parts.push(t("a_telTypo"));
   if (errs.some(function(e){ return e.msg === "codeWrong"; })) parts.push(t("a_codeWrong"));
+  if (errs.some(function(e){ return e.msg === "capfName"; })) parts.push(t("e_capfName"));
   return parts.join(" ");
 }
 function errIds(e){ return !e.it ? {f:"f-" + e.key, m:"e-" + e.key} : {f:"f-" + e.key + "-" + e.it.id, m:"e-" + e.key + "-" + e.it.id}; }
@@ -2098,13 +2101,15 @@ $("#order-form").addEventListener("submit", function(ev){
     }
     finish();
     if (res && res.ok){
-      lastDone = { ref: res.ref, buyer: payload.buyer, contact: payload.contact, payMethod: payload.payMethod, capf: capfOn, items: JSON.parse(JSON.stringify(state.items)) };
+      lastDone = { ref: res.ref, buyer: payload.buyer, contact: payload.contact, payMethod: payload.payMethod, capf: capfOn, free: Array.isArray(res.free) ? res.free : null, items: JSON.parse(JSON.stringify(state.items)) };
       state.submitted = true; state.orderKey = null;
       try { localStorage.setItem("ho-last", JSON.stringify(lastDone)); if (payload.code) localStorage.setItem(CODE_KEY, payload.code); } catch(e) {}
       clearDraft();
       renderDone(lastDone); updateMini();
     } else if (res && (res.code === "busy" || res.code === "error")){
       showAlert("e_busy");
+    } else if (res && res.code === "capfname"){
+      lastErrors = [{key:"buyer", msg:"capfName"}]; showErrors(lastErrors, true); showAlert(null);
     } else if (res && res.code === "code"){
       lastErrors = [{key:"code", msg: payload.code ? "codeWrong" : ""}]; showErrors(lastErrors, true); showAlert(null);
     } else if (res && (res.code === "contact" || res.code === "buyer")){
@@ -2121,12 +2126,12 @@ $("#order-form").addEventListener("submit", function(ev){
 });
 function renderDone(d){
   if (!d) return;
-  applyCapf(d.items, !!d.capf);
+  applyCapf(d.items, d.free || !!d.capf);
   $("#order-form").hidden = true;
   $("#done").hidden = false;
   $("#done-thanks").textContent = t("doneThanks").replace("{name}", d.buyer);
   $("#done-ref").textContent = d.ref;
-  recapInto($("#done-recap"), $("#done-total"), d.items, !!d.capf);
+  recapInto($("#done-recap"), $("#done-total"), d.items, d.free || !!d.capf);
   var host = $("#done-pay"); host.innerHTML = "";
   var p = config.pay || {};
   if (hasPrices() && d.payMethod){
@@ -2514,7 +2519,7 @@ state.items.forEach(function(it){
   var timer = null, asked = "";
   function check(){
     var v = inp.value.replace(/\s+/g, "").toUpperCase();
-    if (PROF || !v){ asked = v; setCapf(false); return; }
+    if (!v){ asked = v; setCapf(false); return; }
     if (v === asked) return;
     asked = v;
     if (!LIVE && !REMOTE){ setCapf(DEMO && v === "CAPF"); return; }
@@ -2525,7 +2530,7 @@ state.items.forEach(function(it){
 })();
 function setCapf(on){
   var changed = on !== capfOn; capfOn = on;
-  var n = $("#capf-note"); n.hidden = !on; n.setAttribute("data-i18n", GIRLS ? "capfGirls" : "capfBoys"); n.textContent = t(n.getAttribute("data-i18n"));
+  var n = $("#capf-note"); n.hidden = !on; n.setAttribute("data-i18n", GIRLS ? "capfGirls" : PROF ? "capfProf" : "capfBoys"); n.textContent = t(n.getAttribute("data-i18n")); $("#capf-name").hidden = !on;
   if (changed){ renderRecap(); renderItems(); }
 }
 
