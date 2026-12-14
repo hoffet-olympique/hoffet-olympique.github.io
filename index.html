@@ -322,6 +322,15 @@ main .wrap{padding-block:32px 72px}
 .fixit{border:0;background:none;padding:0;color:var(--navy);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
 #done-thanks{overflow-wrap:anywhere}
 .paybox .qr{display:block;width:300px;max-width:100%;margin:14px auto 4px;background:#fff;padding:10px;border:1px solid var(--line);border-radius:8px}
+.qrintro{margin:14px 0 0;font-size:14px}
+.qrpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 4px}
+@media (max-width:520px){.qrpair{grid-template-columns:minmax(0,1fr)}}
+.qrcard{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 12px 12px}
+.qrtag{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--ink)}
+.qrnum{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:600}
+.qrsub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.paybox .qrcard .qr{width:100%;max-width:240px;margin:10px auto 2px;padding:0;border:0;border-radius:0}
+.qrcard .qrsave{margin:8px 0 0;max-width:none}
 .paybox p{text-align:left;margin:10px 0 0;max-width:none}
 .cta{display:inline-block;margin-top:18px;border:1px solid var(--navy);border-radius:6px;background:transparent;color:var(--navy);font-weight:600;padding:11px 18px;cursor:pointer}
 .cta:hover{background:var(--navy);color:#fff}
@@ -647,6 +656,11 @@ var SRC = {
   gnavy:  { front: "img/kit_gnavy_front.webp", back: "img/kit_gnavy_back.webp" }
 };
 var QR_SRC = "img/qr.png";
+// QR codes on the payment page, in this order (file, bank shown on the card, file name when saved)
+var QR_LIST = [
+  {src: "img/qr.png", bank: "LDB Bank", sub: "qrLdbSub", file: "LDB"},
+  {src: "img/qr_bcel.png", bank: "BCEL One", sub: "qrBcelSub", file: "BCEL"}
+];
 // where the name and number sit on each photo (pixels in the 960x1080 photos)
 var BOXES = {"shorts":{"black":{"w":1032,"h":1013,"number":{"x":707,"y":683,"w":117,"h":135}},"white":{"w":1035,"h":1020,"number":{"x":698,"y":686,"w":113,"h":130}}},"pink":{"front":[{"x":441,"y":406,"w":112,"h":132,"p":0}],"back":[{"x":418,"y":180,"w":198,"h":72,"p":0},{"x":380,"y":295,"w":269,"h":304,"p":0}]},"blue":{"front":[{"x":431,"y":409,"w":113,"h":130,"p":0}],"back":[{"x":410,"y":175,"w":191,"h":72,"p":0},{"x":372,"y":295,"w":260,"h":301,"p":0}]},"white":{"front":[{"x":437,"y":400,"w":127,"h":150,"p":0}],"back":[{"x":421,"y":185,"w":202,"h":71,"p":0},{"x":381,"y":299,"w":278,"h":304,"p":0}]},"gwhite":{"front":[],"back":[{"x":346,"y":215,"w":261,"h":78,"p":0},{"x":304,"y":343,"w":347,"h":271,"p":0}]},"gnavy":{"front":[],"back":[{"x":347,"y":213,"w":259,"h":78,"p":0},{"x":319,"y":349,"w":322,"h":253,"p":0}]}};
 // the team's own patterned digits 0-9: [x, y, width, height] in the sprite sheet
@@ -752,7 +766,7 @@ var T = {
     e_numberCut:"« {v} » : coupé à 2 chiffres. Les numéros vont de 0 à 99, corrigez-le avant d’envoyer.",
     a_cut:"Un nom ou un numéro trop long a été coupé : vérifiez-le avant d’envoyer.",
     e_telTypo:"Adresse email à vérifier : vouliez-vous dire {v} ?", useThis:"Corriger", a_telTypo:"Vérifiez votre adresse email.",
-    qrSave:"Enregistrer le QR code",
+    qrSave:"Enregistrer le QR", qrTwo:"Deux QR codes : scannez celui de votre banque. Si l’un ne marche pas avec votre application, essayez l’autre.", qrLdbSub:"Compte LDB (LAO QR / LAPNet)", qrBcelSub:"Compte BCEL One",
     payQrPhone:"Sur téléphone : enregistrez le QR code, ouvrez votre application bancaire, touchez « Scanner » puis l’icône galerie/photo et choisissez l’image. Saisissez le montant : {amount}, et écrivez {ref} dans la description.",
     e_pick:"Cochez au moins un maillot ou un short.",
     e_jColor:"Choisissez la couleur du maillot.", e_jSize:"Choisissez la taille du maillot.",
@@ -768,7 +782,7 @@ var T = {
     doneTitle:"Commande enregistrée", doneThanks:"Merci {name} ! Votre numéro de commande :",
     doneKeep:"Notez ce numéro : il vous sera demandé pour le paiement et le retrait.",
     payTitle:"Paiement", payAmount:"Montant à payer", payRef:"Référence à indiquer",
-    payQrHow:"Scannez ce QR code avec n’importe quelle application bancaire lao (LAO QR / LAPNet, y compris BCEL One), ou payez avec BCEL OnePay au numéro ci-dessous. Indiquez votre numéro de commande dans le message du paiement.",
+    payQrHow:"Scannez un des deux QR codes avec votre application bancaire, ou payez avec BCEL OnePay au numéro ci-dessous. Indiquez votre numéro de commande dans le message du paiement.",
     payBank:"Banque", payName:"Titulaire", payNumber:"N° de compte", payPhone:"BCEL OnePay (tél.)", payWhere:"Où payer",
     payCashHow:"Payez en espèces en indiquant votre numéro de commande.",
     payLater:"Les informations de paiement vous seront communiquées dès que les prix seront fixés.",
@@ -840,7 +854,7 @@ var T = {
     e_numberCut:"“{v}”: ຖືກຕັດເຫຼືອ 2 ຕົວເລກ. ເບີແມ່ນແຕ່ 0 ຫາ 99, ກະລຸນາແກ້ໄຂກ່ອນສົ່ງ.",
     a_cut:"ມີຊື່ ຫຼື ເບີທີ່ຍາວເກີນ ຖືກຕັດອອກ: ກະລຸນາກວດກ່ອນສົ່ງ.",
     e_telTypo:"ກະລຸນາກວດອີເມວ: ທ່ານໝາຍເຖິງ {v} ບໍ?", useThis:"ແກ້ໄຂ", a_telTypo:"ກະລຸນາກວດອີເມວຂອງທ່ານ.",
-    qrSave:"ບັນທຶກ QR code",
+    qrSave:"ບັນທຶກ QR", qrTwo:"ມີ QR code 2 ອັນ: ສະແກນອັນທີ່ກົງກັບທະນາຄານຂອງທ່ານ. ຖ້າອັນໜຶ່ງໃຊ້ບໍ່ໄດ້ກັບແອັບຂອງທ່ານ, ລອງອີກອັນ.", qrLdbSub:"ບັນຊີ LDB (LAO QR / LAPNet)", qrBcelSub:"ບັນຊີ BCEL One",
     payQrPhone:"ໃນໂທລະສັບ: ບັນທຶກ QR code, ເປີດແອັບທະນາຄານ, ກົດ “ສະແກນ” ແລ້ວເລືອກຮູບຈາກຄັງຮູບ. ໃສ່ຈຳນວນເງິນ: {amount}, ແລະ ຂຽນ {ref} ໃນຄຳອະທິບາຍ.",
     e_pick:"ໝາຍເອົາເສື້ອ ຫຼື ໂສ້ງ ຢ່າງໜ້ອຍໜຶ່ງຢ່າງ.",
     e_jColor:"ເລືອກສີເສື້ອ.", e_jSize:"ເລືອກຂະໜາດເສື້ອ.",
@@ -856,7 +870,7 @@ var T = {
     doneTitle:"ບັນທຶກຄຳສັ່ງຊື້ແລ້ວ", doneThanks:"ຂອບໃຈ {name}! ເລກຄຳສັ່ງຊື້ຂອງທ່ານ:",
     doneKeep:"ເກັບເລກນີ້ໄວ້: ຈະຕ້ອງໃຊ້ຕອນຈ່າຍເງິນ ແລະ ຕອນມາຮັບເຄື່ອງ.",
     payTitle:"ການຈ່າຍເງິນ", payAmount:"ຈຳນວນເງິນທີ່ຕ້ອງຈ່າຍ", payRef:"ເລກອ້າງອີງ",
-    payQrHow:"ສະແກນ QR code ນີ້ດ້ວຍແອັບທະນາຄານລາວໃດກໍໄດ້ (LAO QR / LAPNet, ລວມທັງ BCEL One), ຫຼື ຈ່າຍຜ່ານ BCEL OnePay ໄປທີ່ເບີຂ້າງລຸ່ມ. ໃສ່ເລກຄຳສັ່ງຊື້ໃນຂໍ້ຄວາມການໂອນ.",
+    payQrHow:"ສະແກນ QR code ອັນໃດອັນໜຶ່ງດ້ວຍແອັບທະນາຄານຂອງທ່ານ, ຫຼື ຈ່າຍຜ່ານ BCEL OnePay ໄປທີ່ເບີຂ້າງລຸ່ມ. ໃສ່ເລກຄຳສັ່ງຊື້ໃນຂໍ້ຄວາມການໂອນ.",
     payBank:"ທະນາຄານ", payName:"ຊື່ບັນຊີ", payNumber:"ເລກບັນຊີ", payPhone:"BCEL OnePay (ເບີໂທ)", payWhere:"ສະຖານທີ່ຈ່າຍ",
     payCashHow:"ຈ່າຍເງິນສົດ ໂດຍບອກເລກຄຳສັ່ງຊື້ຂອງທ່ານ.",
     payLater:"ຂໍ້ມູນການຈ່າຍເງິນຈະສົ່ງໃຫ້ທ່ານທັນທີທີ່ກຳນົດລາຄາແລ້ວ.",
@@ -928,7 +942,7 @@ var T = {
     e_numberCut:"“{v}”: cut to 2 digits. Numbers go from 0 to 99, please fix it before sending.",
     a_cut:"A name or number that was too long has been cut: check it before sending.",
     e_telTypo:"Please check the email address: did you mean {v}?", useThis:"Fix it", a_telTypo:"Please check your email address.",
-    qrSave:"Save the QR code",
+    qrSave:"Save the QR", qrTwo:"Two QR codes: scan the one for your bank. If one does not work with your app, try the other.", qrLdbSub:"LDB account (LAO QR / LAPNet)", qrBcelSub:"BCEL One account",
     payQrPhone:"On a phone: save the QR code, open your banking app, tap “Scan”, then the gallery/photo icon and pick the image. Enter the amount: {amount}, and write {ref} in the description.",
     e_pick:"Tick at least a jersey or shorts.",
     e_jColor:"Choose the jersey color.", e_jSize:"Choose the jersey size.",
@@ -944,7 +958,7 @@ var T = {
     doneTitle:"Order saved", doneThanks:"Thank you {name}! Your order number:",
     doneKeep:"Keep this number: you’ll need it for payment and pickup.",
     payTitle:"Payment", payAmount:"Amount to pay", payRef:"Payment reference",
-    payQrHow:"Scan this QR code with any Lao banking app (LAO QR / LAPNet, including BCEL One), or pay with BCEL OnePay to the number below. Put your order number in the payment message.",
+    payQrHow:"Scan one of the two QR codes with your banking app, or pay with BCEL OnePay to the number below. Put your order number in the payment message.",
     payBank:"Bank", payName:"Account holder", payNumber:"Account no.", payPhone:"BCEL OnePay (phone)", payWhere:"Where to pay",
     payCashHow:"Pay in cash, quoting your order number.",
     payLater:"Payment details will be sent to you as soon as prices are set.",
@@ -2150,10 +2164,17 @@ function renderDone(d){
     ]), box.firstChild.nextSibling);
     var dl = el("dl");
     if (d.payMethod === "qr"){
-      if (QR_SRC){
-        box.appendChild(el("img", {"class":"qr", src: QR_SRC, alt:"QR code"}));
-        // you cannot scan a QR shown on your own phone: save it, then pick it from the gallery in the bank app
-        box.appendChild(el("a", {"class":"qrsave", href: QR_SRC, download: "QR-Hoffet-Olympique-" + d.ref + (QR_SRC.indexOf("image/jpeg") > 0 ? ".jpg" : ".png"), text: t("qrSave")}));
+      if (QR_LIST.length){
+        box.appendChild(el("p", {"class":"qrintro", text: t("qrTwo")}));
+        box.appendChild(el("div", {"class":"qrpair"}, QR_LIST.map(function(q, i){
+          return el("div", {"class":"qrcard"}, [
+            el("div", {"class":"qrtag"}, [el("span", {"class":"qrnum", text: String(i + 1)}), document.createTextNode(q.bank)]),
+            el("div", {"class":"qrsub", text: t(q.sub)}),
+            el("img", {"class":"qr", src: q.src, alt: "QR code " + q.bank, width: "240", height: "240"}),
+            // you cannot scan a QR shown on your own phone: save it, then pick it from the gallery in the bank app
+            el("a", {"class":"qrsave", href: q.src, download: "QR-" + q.file + "-Hoffet-Olympique-" + d.ref + ".png", text: t("qrSave"), "aria-label": t("qrSave") + " " + q.bank})
+          ]);
+        })));
       }
       if (TOUCH) box.appendChild(el("p", {"class":"qrphone", text: t("payQrPhone").replace("{amount}", fmtMoney(orderTotal(d.items))).replace("{ref}", d.ref)}));
       box.appendChild(el("p", {text: t("payQrHow")}));
