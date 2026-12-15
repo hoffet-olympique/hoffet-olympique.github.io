@@ -2115,6 +2115,8 @@ $("#order-form").addEventListener("submit", function(ev){
     }
     finish();
     if (res && res.ok){
+      // emails + Suivi CAPF on the server, in the background (the buyer does not wait)
+      if (res.after) callServer("afterOrder", {token: res.after}, function(){}, function(){});
       lastDone = { ref: res.ref, buyer: payload.buyer, contact: payload.contact, payMethod: payload.payMethod, capf: capfOn, free: Array.isArray(res.free) ? res.free : null, items: JSON.parse(JSON.stringify(state.items)) };
       state.submitted = true; state.orderKey = null;
       try { localStorage.setItem("ho-last", JSON.stringify(lastDone)); if (payload.code) localStorage.setItem(CODE_KEY, payload.code); } catch(e) {}
@@ -2228,7 +2230,7 @@ function applyOpen(){
 }
 
 /* ================= Server bridge ================= */
-var ACTIONS = {getStatus:"status", sendProof:"proof", checkCapf:"capf"};
+var ACTIONS = {getStatus:"status", sendProof:"proof", checkCapf:"capf", afterOrder:"after"};
 function callServer(fn, arg, ok, fail){
   if (LIVE){
     google.script.run.withSuccessHandler(ok).withFailureHandler(fail)[fn](arg);
