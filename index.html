@@ -548,6 +548,10 @@ footer .wrap{padding-block:18px;display:flex;justify-content:space-between;gap:1
                 <div class="help" id="capf-note" style="color:#1f7a4d;font-weight:600" hidden></div>
                 <div class="help" id="capf-name" data-i18n="capfName" hidden></div>
               </div>
+              <div class="field" id="f-note" style="margin-top:16px">
+                <label class="lbl" for="buyer-note" data-i18n="noteLabel"></label>
+                <textarea class="input" id="buyer-note" name="note" rows="3" maxlength="200" style="resize:vertical;font-family:inherit" data-i18n-ph="notePh"></textarea>
+              </div>
             </section>
 
             <section class="sec" aria-labelledby="h-items">
@@ -744,6 +748,7 @@ var T = {
     total:"Total", pricesSoon:"Les prix seront communiqués prochainement. Les informations de paiement vous seront envoyées à ce moment-là.",
     payHow:"Comment allez-vous payer ?", payQr:"LAO QR / BCEL OnePay", payCash:"Espèces à l’école",
     e_buyer:"Indiquez le nom de la personne qui commande.",
+    noteLabel:"Demande spéciale (facultatif)", notePh:"ex. manches longues, taille entre deux, autre chose à nous dire…",
     telLabel:"Téléphone / WhatsApp ou email", telPh:"ex. 020 12 34 56 78 ou nom@email.com",
     telHelp:"Uniquement pour vous contacter au sujet de votre commande, jamais partagé.",
     e_tel:"Indiquez un numéro de téléphone (8 chiffres minimum) ou une adresse email valide.",
@@ -832,6 +837,7 @@ var T = {
     total:"ລວມ", pricesSoon:"ລາຄາຈະແຈ້ງໃຫ້ຊາບໃນໄວໆນີ້. ຂໍ້ມູນການຈ່າຍເງິນຈະສົ່ງໃຫ້ທ່ານໃນເວລານັ້ນ.",
     payHow:"ທ່ານຈະຈ່າຍເງິນແນວໃດ?", payQr:"LAO QR / BCEL OnePay", payCash:"ເງິນສົດທີ່ໂຮງຮຽນ",
     e_buyer:"ກະລຸນາໃສ່ຊື່ຂອງຜູ້ສັ່ງຊື້.",
+    noteLabel:"ຄຳຂໍພິເສດ (ບໍ່ບັງຄັບ)", notePh:"ຕົວຢ່າງ: ແຂນຍາວ, ຂະໜາດ, ຫຼື ສິ່ງອື່ນທີ່ຢາກບອກພວກເຮົາ…",
     telLabel:"ເບີໂທ / WhatsApp ຫຼື ອີເມວ", telPh:"ຕົວຢ່າງ: 020 12 34 56 78 ຫຼື name@email.com",
     telHelp:"ໃຊ້ເພື່ອຕິດຕໍ່ທ່ານກ່ຽວກັບຄຳສັ່ງຊື້ນີ້ເທົ່ານັ້ນ, ບໍ່ແບ່ງປັນໃຫ້ຜູ້ອື່ນ.",
     e_tel:"ກະລຸນາໃສ່ເບີໂທ (ຢ່າງໜ້ອຍ 8 ຕົວເລກ) ຫຼື ອີເມວທີ່ຖືກຕ້ອງ.",
@@ -920,6 +926,7 @@ var T = {
     total:"Total", pricesSoon:"Prices will be announced soon. Payment details will be sent to you then.",
     payHow:"How will you pay?", payQr:"LAO QR / BCEL OnePay", payCash:"Cash at school",
     e_buyer:"Enter the name of the person ordering.",
+    noteLabel:"Special request (optional)", notePh:"e.g. long sleeves, between two sizes, anything else to tell us…",
     telLabel:"Phone / WhatsApp or email", telPh:"e.g. 020 12 34 56 78 or name@email.com",
     telHelp:"Only used to contact you about your order, never shared.",
     e_tel:"Enter a phone number (at least 8 digits) or a valid email address.",
@@ -1106,7 +1113,7 @@ function renderContact(){
 }
 var uidN = 0;
 function newItem(kind){ var p = kind === "polo"; return { id:"i"+(++uidN), kind: p ? "polo" : "kit", jersey:!p, shorts:!p && !JONLY, jColor:"", jSize:"", name:"", number:"", noNumber:false, city:"", sColor:"", sSize:"", pSize:"", flag1:"", flag2:"" }; }
-var state = { buyer:"", tel:"", items:[newItem()], active:0, submitted:false, sending:false, payMethod:"" };
+var state = { buyer:"", tel:"", note:"", items:[newItem()], active:0, submitted:false, sending:false, payMethod:"" };
 /* buyer contact: a phone number (8+ digits) or an email address */
 function telOk(v){
   v = String(v || "").trim();
@@ -1137,7 +1144,7 @@ var lastErrors = null, lastDone = null;
 var restoredDraft = false;
 function saveDraft(){
   if (state.submitted) return;
-  try { localStorage.setItem("ho-draft", JSON.stringify({t:Date.now(), buyer:state.buyer, tel:state.tel, payMethod:state.payMethod, items:state.items})); } catch(e) {}
+  try { localStorage.setItem("ho-draft", JSON.stringify({t:Date.now(), buyer:state.buyer, tel:state.tel, note:state.note, payMethod:state.payMethod, items:state.items})); } catch(e) {}
 }
 function clearDraft(){ try { localStorage.removeItem("ho-draft"); } catch(e) {} }
 (function(){
@@ -1150,7 +1157,7 @@ function clearDraft(){ try { localStorage.removeItem("ho-draft"); } catch(e) {} 
       keys.forEach(function(k){ if (x && typeof x[k] === (k === "jersey" || k === "shorts" || k === "noNumber" ? "boolean" : "string")) it[k] = x[k]; });
       return it;
     });
-    state.buyer = String(d.buyer || ""); state.tel = String(d.tel || ""); state.payMethod = String(d.payMethod || "");
+    state.buyer = String(d.buyer || ""); state.tel = String(d.tel || ""); state.note = String(d.note || ""); state.payMethod = String(d.payMethod || "");
     restoredDraft = true;
   } catch(e) {}
 })();
@@ -1911,6 +1918,7 @@ $("#add-item").addEventListener("click", function(){
   if (c) c.scrollIntoView({behavior:"smooth", block:"center"});
 });
 $("#buyer").addEventListener("input", function(){ state.buyer = this.value; clearErr(null, "buyer"); });
+$("#buyer-note").addEventListener("input", function(){ state.note = this.value; saveDraft(); });
 $("#buyer-tel").addEventListener("input", function(){ state.tel = this.value; clearErr(null, "tel"); if (!lastErrors){ $("#f-tel").classList.remove("invalid"); $("#e-tel").hidden = true; } });
 // when leaving the field, point out an obvious email typo straight away (gmail.con -> gmail.com)
 // (a little later, so the tap that moved focus away lands before the message pushes the page down)
@@ -2086,6 +2094,7 @@ $("#order-form").addEventListener("submit", function(ev){
     website: $("#hp-web").value,
     buyer: state.buyer.trim(),
     contact: state.tel.trim(),
+    note: (state.note || "").trim().slice(0, 200),
     lang: lang,
     payMethod: payOptions().length ? state.payMethod : "",
     code: $("#order-code").value.trim(),
@@ -2216,9 +2225,9 @@ function waLink(d){
   return "https://wa.me/" + n + "?text=" + encodeURIComponent(lines.join("\n"));
 }
 $("#new-order").addEventListener("click", function(){
-  state = { buyer:"", tel:"", items:[newItem(tab)], active:0, submitted:false, sending:false, payMethod:"" };
+  state = { buyer:"", tel:"", note:"", items:[newItem(tab)], active:0, submitted:false, sending:false, payMethod:"" };
   lastDone = null; lastErrors = null;
-  $("#buyer").value = ""; $("#buyer-tel").value = "";
+  $("#buyer").value = ""; $("#buyer-tel").value = ""; $("#buyer-note").value = "";
   clearDraft(); showLastOrder();
   $("#done").hidden = true; $("#order-form").hidden = false;
   renderItems(); renderRecap(); renderPay(); drawPrint(); renderPolo();
@@ -2559,7 +2568,7 @@ function setCapf(on){
 
 /* ================= Boot ================= */
 $("#preview-banner").hidden = LIVE || REMOTE || DEMO;
-if (restoredDraft){ $("#buyer").value = state.buyer; $("#buyer-tel").value = state.tel; }
+if (restoredDraft){ $("#buyer").value = state.buyer; $("#buyer-tel").value = state.tel; $("#buyer-note").value = state.note || ""; }
 applyLang();
 switchTab(location.hash === "#polo" || state.items.every(function(x){ return x.kind === "polo"; }) ? "polo" : "kit", location.hash !== "#polo");
 // settings remembered from the last visit (7 days): prices, code field and payment show at once
