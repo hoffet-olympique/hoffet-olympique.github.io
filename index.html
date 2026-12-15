@@ -680,7 +680,7 @@ var JC = {
   gwhite: { base:"#f4f5f8", pat:"#d5dcea", swatch:"#f4f5f8", ink:"#1c2550", line:"#ffffff", girls:true },
   gnavy:  { base:"#1c2550", pat:"#2a3770", swatch:"#1c2550", ink:"#ffffff", line:"#1c2550", girls:true }
 };
-var SC = { whitepink:{ swatch:"linear-gradient(135deg,#f4f4f1 50%,#f29cc2 50%)" }, black:{ swatch:"#1d1d20" }, blue:{ swatch:"#2b4f8f" }, orange:{ swatch:"#f07f1d" } };
+var SC = { whitepink:{ swatch:"linear-gradient(135deg,#f4f4f1 50%,#f29cc2 50%)" }, blue:{ swatch:"#2b4f8f" }, orange:{ swatch:"#f07f1d" } };
 /* ===== Image + sponsor slots: change pictures HERE, never in the layout =====
    Images are files next to index.html (folder img/ in the GitHub repo).
    An empty src hides the slot on the live site; the #demo preview shows a labelled placeholder instead. */
@@ -1197,7 +1197,7 @@ var LOCALES = {fr:"fr-FR", en:"en-GB"};
 var LAO_MONTHS = ["ມັງກອນ","ກຸມພາ","ມີນາ","ເມສາ","ພຶດສະພາ","ມິຖຸນາ","ກໍລະກົດ","ສິງຫາ","ກັນຍາ","ຕຸລາ","ພະຈິກ","ທັນວາ"];
 // colours on sale (Réglages "Maillots proposés" / "Shorts proposés"); an older server sends none -> all
 function jOpts(){ var o = ((GIRLS ? config.gColors : config.jColors) || []).filter(function(c){ return KITS.indexOf(c) >= 0; }); return o.length ? o : KITS.slice(); }  // ignores colours this page has no photos for
-function sOpts(){ return config.sColors && config.sColors.length ? config.sColors : ["whitepink","black","blue","orange"]; }
+function sOpts(){ return config.sColors && config.sColors.length ? config.sColors : ["whitepink","blue","orange"]; }
 function codeRequired(){ return PROF ? config.profCodeRequired !== false : GIRLS ? config.girlsCodeRequired !== false : !!config.codeRequired; }   // older server: no profCodeRequired -> ask
 function hasPrices(){ return config.jersey !== null || config.shorts !== null || (config.polo !== null && config.polo !== undefined); }
 function jerseyPrice(){ return PROF && config.jerseyProf !== null && config.jerseyProf !== undefined ? config.jerseyProf : config.jersey; }
