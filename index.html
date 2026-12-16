@@ -541,9 +541,9 @@ footer .wrap{padding-block:18px;display:flex;justify-content:space-between;gap:1
                 <div class="err" id="e-tel" hidden></div>
               </div>
               <div class="field" id="f-code" style="margin-top:16px" hidden>
-                <label class="lbl" for="order-code" data-i18n="codeLabel"></label>
+                <label class="lbl" id="code-label" for="order-code" data-i18n="codeLabel"></label>
                 <input class="input" id="order-code" name="code" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" data-i18n-ph="codePh">
-                <div class="help" data-i18n="codeHelp"></div>
+                <div class="help" id="code-help" data-i18n="codeHelp"></div>
                 <div class="err" id="e-code" hidden></div>
                 <div class="help" id="capf-note" style="color:#1f7a4d;font-weight:600" hidden></div>
                 <div class="help" id="capf-name" data-i18n="capfName" hidden></div>
@@ -708,7 +708,7 @@ var CODE_KEY = PROF ? "ho-code-prof" : GIRLS ? "ho-code-filles" : "ho-code";
 
 var T = {
   fr: {
-    editItem:"Modifier", emptyItem:"Rien de choisi pour l’instant", toFix:"à compléter", codeLabel:"Code de commande", codePh:"Code donné par l’équipe", codeHelp:"Demandez le code à l’équipe Hoffet Olympique.", capfBoys:"Code CAPF : 1 maillot rose + 1 maillot bleu et 2 shorts offerts. Les articles en plus sont payants.", capfGirls:"Code CAPF : 1 maillot blanc + 1 maillot bleu marine offerts. Les articles en plus sont payants.", capfProf:"Code CAPF : 1 maillot rose + 1 maillot bleu offerts. Les articles en plus sont payants.", capfName:"Écrivez votre nom et prénom tels qu’ils sont sur la liste CAPF dans « Nom et prénom » ci-dessus.", e_capfName:"Ce nom n’est pas sur la liste CAPF. Écrivez le nom et le prénom du joueur (ou de l’adulte), comme sur la liste.",
+    editItem:"Modifier", emptyItem:"Rien de choisi pour l’instant", toFix:"à compléter", codeLabel:"Code de commande", codePh:"Code donné par l’équipe", codeHelp:"Demandez le code à l’équipe Hoffet Olympique.", codeLabelOpt:"Code CAPF (facultatif)", codeHelpOpt:"Seulement si vous avez un code CAPF. Sinon, laissez vide.", capfBoys:"Code CAPF : 1 maillot rose + 1 maillot bleu et 2 shorts offerts. Les articles en plus sont payants.", capfGirls:"Code CAPF : 1 maillot blanc + 1 maillot bleu marine offerts. Les articles en plus sont payants.", capfProf:"Code CAPF : 1 maillot rose + 1 maillot bleu offerts. Les articles en plus sont payants.", capfName:"Écrivez votre nom et prénom tels qu’ils sont sur la liste CAPF dans « Nom et prénom » ci-dessus.", e_capfName:"Ce nom n’est pas sur la liste CAPF. Écrivez le nom et le prénom du joueur (ou de l’adulte), comme sur la liste.",
     e_code:"Entrez le code de commande.", e_codeWrong:"Ce code n’est pas le bon. Vérifiez-le auprès de l’équipe.", a_codeWrong:"Le code de commande n’est pas le bon.",
     tabKit:"Maillot & short", tabPolo:"Polo BKK", polo:"Polo BKK", linePolo:"Polo BKK",
     poloTitle:"Polo de voyage – tournoi de Bangkok",
@@ -797,7 +797,7 @@ var T = {
     lineJersey:"Maillot", lineShorts:"Short", altFront:"Maillot {c}, vue de face", altBack:"Maillot {c}, vue de dos"
   },
   lo: {
-    editItem:"ແກ້ໄຂ", emptyItem:"ຍັງບໍ່ໄດ້ເລືອກ", toFix:"ຕ້ອງຕື່ມໃຫ້ຄົບ", codeLabel:"ລະຫັດສັ່ງຊື້", codePh:"ລະຫັດຈາກທີມງານ", codeHelp:"ຂໍລະຫັດຈາກທີມງານ Hoffet Olympique.", capfBoys:"ລະຫັດ CAPF: ເສື້ອສີບົວ 1 + ເສື້ອສີຟ້າ 1 ແລະ ໂສ້ງ 2 ຟຣີ. ສິນຄ້າເພີ່ມຕ້ອງຈ່າຍ.", capfGirls:"ລະຫັດ CAPF: ເສື້ອສີຂາວ 1 + ເສື້ອສີຟ້າເຂັ້ມ 1 ຟຣີ. ສິນຄ້າເພີ່ມຕ້ອງຈ່າຍ.", capfProf:"ລະຫັດ CAPF: ເສື້ອສີບົວ 1 + ເສື້ອສີຟ້າ 1 ຟຣີ. ສິນຄ້າເພີ່ມຕ້ອງຈ່າຍ.", capfName:"ຂຽນຊື່ ແລະ ນາມສະກຸນ ຕາມລາຍຊື່ CAPF ໃນຊ່ອງຊື່ຂ້າງເທິງ.", e_capfName:"ຊື່ນີ້ບໍ່ຢູ່ໃນລາຍຊື່ CAPF. ຂຽນຊື່ ແລະ ນາມສະກຸນ ຂອງນັກກິລາ (ຫຼື ຜູ້ໃຫຍ່) ຕາມລາຍຊື່.",
+    editItem:"ແກ້ໄຂ", emptyItem:"ຍັງບໍ່ໄດ້ເລືອກ", toFix:"ຕ້ອງຕື່ມໃຫ້ຄົບ", codeLabel:"ລະຫັດສັ່ງຊື້", codePh:"ລະຫັດຈາກທີມງານ", codeHelp:"ຂໍລະຫັດຈາກທີມງານ Hoffet Olympique.", codeLabelOpt:"ລະຫັດ CAPF (ບໍ່ບັງຄັບ)", codeHelpOpt:"ສະເພາະຖ້າທ່ານມີລະຫັດ CAPF. ຖ້າບໍ່ມີ, ປ່ອຍຫວ່າງໄວ້.", capfBoys:"ລະຫັດ CAPF: ເສື້ອສີບົວ 1 + ເສື້ອສີຟ້າ 1 ແລະ ໂສ້ງ 2 ຟຣີ. ສິນຄ້າເພີ່ມຕ້ອງຈ່າຍ.", capfGirls:"ລະຫັດ CAPF: ເສື້ອສີຂາວ 1 + ເສື້ອສີຟ້າເຂັ້ມ 1 ຟຣີ. ສິນຄ້າເພີ່ມຕ້ອງຈ່າຍ.", capfProf:"ລະຫັດ CAPF: ເສື້ອສີບົວ 1 + ເສື້ອສີຟ້າ 1 ຟຣີ. ສິນຄ້າເພີ່ມຕ້ອງຈ່າຍ.", capfName:"ຂຽນຊື່ ແລະ ນາມສະກຸນ ຕາມລາຍຊື່ CAPF ໃນຊ່ອງຊື່ຂ້າງເທິງ.", e_capfName:"ຊື່ນີ້ບໍ່ຢູ່ໃນລາຍຊື່ CAPF. ຂຽນຊື່ ແລະ ນາມສະກຸນ ຂອງນັກກິລາ (ຫຼື ຜູ້ໃຫຍ່) ຕາມລາຍຊື່.",
     e_code:"ໃສ່ລະຫັດສັ່ງຊື້.", e_codeWrong:"ລະຫັດນີ້ບໍ່ຖືກຕ້ອງ. ກະລຸນາກວດກັບທີມງານ.", a_codeWrong:"ລະຫັດສັ່ງຊື້ບໍ່ຖືກຕ້ອງ.",
     tabKit:"ເສື້ອ ແລະ ໂສ້ງ", tabPolo:"ໂປໂລ BKK", polo:"ໂປໂລ BKK", linePolo:"ໂປໂລ BKK",
     poloTitle:"ເສື້ອໂປໂລເດີນທາງ – ການແຂ່ງຂັນທີ່ບາງກອກ",
@@ -886,7 +886,7 @@ var T = {
     lineJersey:"ເສື້ອ", lineShorts:"ໂສ້ງ", altFront:"ເສື້ອສີ{c}, ດ້ານໜ້າ", altBack:"ເສື້ອສີ{c}, ດ້ານຫຼັງ"
   },
   en: {
-    editItem:"Edit", emptyItem:"Nothing chosen yet", toFix:"needs finishing", codeLabel:"Order code", codePh:"Code from the team", codeHelp:"Ask the Hoffet Olympique team for the code.", capfBoys:"CAPF code: 1 pink jersey + 1 blue jersey and 2 shorts free. Extra items are paid.", capfGirls:"CAPF code: 1 white jersey + 1 navy jersey free. Extra items are paid.", capfProf:"CAPF code: 1 pink jersey + 1 blue jersey free. Extra items are paid.", capfName:"Write your first and last name as on the CAPF list in the name field above.", e_capfName:"This name is not on the CAPF list. Write the player’s (or adult’s) first and last name as on the list.",
+    editItem:"Edit", emptyItem:"Nothing chosen yet", toFix:"needs finishing", codeLabel:"Order code", codePh:"Code from the team", codeHelp:"Ask the Hoffet Olympique team for the code.", codeLabelOpt:"CAPF code (optional)", codeHelpOpt:"Only if you have a CAPF code. Otherwise leave it empty.", capfBoys:"CAPF code: 1 pink jersey + 1 blue jersey and 2 shorts free. Extra items are paid.", capfGirls:"CAPF code: 1 white jersey + 1 navy jersey free. Extra items are paid.", capfProf:"CAPF code: 1 pink jersey + 1 blue jersey free. Extra items are paid.", capfName:"Write your first and last name as on the CAPF list in the name field above.", e_capfName:"This name is not on the CAPF list. Write the player’s (or adult’s) first and last name as on the list.",
     e_code:"Enter the order code.", e_codeWrong:"This code is not right. Check it with the team.", a_codeWrong:"The order code is not right.",
     tabKit:"Jersey & shorts", tabPolo:"BKK polo", polo:"BKK polo", linePolo:"BKK polo",
     poloTitle:"Travel polo – Bangkok tournament",
@@ -2262,7 +2262,11 @@ function applyConfig(c){
     // a colour taken off sale: drop it from the draft (the buyer picks again) and from the viewer
     state.items.forEach(function(it){ if (jOpts().indexOf(it.jColor) < 0) it.jColor = ""; if (sOpts().indexOf(it.sColor) < 0) it.sColor = ""; });
     if (jOpts().indexOf(view.color) < 0) view.color = jOpts()[0];
-    $("#f-code").hidden = !codeRequired();
+    // no order code asked: the field stays, optional, for the CAPF code
+    var req = codeRequired();
+    $("#code-label").setAttribute("data-i18n", req ? "codeLabel" : "codeLabelOpt"); $("#code-label").textContent = t(req ? "codeLabel" : "codeLabelOpt");
+    $("#code-help").setAttribute("data-i18n", req ? "codeHelp" : "codeHelpOpt"); $("#code-help").textContent = t(req ? "codeHelp" : "codeHelpOpt");
+    $("#f-code").hidden = false;
     // Réglages "Polo BKK ouvert" = NON: no polo tab, polos dropped from the draft
     document.documentElement.classList.toggle("nopolo", config.poloOpen === false);
     if (config.poloOpen === false && state.items.some(function(it){ return it.kind === "polo"; }) && !state.submitted){
@@ -2573,7 +2577,7 @@ applyLang();
 switchTab(location.hash === "#polo" || state.items.every(function(x){ return x.kind === "polo"; }) ? "polo" : "kit", location.hash !== "#polo");
 // settings remembered from the last visit (7 days): prices, code field and payment show at once
 // copy of the settings taken when the page was uploaded: used on a first visit until the sheet answers (news left out)
-var BAKED_CONFIG = {"open":true,"closes":"","whatsapp":"+856 20 58 953 850","poloOpen":false,"codeRequired":true,"profCodeRequired":true,"girlsCodeRequired":true,"gColors":["gwhite","gnavy"],"jColors":["pink","blue"],"sColors":["whitepink","blue"],"jersey":360000,"jerseyProf":450000,"shorts":200000,"polo":null,"currency":"LAK","news":[],"pay":{"bank":"LDB Bank (LAO QR / LAPNet)","accountName":"SIMON MAUDCE DOUSSANTOUSE","accountNumber":"","phone":"58953850","cash":"Foyer, auprès de Simon"},"contact":{"phone":"+856 20 92 251 109","phoneName":"","phone2":"+856 20 58 953 850","phone2Name":"","email":"hoffetolympique@gmail.com","emailName":"Écrivez-nous","instagramName":"Suivez-nous","instagram":"@hoffetolympique"}};
+var BAKED_CONFIG = {"open":true,"closes":"","whatsapp":"+856 20 58 953 850","poloOpen":false,"codeRequired":false,"profCodeRequired":false,"girlsCodeRequired":false,"gColors":["gwhite","gnavy"],"jColors":["pink","blue"],"sColors":["whitepink","blue"],"jersey":360000,"jerseyProf":450000,"shorts":200000,"polo":null,"currency":"LAK","news":[],"pay":{"bank":"LDB Bank (LAO QR / LAPNet)","accountName":"SIMON MAUDCE DOUSSANTOUSE","accountNumber":"","phone":"58953850","cash":"Foyer, auprès de Simon"},"contact":{"phone":"+856 20 92 251 109","phoneName":"","phone2":"+856 20 58 953 850","phone2Name":"","email":"hoffetolympique@gmail.com","emailName":"Écrivez-nous","instagramName":"Suivez-nous","instagram":"@hoffetolympique"}};
 if (!configFresh){ var cc = null; try { cc = JSON.parse(localStorage.getItem("ho-config") || "null"); } catch(e) {} applyConfig(cc && cc.c && Date.now() - cc.t < 7 * 864e5 ? cc.c : BAKED_CONFIG); }
 checkSavedOrder();
 setTimeout(hideHint, 5000);
