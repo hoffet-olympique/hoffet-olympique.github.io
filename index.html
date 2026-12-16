@@ -666,7 +666,7 @@ var QR_LIST = [
   {src: "img/qr_bcel.png", bank: "BCEL One", sub: "qrBcelSub", file: "BCEL"}
 ];
 // where the name and number sit on each photo (pixels in the 960x1080 photos)
-var BOXES = {"shorts":{"black":{"w":1032,"h":1013,"number":{"x":707,"y":683,"w":117,"h":135}},"white":{"w":1035,"h":1020,"number":{"x":698,"y":686,"w":113,"h":130}}},"pink":{"front":[{"x":441,"y":406,"w":112,"h":132,"p":0}],"back":[{"x":418,"y":180,"w":198,"h":72,"p":0},{"x":380,"y":295,"w":269,"h":304,"p":0}]},"blue":{"front":[{"x":431,"y":409,"w":113,"h":130,"p":0}],"back":[{"x":410,"y":175,"w":191,"h":72,"p":0},{"x":372,"y":295,"w":260,"h":301,"p":0}]},"white":{"front":[{"x":437,"y":400,"w":127,"h":150,"p":0}],"back":[{"x":421,"y":185,"w":202,"h":71,"p":0},{"x":381,"y":299,"w":278,"h":304,"p":0}]},"gwhite":{"front":[],"back":[{"x":346,"y":215,"w":261,"h":78,"p":0},{"x":304,"y":343,"w":347,"h":271,"p":0}]},"gnavy":{"front":[],"back":[{"x":347,"y":213,"w":259,"h":78,"p":0},{"x":319,"y":349,"w":322,"h":253,"p":0}]}};
+var BOXES = {"shorts":{"whitepink":{"w":1118,"h":1100,"number":{"x":758,"y":726,"w":118,"h":138}},"blue":{"w":1178,"h":1160,"number":{"x":808,"y":772,"w":128,"h":146}},"black":{"w":1032,"h":1013,"number":{"x":707,"y":683,"w":117,"h":135}},"white":{"w":1035,"h":1020,"number":{"x":698,"y":686,"w":113,"h":130}}},"pink":{"front":[{"x":441,"y":406,"w":112,"h":132,"p":0}],"back":[{"x":418,"y":180,"w":198,"h":72,"p":0},{"x":380,"y":295,"w":269,"h":304,"p":0}]},"blue":{"front":[{"x":431,"y":409,"w":113,"h":130,"p":0}],"back":[{"x":410,"y":175,"w":191,"h":72,"p":0},{"x":372,"y":295,"w":260,"h":301,"p":0}]},"white":{"front":[{"x":437,"y":400,"w":127,"h":150,"p":0}],"back":[{"x":421,"y":185,"w":202,"h":71,"p":0},{"x":381,"y":299,"w":278,"h":304,"p":0}]},"gwhite":{"front":[],"back":[{"x":346,"y":215,"w":261,"h":78,"p":0},{"x":304,"y":343,"w":347,"h":271,"p":0}]},"gnavy":{"front":[],"back":[{"x":347,"y":213,"w":259,"h":78,"p":0},{"x":319,"y":349,"w":322,"h":253,"p":0}]}};
 // the team's own patterned digits 0-9: [x, y, width, height] in the sprite sheet
 var DIGITS_SRC = "img/digits.webp";
 var DIGIT_RECTS = [[3,3,196,297],[206,3,113,297],[325,3,186,297],[517,3,185,297],[708,3,207,296],[922,3,190,290],[1118,3,182,289],[1307,3,187,289],[1501,3,186,289],[1694,3,185,289]];
@@ -688,7 +688,7 @@ var SLOTS = {
   hero:    { src: "", alt: "", size: "1920 × 800" },                     // full-width photo at the very top (cropped to fit)
   // 2026-12-13: shorts photos removed on request (empty list = no gallery). To bring them back:
   // [ { color: "black", src: "img/short_noir.webp" }, { color: "white", src: "img/short_blanc.webp" } ]
-  shorts:  [ { color: "whitepink", src: "img/short_blanc_uni.webp" }, { color: "blue", src: "img/short_bleu_uni.webp" } ],   // 2026-12-16: plain shorts (white with the pink kit, blue with the blue kit), no number                                                            // shorts gallery: the number is drawn live on each photo (position: "shorts" in assets/boxes.json)
+  shorts:  [ { color: "whitepink", src: "img/short_blanc_v2.webp" }, { color: "blue", src: "img/short_bleu_v2.webp" } ],   // 2026-12-16: Vector's final shorts (white with the pink kit, blue with the blue kit): VR logo + the buyer's number                                                            // shorts gallery: the number is drawn live on each photo (position: "shorts" in assets/boxes.json)
   sponsor: { src: "", alt: "", href: "", size: "300 × 250" },            // box beside the shirt (desktop) / under the form (phone)
   logos:   [ ]                                                             // up to 6, shown at most 160 × 64: { src: "img/x.webp", alt: "Name", href: "https://…" }
 };
@@ -1614,7 +1614,7 @@ function shortsNumber(x, b, text, darkFabric){
     px += dw;
   });
   // white digits on the black shorts, black digits on the white shorts (as on the sample photos)
-  if (!darkFabric){ ox.globalCompositeOperation = "source-in"; ox.fillStyle = "#151515"; ox.fillRect(0, 0, o.width, o.height); }
+  if (!darkFabric){ ox.globalCompositeOperation = "source-in"; ox.fillStyle = "#1b2a5c"; ox.fillRect(0, 0, o.width, o.height); }
   x.drawImage(o, b.x + b.w / 2 - w / 2, b.y);
 }
 function composeShorts(){
@@ -1625,7 +1625,7 @@ function composeShorts(){
     var img = P.img, cv = document.createElement("canvas"); cv.width = img.naturalWidth; cv.height = img.naturalHeight;
     var x = cv.getContext("2d"), f = img.naturalWidth / B.w, n = B.number;
     x.drawImage(img, 0, 0);
-    if (/^\d{1,2}$/.test(num)) shortsNumber(x, { x: n.x * f, y: n.y * f, w: n.w * f, h: n.h * f }, num, s.color === "black");
+    if (/^\d{1,2}$/.test(num)) shortsNumber(x, { x: n.x * f, y: n.y * f, w: n.w * f, h: n.h * f }, num, s.color === "black" || s.color === "blue");
     // webp keeps the transparent background (browsers that cannot write webp give png)
     try { P.url = cv.toDataURL("image/webp", 0.92); P.key = num; done = true; } catch (e) {}
   });
