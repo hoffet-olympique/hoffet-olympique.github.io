@@ -140,7 +140,7 @@ main .wrap{padding-block:32px 72px}
   .lb-hint.gone{opacity:0}
 }
 /* phones: small live preview that follows you down the form */
-.mini{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:40;width:104px;height:118px;padding:4px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(24,33,44,.16);cursor:pointer;opacity:0;transform:translateY(-10px) scale(.94);transition:opacity .25s,transform .25s;pointer-events:none}
+.mini{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:40;width:150px;height:170px;padding:4px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(24,33,44,.16);cursor:pointer;opacity:0;transform:translateY(-10px) scale(.94);transition:opacity .25s,transform .25s;pointer-events:none}
 .mini.show{opacity:1;transform:none;pointer-events:auto}
 .mini img{width:100%;height:100%;object-fit:contain;display:block}
 .mini-tag{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;white-space:nowrap}
@@ -680,7 +680,7 @@ var JC = {
   gwhite: { base:"#f4f5f8", pat:"#d5dcea", swatch:"#f4f5f8", ink:"#1c2550", line:"#ffffff", girls:true },
   gnavy:  { base:"#1c2550", pat:"#2a3770", swatch:"#1c2550", ink:"#ffffff", line:"#1c2550", girls:true }
 };
-var SC = { whitepink:{ swatch:"linear-gradient(135deg,#f4f4f1 50%,#f29cc2 50%)" }, blue:{ swatch:"#2b4f8f" }, orange:{ swatch:"#f07f1d" } };
+var SC = { whitepink:{ swatch:"#f4f4f1" }, blue:{ swatch:"#2b4f8f" }, orange:{ swatch:"#f07f1d" } };
 /* ===== Image + sponsor slots: change pictures HERE, never in the layout =====
    Images are files next to index.html (folder img/ in the GitHub repo).
    An empty src hides the slot on the live site; the #demo preview shows a labelled placeholder instead. */
@@ -688,7 +688,7 @@ var SLOTS = {
   hero:    { src: "", alt: "", size: "1920 × 800" },                     // full-width photo at the very top (cropped to fit)
   // 2026-12-13: shorts photos removed on request (empty list = no gallery). To bring them back:
   // [ { color: "black", src: "img/short_noir.webp" }, { color: "white", src: "img/short_blanc.webp" } ]
-  shorts:  [ ],                                                            // shorts gallery: the number is drawn live on each photo (position: "shorts" in assets/boxes.json)
+  shorts:  [ { color: "whitepink", src: "img/short_blanc_uni.webp" }, { color: "blue", src: "img/short_bleu_uni.webp" } ],   // 2026-12-16: plain shorts (white with the pink kit, blue with the blue kit), no number                                                            // shorts gallery: the number is drawn live on each photo (position: "shorts" in assets/boxes.json)
   sponsor: { src: "", alt: "", href: "", size: "300 × 250" },            // box beside the shirt (desktop) / under the form (phone)
   logos:   [ ]                                                             // up to 6, shown at most 160 × 64: { src: "img/x.webp", alt: "Name", href: "https://…" }
 };
@@ -741,7 +741,7 @@ var T = {
     jColor:"Couleur du maillot", jSize:"Taille du maillot", backName:"Nom au dos", backNamePh:"ex. DUPONT",
     number:"Numéro", numberPh:"ex. 10", numberHelp:"2 chiffres maximum", noNumber:"Pas de numéro (badminton)", noNumberShort:"sans numéro", city:"Ville (sous le nom)", cityPh:"Tapez une ville, ex. Vientiane", cityHelp:"Facultatif. Choisissez la ville dans la liste", e_cityUnknown:"Ville introuvable : choisissez-la dans la liste", nameHelp:"12 caractères maximum, espaces compris",
     sColor:"Couleur du short", sSize:"Taille du short",
-    colors:{pink:"Rose", blue:"Bleu", black:"Noir", white:"Blanc", orange:"Orange", whitepink:"Blanc/Rose", gwhite:"Blanc", gnavy:"Bleu marine"},
+    colors:{pink:"Rose", blue:"Bleu", black:"Noir", white:"Blanc", orange:"Orange", whitepink:"Blanc", gwhite:"Blanc", gnavy:"Bleu marine"},
     add:"+ Ajouter un autre article",
     step3:"Récapitulatif", submit:"Envoyer la commande", sending:"Envoi en cours…",
     nothing:"Aucun article pour l’instant.",
@@ -830,7 +830,7 @@ var T = {
     jColor:"ສີເສື້ອ", jSize:"ຂະໜາດເສື້ອ", backName:"ຊື່ຫຼັງເສື້ອ (ອັກສອນລາແຕັງ)", backNamePh:"ຕົວຢ່າງ: SOMPHONE",
     number:"ເບີ", numberPh:"ຕົວຢ່າງ: 10", numberHelp:"ສູງສຸດ 2 ຕົວເລກ", noNumber:"ບໍ່ມີເບີ (ແບດມິນຕັນ)", noNumberShort:"ບໍ່ມີເບີ", city:"ເມືອງ (ກ້ອງຊື່)", cityPh:"ພິມຊື່ເມືອງ, ເຊັ່ນ Vientiane", cityHelp:"ບໍ່ບັງຄັບ. ເລືອກເມືອງຈາກລາຍການ", e_cityUnknown:"ບໍ່ພົບເມືອງນີ້: ກະລຸນາເລືອກຈາກລາຍການ", nameHelp:"ສູງສຸດ 12 ຕົວອັກສອນ (ລວມຍະຫວ່າງ)",
     sColor:"ສີໂສ້ງ", sSize:"ຂະໜາດໂສ້ງ",
-    colors:{pink:"ບົວ", blue:"ຟ້າ", black:"ດຳ", white:"ຂາວ", orange:"ສົ້ມ", whitepink:"ຂາວ/ບົວ", gwhite:"ຂາວ", gnavy:"ຟ້າເຂັ້ມ"},
+    colors:{pink:"ບົວ", blue:"ຟ້າ", black:"ດຳ", white:"ຂາວ", orange:"ສົ້ມ", whitepink:"ຂາວ", gwhite:"ຂາວ", gnavy:"ຟ້າເຂັ້ມ"},
     add:"+ ເພີ່ມລາຍການອື່ນ",
     step3:"ສະຫຼຸບ", submit:"ສົ່ງຄຳສັ່ງຊື້", sending:"ກຳລັງສົ່ງ…",
     nothing:"ຍັງບໍ່ມີລາຍການ.",
@@ -919,7 +919,7 @@ var T = {
     jColor:"Jersey color", jSize:"Jersey size", backName:"Name on the back", backNamePh:"e.g. DUPONT",
     number:"Number", numberPh:"e.g. 10", numberHelp:"2 digits maximum", noNumber:"No number (badminton)", noNumberShort:"no number", city:"City (under the name)", cityPh:"Type a city, e.g. Vientiane", cityHelp:"Optional. Pick the city in the list", e_cityUnknown:"City not found: pick it in the list", nameHelp:"12 characters maximum (spaces included)",
     sColor:"Shorts color", sSize:"Shorts size",
-    colors:{pink:"Pink", blue:"Blue", black:"Black", white:"White", orange:"Orange", whitepink:"White/Pink", gwhite:"White", gnavy:"Navy"},
+    colors:{pink:"Pink", blue:"Blue", black:"Black", white:"White", orange:"Orange", whitepink:"White", gwhite:"White", gnavy:"Navy"},
     add:"+ Add another item",
     step3:"Summary", submit:"Send order", sending:"Sending…",
     nothing:"No items yet.",
