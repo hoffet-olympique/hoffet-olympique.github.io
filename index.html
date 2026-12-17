@@ -739,7 +739,7 @@ var T = {
     step2:"Vos articles", step2Hint:"Un article par tenue. Cochez le maillot, le short ou les deux.",
     item:"Article", remove:"Retirer", view:"Voir le maillot",
     jColor:"Couleur du maillot", jSize:"Taille du maillot", backName:"Nom au dos", backNamePh:"ex. DUPONT",
-    number:"Numéro", numberPh:"ex. 10", numberHelp:"2 chiffres maximum", noNumber:"Pas de numéro (badminton)", noNumberShort:"sans numéro", city:"Ville (sous le nom)", cityPh:"Tapez une ville, ex. Vientiane", cityHelp:"Facultatif. Choisissez la ville dans la liste", e_cityUnknown:"Ville introuvable : choisissez-la dans la liste", nameHelp:"12 caractères maximum, espaces compris",
+    number:"Numéro", numberPh:"ex. 10", numberHelp:"2 chiffres maximum", noNumber:"Pas de numéro (badminton)", noNumberShort:"sans numéro", noName:"Pas de nom au dos", noNameShort:"sans nom", city:"Ville (sous le nom)", cityPh:"Tapez une ville, ex. Vientiane", cityHelp:"Facultatif. Choisissez la ville dans la liste", e_cityUnknown:"Ville introuvable : choisissez-la dans la liste", nameHelp:"12 caractères maximum, espaces compris",
     sColor:"Couleur du short", sSize:"Taille du short",
     colors:{pink:"Rose", blue:"Bleu", black:"Noir", white:"Blanc", orange:"Orange", whitepink:"Blanc", gwhite:"Blanc", gnavy:"Bleu marine"},
     add:"+ Ajouter un autre article",
@@ -828,7 +828,7 @@ var T = {
     step2:"ລາຍການຂອງທ່ານ", step2Hint:"ໜຶ່ງລາຍການຕໍ່ໜຶ່ງຊຸດ. ໝາຍເອົາເສື້ອ, ໂສ້ງ ຫຼື ທັງສອງ.",
     item:"ລາຍການ", remove:"ລຶບອອກ", view:"ເບິ່ງເສື້ອ",
     jColor:"ສີເສື້ອ", jSize:"ຂະໜາດເສື້ອ", backName:"ຊື່ຫຼັງເສື້ອ (ອັກສອນລາແຕັງ)", backNamePh:"ຕົວຢ່າງ: SOMPHONE",
-    number:"ເບີ", numberPh:"ຕົວຢ່າງ: 10", numberHelp:"ສູງສຸດ 2 ຕົວເລກ", noNumber:"ບໍ່ມີເບີ (ແບດມິນຕັນ)", noNumberShort:"ບໍ່ມີເບີ", city:"ເມືອງ (ກ້ອງຊື່)", cityPh:"ພິມຊື່ເມືອງ, ເຊັ່ນ Vientiane", cityHelp:"ບໍ່ບັງຄັບ. ເລືອກເມືອງຈາກລາຍການ", e_cityUnknown:"ບໍ່ພົບເມືອງນີ້: ກະລຸນາເລືອກຈາກລາຍການ", nameHelp:"ສູງສຸດ 12 ຕົວອັກສອນ (ລວມຍະຫວ່າງ)",
+    number:"ເບີ", numberPh:"ຕົວຢ່າງ: 10", numberHelp:"ສູງສຸດ 2 ຕົວເລກ", noNumber:"ບໍ່ມີເບີ (ແບດມິນຕັນ)", noNumberShort:"ບໍ່ມີເບີ", noName:"ບໍ່ມີຊື່ຫຼັງເສື້ອ", noNameShort:"ບໍ່ມີຊື່", city:"ເມືອງ (ກ້ອງຊື່)", cityPh:"ພິມຊື່ເມືອງ, ເຊັ່ນ Vientiane", cityHelp:"ບໍ່ບັງຄັບ. ເລືອກເມືອງຈາກລາຍການ", e_cityUnknown:"ບໍ່ພົບເມືອງນີ້: ກະລຸນາເລືອກຈາກລາຍການ", nameHelp:"ສູງສຸດ 12 ຕົວອັກສອນ (ລວມຍະຫວ່າງ)",
     sColor:"ສີໂສ້ງ", sSize:"ຂະໜາດໂສ້ງ",
     colors:{pink:"ບົວ", blue:"ຟ້າ", black:"ດຳ", white:"ຂາວ", orange:"ສົ້ມ", whitepink:"ຂາວ", gwhite:"ຂາວ", gnavy:"ຟ້າເຂັ້ມ"},
     add:"+ ເພີ່ມລາຍການອື່ນ",
@@ -917,7 +917,7 @@ var T = {
     step2:"Your items", step2Hint:"One item per kit. Tick the jersey, the shorts or both.",
     item:"Item", remove:"Remove", view:"See the jersey",
     jColor:"Jersey color", jSize:"Jersey size", backName:"Name on the back", backNamePh:"e.g. DUPONT",
-    number:"Number", numberPh:"e.g. 10", numberHelp:"2 digits maximum", noNumber:"No number (badminton)", noNumberShort:"no number", city:"City (under the name)", cityPh:"Type a city, e.g. Vientiane", cityHelp:"Optional. Pick the city in the list", e_cityUnknown:"City not found: pick it in the list", nameHelp:"12 characters maximum (spaces included)",
+    number:"Number", numberPh:"e.g. 10", numberHelp:"2 digits maximum", noNumber:"No number (badminton)", noNumberShort:"no number", noName:"No name on the back", noNameShort:"no name", city:"City (under the name)", cityPh:"Type a city, e.g. Vientiane", cityHelp:"Optional. Pick the city in the list", e_cityUnknown:"City not found: pick it in the list", nameHelp:"12 characters maximum (spaces included)",
     sColor:"Shorts color", sSize:"Shorts size",
     colors:{pink:"Pink", blue:"Blue", black:"Black", white:"White", orange:"Orange", whitepink:"White", gwhite:"White", gnavy:"Navy"},
     add:"+ Add another item",
@@ -1112,7 +1112,7 @@ function renderContact(){
   $("#contact").hidden = !links.length;
 }
 var uidN = 0;
-function newItem(kind){ var p = kind === "polo"; return { id:"i"+(++uidN), kind: p ? "polo" : "kit", jersey:!p, shorts:!p && !JONLY, jColor:"", jSize:"", name:"", number:"", noNumber:false, city:"", sColor:"", sSize:"", pSize:"", flag1:"", flag2:"" }; }
+function newItem(kind){ var p = kind === "polo"; return { id:"i"+(++uidN), kind: p ? "polo" : "kit", jersey:!p, shorts:!p && !JONLY, jColor:"", jSize:"", name:"", noName:false, number:"", noNumber:false, city:"", sColor:"", sSize:"", pSize:"", flag1:"", flag2:"" }; }
 var state = { buyer:"", tel:"", note:"", items:[newItem()], active:0, submitted:false, sending:false, payMethod:"" };
 /* buyer contact: a phone number (8+ digits) or an email address */
 function telOk(v){
@@ -1151,10 +1151,10 @@ function clearDraft(){ try { localStorage.removeItem("ho-draft"); } catch(e) {} 
   try {
     var d = JSON.parse(localStorage.getItem("ho-draft") || "null");
     if (!d || !Array.isArray(d.items) || !d.items.length || !(Date.now() - d.t < 14 * 864e5)) return;
-    var keys = ["jersey","shorts","noNumber","jColor","jSize","name","number","sColor","sSize","nameCut","numberCut","kind","pSize","flag1","flag2","city"];
+    var keys = ["jersey","shorts","noNumber","noName","jColor","jSize","name","number","sColor","sSize","nameCut","numberCut","kind","pSize","flag1","flag2","city"];
     state.items = d.items.slice(0, 60).map(function(x){
       var it = newItem();
-      keys.forEach(function(k){ if (x && typeof x[k] === (k === "jersey" || k === "shorts" || k === "noNumber" ? "boolean" : "string")) it[k] = x[k]; });
+      keys.forEach(function(k){ if (x && typeof x[k] === (k === "jersey" || k === "shorts" || k === "noNumber" || k === "noName" ? "boolean" : "string")) it[k] = x[k]; });
       return it;
     });
     state.buyer = String(d.buyer || ""); state.tel = String(d.tel || ""); state.note = String(d.note || ""); state.payMethod = String(d.payMethod || "");
@@ -1584,7 +1584,7 @@ function compose(c, s){
   var P = PH[c][s], B = BOXES[c] && BOXES[c][s];
   if (!P || !B || !fontsReady) return false;
   var it = state.items[state.active] || {};
-  var name = (it.name || "").trim().toUpperCase() || (lang === "fr" ? "NOM" : "NAME");
+  var name = it.noName ? "" : (it.name || "").trim().toUpperCase() || (lang === "fr" ? "NOM" : "NAME");
   var num = it.noNumber ? "" : (it.number || "10"), city = it.noNumber ? cityPrint(it) : "";
   var key = name + "|" + num + "|" + city + "|" + (DIGIT_IMG ? 1 : 0) + (JC[c].girls && document.fonts && document.fonts.check("40px " + SLAB) && document.fonts.check("900 40px Tektur") ? 1 : 0) + (GDIG[c] && GDIG[c].complete ? 1 : 0);
   if (P.composedKey === key && URLS[c][s]) return false;
@@ -1592,8 +1592,8 @@ function compose(c, s){
   var x = cv.getContext("2d");
   x.fillStyle = "#fff"; x.fillRect(0, 0, P.w, P.h);
   x.drawImage(P.canvas, 0, 0);
-  if (s === "back" && JC[c].girls){ if (B[0]) girlsName(x, B[0], name, JC[c]); if (B[1] && num) girlsNumber(x, B[1], num, JC[c]); if (B[0] && city) girlsName(x, {x:B[0].x, y:B[0].y + B[0].h * 1.5, w:B[0].w, h:B[0].h}, city, JC[c]); }
-  else if (s === "back"){ var ink = JC[c] && JC[c].ink; if (B[0]) kitName(x, B[0], name, false, ink); if (B[1] && num) kitNumber(x, B[1], num, c); if (B[0] && city) kitName(x, {x:B[0].x, y:B[0].y + B[0].h * 1.5, w:B[0].w, h:B[0].h}, city, true, ink); }
+  if (s === "back" && JC[c].girls){ if (B[0] && name) girlsName(x, B[0], name, JC[c]); if (B[1] && num) girlsNumber(x, B[1], num, JC[c]); if (B[0] && city) girlsName(x, {x:B[0].x, y:B[0].y + B[0].h * 1.5, w:B[0].w, h:B[0].h}, city, JC[c]); }
+  else if (s === "back"){ var ink = JC[c] && JC[c].ink; if (B[0] && name) kitName(x, B[0], name, false, ink); if (B[1] && num) kitNumber(x, B[1], num, c); if (B[0] && city) kitName(x, {x:B[0].x, y:B[0].y + B[0].h * 1.5, w:B[0].w, h:B[0].h}, city, true, ink); }
   else if (B[0] && num) kitNumber(x, B[0], num, c);
   try { URLS[c][s] = cv.toDataURL("image/jpeg", 0.92); P.composedKey = key; } catch (e) { return false; }
   return true;
@@ -1693,11 +1693,11 @@ function drawPrint(){
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.fillStyle = C.base; x.fillRect(0, 0, W, H);
   if (!C.girls){ x.fillStyle = x.createPattern(latticeTile(30, C.pat, 1.6), "repeat"); x.fillRect(0, 0, W, H); }
-  var name = (it.name || "").trim().toUpperCase(), num = it.number || "";
-  var cityP = it.noNumber ? cityPrint(it) : "", nm = name || (lang === "fr" ? "NOM" : "NAME"), nu = it.noNumber ? "" : (num || "10");
+  var name = it.noName ? "" : (it.name || "").trim().toUpperCase(), num = it.number || "";
+  var cityP = it.noNumber ? cityPrint(it) : "", nm = it.noName ? "" : name || (lang === "fr" ? "NOM" : "NAME"), nu = it.noNumber ? "" : (num || "10");
   var INK = C.ink || "#fff";
   if (C.girls){
-    x.save(); x.globalAlpha = name ? 1 : 0.45; girlsName(x, {x:W * 0.15, y:84, w:W * 0.7, h:62}, nm, C); x.restore();
+    if (nm){ x.save(); x.globalAlpha = name ? 1 : 0.45; girlsName(x, {x:W * 0.15, y:84, w:W * 0.7, h:62}, nm, C); x.restore(); }
     if (cityP) girlsName(x, {x:W * 0.15, y:180, w:W * 0.7, h:62}, cityP, C);
     if (nu){ x.save(); x.globalAlpha = num ? 1 : 0.45; girlsNumber(x, {x:W * 0.1, y:290, w:W * 0.8, h:250}, nu, C); x.restore(); }
   } else {
@@ -1871,8 +1871,19 @@ function renderItems(){
       });
       var numBox = fieldBox(it, "number", t("number"), numIn, t("numberHelp"), numId);
       if (!GIRLS) numBox.insertBefore(el("label", {"class":"nonum", "for":"nonum-" + it.id}, [noNum, el("span", {text:t("noNumber")})]), numBox.querySelector(".err"));
+      // no name on the back (the server only accepts an empty name when this is ticked)
+      var noNm = el("input", {type:"checkbox", id:"noname-" + it.id});
+      noNm.checked = !!it.noName; nameIn.disabled = !!it.noName;
+      if (it.noName) nameIn.value = "";
+      noNm.addEventListener("change", function(){
+        it.noName = noNm.checked; nameIn.disabled = it.noName;
+        if (it.noName){ it.name = ""; it.nameCut = ""; nameIn.value = ""; setCount(it, "name", 0, 12); showCut(it); }
+        clearErr(it, "name"); renderRecap(); drawPrint(); composeAll(); renderViewer(); saveDraft();
+      });
+      var nameBox = fieldBox(it, "name", t("backName"), nameIn, t("nameHelp"), nameId);
+      nameBox.insertBefore(el("label", {"class":"nonum", "for":"noname-" + it.id}, [noNm, el("span", {text:t("noName")})]), nameBox.querySelector(".err"));
       var g = el("div", {"class":"grid2", style:"margin-top:18px"}, [
-        fieldBox(it, "name", t("backName"), nameIn, t("nameHelp"), nameId),
+        nameBox,
         numBox
       ]);
       g.querySelectorAll(".field").forEach(function(f){ f.style.marginTop = "0"; });
@@ -1966,7 +1977,8 @@ function validate(){
     if (it.jersey){
       if (!it.jColor) errs.push({it:it, key:"jColor"});
       if (!it.jSize) errs.push({it:it, key:"jSize"});
-      if (it.nameCut) errs.push({it:it, key:"name", msg:"nameCut", n:it.nameCut.length, v:it.nameCut});
+      if (it.noName){}
+      else if (it.nameCut) errs.push({it:it, key:"name", msg:"nameCut", n:it.nameCut.length, v:it.nameCut});
       else if (!it.name.trim()) errs.push({it:it, key:"name"});
       else if (it.name.trim().length > 12) errs.push({it:it, key:"name", msg:"nameLong", n:it.name.trim().length});
       else if (!NAME_OK.test(it.name.trim())) errs.push({it:it, key:"name", msg:"nameChars"});
@@ -2036,7 +2048,7 @@ function itemLines(it){
     var parts = [t("lineJersey")];
     if (it.jColor) parts.push(T[lang].colors[it.jColor].toLowerCase());
     if (it.jSize) parts.push(it.jSize);
-    var who = [it.name.trim().toUpperCase(), it.noNumber ? "(" + (findCity(it.city) || t("noNumberShort")) + ")" : it.number].filter(Boolean).join(" ");
+    var who = [it.noName ? "(" + t("noNameShort") + ")" : it.name.trim().toUpperCase(), it.noNumber ? "(" + (findCity(it.city) || t("noNumberShort")) + ")" : it.number].filter(Boolean).join(" ");
     out.push({what: parts.join(" · ") + (who ? " — " + who : ""), price: it._jf ? 0 : jerseyPrice()});
   }
   if (it.shorts){
@@ -2104,7 +2116,7 @@ $("#order-form").addEventListener("submit", function(ev){
       if (it.kind === "polo") return { polo:true, jersey:false, shorts:false, pSize: it.pSize, flags:[it.flag1, it.flag2], flagNames:[countryName(it.flag1, "fr"), countryName(it.flag2, "fr")] };
       return { jersey:it.jersey, shorts:it.shorts,
         jColor: it.jersey ? it.jColor : "", jSize: it.jersey ? it.jSize : "",
-        name: it.jersey ? it.name.trim() : "", number: it.jersey && !it.noNumber ? it.number : "", noNumber: !!(it.jersey && it.noNumber), city: it.jersey && it.noNumber ? (findCity(it.city) || "") : "",
+        name: it.jersey && !it.noName ? it.name.trim() : "", noName: !!(it.jersey && it.noName), number: it.jersey && !it.noNumber ? it.number : "", noNumber: !!(it.jersey && it.noNumber), city: it.jersey && it.noNumber ? (findCity(it.city) || "") : "",
         sColor: it.shorts ? it.sColor : "", sSize: it.shorts ? it.sSize : "" };
     })
   };
