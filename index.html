@@ -2106,7 +2106,7 @@ $("#order-form").addEventListener("submit", function(ev){
     website: $("#hp-web").value,
     buyer: state.buyer.trim(),
     contact: state.tel.trim(),
-    note: (state.note || "").trim().slice(0, 200),
+    note: config.noteOpen === false ? "" : (state.note || "").trim().slice(0, 200),
     lang: lang,
     payMethod: payOptions().length ? state.payMethod : "",
     code: $("#order-code").value.trim(),
@@ -2287,6 +2287,8 @@ function applyConfig(c){
       state.active = 0; saveDraft();
     }
     if (config.poloOpen === false && tab === "polo") switchTab("kit", true);
+    // Réglages "Demande spéciale ouverte" = NON: field hidden, note not sent (server ignores it too)
+    $("#f-note").hidden = config.noteOpen === false;
     renderViewer(); applyOpen(); renderRecap(); renderPay(); renderContact(); renderNews(); renderPrices(); renderItems(); }
 }
 var configFresh = false;
