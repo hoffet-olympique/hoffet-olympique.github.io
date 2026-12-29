@@ -2274,11 +2274,11 @@ function applyConfig(c){
     // a colour taken off sale: drop it from the draft (the buyer picks again) and from the viewer
     state.items.forEach(function(it){ if (jOpts().indexOf(it.jColor) < 0) it.jColor = ""; if (sOpts().indexOf(it.sColor) < 0) it.sColor = ""; });
     if (jOpts().indexOf(view.color) < 0) view.color = jOpts()[0];
-    // no order code asked: the field stays, optional, for the CAPF code
+    // no order code asked: field hidden (CAPF code retired 2026-12-29)
     var req = codeRequired();
     $("#code-label").setAttribute("data-i18n", req ? "codeLabel" : "codeLabelOpt"); $("#code-label").textContent = t(req ? "codeLabel" : "codeLabelOpt");
     $("#code-help").setAttribute("data-i18n", req ? "codeHelp" : "codeHelpOpt"); $("#code-help").textContent = t(req ? "codeHelp" : "codeHelpOpt");
-    $("#f-code").hidden = false;
+    $("#f-code").hidden = !req;
     // Réglages "Polo BKK ouvert" = NON: no polo tab, polos dropped from the draft
     document.documentElement.classList.toggle("nopolo", config.poloOpen === false);
     if (config.poloOpen === false && state.items.some(function(it){ return it.kind === "polo"; }) && !state.submitted){
