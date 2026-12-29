@@ -699,8 +699,8 @@ var DEMO = !LIVE && !REMOTE && location.hash === "#demo";
 // teachers' link: https://hoffet-olympique.github.io/?profs (jerseys only, teacher price and code)
 var PROF = /[?&]profs?(=|&|$)/.test(location.search);
 if (PROF) document.documentElement.classList.add("prof");
-// girls' team link: https://hoffet-olympique.github.io/?filles (their own jerseys, jerseys only, own code)
-var GIRLS = !PROF && /[?&](filles?|girls?)(=|&|$)/.test(location.search);
+// girls' team page (?filles) closed 2026-12-29: old links open the normal page. To reopen: !PROF && /[?&](filles?|girls?)(=|&|$)/.test(location.search)
+var GIRLS = false;
 if (GIRLS) document.documentElement.classList.add("prof", "girls");   // same layout as the teachers' page
 var JONLY = PROF || GIRLS;   // jerseys only: no shorts, no polo tab
 var KITS = GIRLS ? ["gwhite","gnavy"] : ["pink","blue","white"];   // jerseys this page shows
